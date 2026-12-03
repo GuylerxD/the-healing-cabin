@@ -7,7 +7,7 @@ import DateNightRoulette from "../components/DateNightRoulette";
 
 export default function Lifestyle() {
   return (
-    <div className="space-y-3 text-right" dir="rtl">
+    <div className="space-y-2 text-right" dir="rtl">
       {/* Title Banner */}
       <div className="flex items-center justify-between px-1">
         <div>

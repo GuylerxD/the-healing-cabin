@@ -110,7 +110,7 @@ export default function Cabin() {
     });
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {/* 1. החדר האינטראקטיבי של מוצ׳י וצ׳ארלי (Cozy Virtual Room Canvas) */}
       <CollapsibleCard
         id="cabin-pet-room"

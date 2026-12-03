@@ -31,44 +31,40 @@ export default function CollapsibleCard({
 
   return (
     <section
-      className="glass overflow-hidden text-right transition-all duration-200"
+      className="glass overflow-hidden !rounded-2xl text-right transition-all duration-200"
       dir="rtl"
     >
       <button
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}
-        className={`flex w-full items-center justify-between px-4 py-3 text-right transition hover:bg-white/[0.03] ${headerClassName}`}
+        className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-right transition hover:bg-white/[0.03] ${headerClassName}`}
       >
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2.5">
           {Icon && (
-            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-lilac/15 text-lilac shrink-0">
-              <Icon className="h-4 w-4" />
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-lilac/15 text-lilac shrink-0">
+              <Icon className="h-3.5 w-3.5" />
             </div>
           )}
-          <div>
-            <h3 className="font-bold text-base text-moon">{title}</h3>
+          <div className="min-w-0">
+            <h3 className="truncate font-bold text-sm text-moon">{title}</h3>
             {badge && (
-              <span className="mt-0.5 block text-xs text-muted">
-                {badge}
-              </span>
+              <span className="block truncate text-2xs text-muted">{badge}</span>
             )}
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div
-            className={`flex h-6 w-6 items-center justify-center rounded-full bg-white/10 text-muted transition-transform duration-200 ${
-              isOpen ? "rotate-180 text-lilac bg-lilac/15" : "rotate-0"
-            }`}
-          >
-            <ChevronDown className="h-4 w-4" />
-          </div>
+        <div
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/10 text-muted transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-lilac bg-lilac/15" : "rotate-0"
+          }`}
+        >
+          <ChevronDown className="h-3.5 w-3.5" />
         </div>
       </button>
 
       {isOpen && (
-        <div className="border-t border-white/10 p-4 space-y-3 animate-fade-in">
+        <div className="border-t border-white/10 p-3 space-y-3 animate-fade-in">
           {children}
         </div>
       )}

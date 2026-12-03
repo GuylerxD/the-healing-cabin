@@ -100,7 +100,7 @@ export default function Movement() {
     : extras;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2">
       {/* Back Relief Advice Bubble when back pain is high */}
       {isBackPainHigh && (
         <section className="p-4 rounded-3xl bg-blush/10 border border-blush/50 backdrop-blur-lg space-y-3">

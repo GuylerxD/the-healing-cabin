@@ -81,7 +81,7 @@ export default function Nutrition() {
   };
 
   return (
-    <div className="space-y-3 text-right" dir="rtl">
+    <div className="space-y-2 text-right" dir="rtl">
       {/* 1. Nutrition Dashboard: Calories & Protein Progress Bars */}
       <CollapsibleCard
         id="nutrition-protein-bar"
