@@ -11,6 +11,7 @@ import {
   Check,
   Droplet,
   Share2,
+  Sunrise,
 } from "lucide-react";
 import { updateDay, useCabin, dateKeyWithOffset, todayKey } from "../store";
 import { triggerInAppPillReminder } from "../lib/pillReminder";
@@ -111,8 +112,28 @@ function getFormattedDayDetails(dayOffset) {
   return { displayDateTitle: title, dayNameHe: dayName };
 }
 
-// Morning check-in: acid level + Zoely pill, with a date switcher for marking past days.
-// Card ids stay "quests-*" (from the removed הקצב tab) so saved collapse state is kept.
+// One part of the check-in card, with a check mark once it's filled in.
+function Section({ icon: Icon, title, hint, done, children }) {
+  return (
+    <section className="space-y-3 border-t border-white/10 pt-3">
+      <div className="flex items-center justify-between gap-2">
+        <h4 className="flex items-center gap-2 text-sm font-bold text-moon">
+          <Icon className="h-4 w-4 text-lilac" aria-hidden />
+          {title}
+        </h4>
+        {done ? (
+          <Check className="h-4 w-4 shrink-0 text-mint" aria-label="סומן" />
+        ) : (
+          <span className="text-2xs text-muted">{hint}</span>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+// Morning check-in: Zoely pill, acid and bloating in one card, with a date switcher
+// for filling in past days.
 export default function MorningCheckIn() {
   const { days = {} } = useCabin();
   const [dayOffset, setDayOffset] = useState(0); // 0 = today, -1 = yesterday, etc.
@@ -133,159 +154,103 @@ export default function MorningCheckIn() {
       bloatAreas: areas.includes(a) ? areas.filter((x) => x !== a) : [...areas, a],
     });
 
+  const doneCount = [activeDayData.qlaira, activeDayData.acid, activeDayData.bloat].filter(Boolean).length;
+  const dayTag = !isToday ? ` (${dayNameHe})` : "";
+
   return (
-    <div className="space-y-4">
-      {/* Date switcher — applies only to the acid check and the pill */}
-      <div className="space-y-1.5 rounded-2xl border border-white/10 bg-white/5 p-3 text-xs text-moon">
-        <div className="flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => setDayOffset((prev) => prev - 1)}
-            className="flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-soft transition hover:bg-white/15 active:scale-95"
-            title="יום קודם"
-          >
-            <ChevronRight className="h-4 w-4" />
-            <span>יום קודם</span>
-          </button>
-
-          <div className="flex items-center gap-1.5 font-bold">
-            <Calendar className="h-4 w-4 text-lilac" />
-            <span className={isToday ? "text-mint" : "font-extrabold text-blush"}>
-              {displayDateTitle}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-1">
-            {dayOffset < 0 ? (
-              <button
-                type="button"
-                onClick={() => setDayOffset((prev) => Math.min(0, prev + 1))}
-                className="flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-soft transition hover:bg-white/15 active:scale-95"
-                title="יום הבא"
-              >
-                <span>יום הבא</span>
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-            ) : (
-              <div className="w-16" />
-            )}
-          </div>
-        </div>
-        <p className="flex items-center gap-1.5 text-2xs text-muted">
-          <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          צ׳ק-אין בוקר — אפשר לחזור לימים קודמים כדי לסמן חומציות, גלולה ונפיחות
-        </p>
-      </div>
-
-      {!isToday && (
-        <div className="flex items-start gap-2 rounded-xl border border-blush/40 bg-blush/10 p-3 text-xs font-semibold text-blush">
-          <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-          את נמצאת בעריכת נתוני עבר ({displayDateTitle}). הסימון של חומציות,
-          גלולה ונפיחות יעודכן רטרואקטיבית לתאריך זה.
-        </div>
-      )}
-
-      {/* Morning acid check */}
-      <CollapsibleCard
-        id="quests-acid"
-        title={`בדיקת חומציות בוקר ${!isToday ? `(${dayNameHe})` : ""}`}
-        badge={
-          activeDayData.acid
-            ? `רמת חומציות: ${activeDayData.acid}`
-            : "1 = רגוע • 5 = צורב · +2 מטבעות"
-        }
-        icon={Flame}
-      >
-        <div className="space-y-3">
-          <p className="text-xs text-soft">
-            1 = רגוע לגמרי • 5 = צורב מאוד (+2 מטבעות על הבדיקה)
-          </p>
-          <div className="flex gap-2">
-            {[1, 2, 3, 4, 5].map((lvl) => (
-              <button
-                key={lvl}
-                aria-pressed={activeDayData.acid === lvl}
-                onClick={() =>
-                  updateDay(
-                    activeDateKey,
-                    { acid: lvl },
-                    activeDayData.acid ? 0 : 2,
-                  )
-                }
-                className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
-                  activeDayData.acid === lvl
-                    ? "bg-lilac text-space shadow-lg shadow-lilac/30"
-                    : "bg-white/5 text-soft"
-                }`}
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
-          {activeDayData.acid >= 4 && (
-            <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/15 p-3 text-xs text-blush">
-              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              החומציות גבוהה — מומלץ להתחיל עם מאפין פולנטה רך להרגעת הקיבה.
-            </p>
-          )}
-        </div>
-      </CollapsibleCard>
-
-      {/* Zoely pill */}
-      <CollapsibleCard
-        id="quests-qlaira"
-        title={`נטילת זואלי (Zoely) ${!isToday ? `(${dayNameHe})` : ""}`}
-        badge={[
-          pillLabel,
-          activeDayData.qlaira ? "נלקחה" : "גלולה יומית · +4 מטבעות",
-        ]
-          .filter(Boolean)
-          .join(" • ")}
-        icon={Pill}
-        headerClassName={
-          activeDayData.qlaira ? "!border-mint/50 !bg-mint/10 text-mint" : ""
-        }
-      >
-        <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/5 p-3 text-xs">
-          {pillNum ? (
-            <span className={`flex items-center gap-2 font-bold ${PILL_TEXT[pillCol]}`}>
-              <span className={`h-3 w-3 rounded-full ${PILL_DOT[pillCol]}`} aria-hidden />
-              {activeDayData.qlaira ? "נלקחה" : isToday ? "היום" : "לא סומנה"}: גלולה {pillNum} מתוך {PACK_SIZE} ({PILL_COLOR_HE[pillCol]})
-            </span>
-          ) : (
-            <span className="font-semibold text-blush">
-              איזו גלולה את לוקחת היום? בחרי את המספר מהחפיסה
-            </span>
-          )}
-          <label className="flex shrink-0 items-center gap-1.5 text-2xs text-muted">
-            {pillNum ? "תיקון:" : "מספר:"}
-            <select
-              aria-label="מספר הגלולה בחפיסה"
-              value={activeDayData.pillSet ?? ""}
-              onChange={(e) =>
-                updateDay(activeDateKey, {
-                  pillSet: e.target.value ? Number(e.target.value) : undefined,
-                })
-              }
-              className="rounded-lg bg-white/10 px-1.5 py-1 text-xs font-bold text-moon"
+    <CollapsibleCard
+      id="tracking-morning"
+      title={`צ׳ק-אין בוקר${dayTag}`}
+      badge={`${doneCount}/3 • ${pillLabel ?? "בחרי מספר גלולה"}${activeDayData.qlaira ? " ✓" : ""}`}
+      icon={Sunrise}
+      headerClassName={doneCount === 3 ? "!bg-mint/10 text-mint" : ""}
+    >
+      <div className="space-y-4">
+        {/* Date switcher: applies to all three checks */}
+        <div className="space-y-1.5 rounded-2xl border border-white/10 bg-white/5 p-3 text-xs text-moon">
+          <div className="flex items-center justify-between">
+            <button
+              type="button"
+              onClick={() => setDayOffset((prev) => prev - 1)}
+              className="flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-soft transition hover:bg-white/15 active:scale-95"
+              title="יום קודם"
             >
-              <option value="">{pillNum ?? "—"}</option>
-              {Array.from({ length: PACK_SIZE }, (_, i) => i + 1).map((n) => (
-                <option key={n} value={n}>
-                  {n}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <div className="flex items-center justify-between gap-3 text-right">
-          <div className="text-xs text-soft">
-            {activeDayData.qlaira
-              ? `הגלולה עבור ${displayDateTitle} סומנה`
-              : `סמני אם נטלת את הגלולה ב-${displayDateTitle}`}
-          </div>
+              <ChevronRight className="h-4 w-4" />
+              <span>יום קודם</span>
+            </button>
 
-          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 font-bold">
+              <Calendar className="h-4 w-4 text-lilac" />
+              <span className={isToday ? "text-mint" : "font-extrabold text-blush"}>
+                {displayDateTitle}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1">
+              {dayOffset < 0 ? (
+                <button
+                  type="button"
+                  onClick={() => setDayOffset((prev) => Math.min(0, prev + 1))}
+                  className="flex items-center gap-1 rounded-xl bg-white/10 px-2.5 py-1.5 text-soft transition hover:bg-white/15 active:scale-95"
+                  title="יום הבא"
+                >
+                  <span>יום הבא</span>
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+              ) : (
+                <div className="w-16" />
+              )}
+            </div>
+          </div>
+          <p className="flex items-center gap-1.5 text-2xs text-muted">
+            <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            אפשר לחזור לימים קודמים ולהשלים גלולה, חומציות ונפיחות
+          </p>
+        </div>
+
+        {!isToday && (
+          <div className="flex items-start gap-2 rounded-xl border border-blush/40 bg-blush/10 p-3 text-xs font-semibold text-blush">
+            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            את נמצאת בעריכת נתוני עבר ({displayDateTitle}). הסימון יעודכן
+            רטרואקטיבית לתאריך זה.
+          </div>
+        )}
+
+        {/* 1. Zoely pill */}
+        <Section icon={Pill} title="גלולת זואלי" hint="+4 מטבעות" done={activeDayData.qlaira}>
+          <div className="flex items-center justify-between gap-3 rounded-2xl bg-white/5 p-3 text-xs">
+            {pillNum ? (
+              <span className={`flex items-center gap-2 font-bold ${PILL_TEXT[pillCol]}`}>
+                <span className={`h-3 w-3 rounded-full ${PILL_DOT[pillCol]}`} aria-hidden />
+                {activeDayData.qlaira ? "נלקחה" : isToday ? "היום" : "לא סומנה"}: גלולה {pillNum} מתוך {PACK_SIZE} ({PILL_COLOR_HE[pillCol]})
+              </span>
+            ) : (
+              <span className="font-semibold text-blush">
+                איזו גלולה את לוקחת היום? בחרי את המספר מהחפיסה
+              </span>
+            )}
+            <label className="flex shrink-0 items-center gap-1.5 text-2xs text-muted">
+              {pillNum ? "תיקון:" : "מספר:"}
+              <select
+                aria-label="מספר הגלולה בחפיסה"
+                value={activeDayData.pillSet ?? ""}
+                onChange={(e) =>
+                  updateDay(activeDateKey, {
+                    pillSet: e.target.value ? Number(e.target.value) : undefined,
+                  })
+                }
+                className="rounded-lg bg-white/10 px-1.5 py-1 text-xs font-bold text-moon"
+              >
+                <option value="">{pillNum ?? "—"}</option>
+                {Array.from({ length: PACK_SIZE }, (_, i) => i + 1).map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <div className="flex items-center justify-end gap-2">
             {!activeDayData.qlaira && isToday && (
               <button
                 type="button"
@@ -306,9 +271,7 @@ export default function MorningCheckIn() {
                 )
               }
               className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeDayData.qlaira
-                  ? "bg-mint text-space"
-                  : "bg-white/10 text-moon"
+                activeDayData.qlaira ? "bg-mint text-space" : "bg-white/10 text-moon"
               }`}
             >
               {activeDayData.qlaira ? (
@@ -324,48 +287,71 @@ export default function MorningCheckIn() {
               )}
             </button>
           </div>
-        </div>
-      </CollapsibleCard>
+        </Section>
 
-      {/* Morning bloating, compared later against the pill color */}
-      <CollapsibleCard
-        id="quests-bloat"
-        title={`נפיחות בוקר ${!isToday ? `(${dayNameHe})` : ""}`}
-        badge={
-          activeDayData.bloat
-            ? `נפיחות: ${activeDayData.bloat}${areas.length ? ` · ${areas.join(", ")}` : ""}`
-            : `לפני אוכל ושתייה · +${BLOAT_REWARD} מטבעות`
-        }
-        icon={Droplet}
-      >
-        <div className="space-y-4">
-          <div className="space-y-2">
-            <p className="text-xs text-soft">
-              1 = בלי נפיחות • 5 = נפוחה מאוד (עדיף לבדוק לפני אוכל ושתייה)
+        {/* 2. Morning acid check */}
+        <Section
+          icon={Flame}
+          title="חומציות בוקר"
+          hint="1 = רגוע • 5 = צורב · +2 מטבעות"
+          done={!!activeDayData.acid}
+        >
+          <div className="flex gap-2">
+            {[1, 2, 3, 4, 5].map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                aria-pressed={activeDayData.acid === lvl}
+                onClick={() =>
+                  updateDay(activeDateKey, { acid: lvl }, activeDayData.acid ? 0 : 2)
+                }
+                className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
+                  activeDayData.acid === lvl
+                    ? "bg-lilac text-space shadow-lg shadow-lilac/30"
+                    : "bg-white/5 text-soft"
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
+          {activeDayData.acid >= 4 && (
+            <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/15 p-3 text-xs text-blush">
+              <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+              החומציות גבוהה — מומלץ להתחיל עם מאפין פולנטה רך להרגעת הקיבה.
             </p>
-            <div className="flex gap-2">
-              {[1, 2, 3, 4, 5].map((lvl) => (
-                <button
-                  key={lvl}
-                  type="button"
-                  aria-pressed={activeDayData.bloat === lvl}
-                  onClick={() =>
-                    updateDay(
-                      activeDateKey,
-                      { bloat: lvl },
-                      activeDayData.bloat ? 0 : BLOAT_REWARD,
-                    )
-                  }
-                  className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
-                    activeDayData.bloat === lvl
-                      ? "bg-lilac text-space shadow-lg shadow-lilac/30"
-                      : "bg-white/5 text-soft"
-                  }`}
-                >
-                  {lvl}
-                </button>
-              ))}
-            </div>
+          )}
+        </Section>
+
+        {/* 3. Morning bloating, compared later against the pill color */}
+        <Section
+          icon={Droplet}
+          title="נפיחות בוקר"
+          hint={`1 = בלי • 5 = נפוחה מאוד · לפני אוכל ושתייה · +${BLOAT_REWARD} מטבעות`}
+          done={!!activeDayData.bloat}
+        >
+          <div className="flex gap-2">
+            {[1, 2, 3, 4, 5].map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                aria-pressed={activeDayData.bloat === lvl}
+                onClick={() =>
+                  updateDay(
+                    activeDateKey,
+                    { bloat: lvl },
+                    activeDayData.bloat ? 0 : BLOAT_REWARD,
+                  )
+                }
+                className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
+                  activeDayData.bloat === lvl
+                    ? "bg-lilac text-space shadow-lg shadow-lilac/30"
+                    : "bg-white/5 text-soft"
+                }`}
+              >
+                {lvl}
+              </button>
+            ))}
           </div>
 
           <div className="space-y-2">
@@ -422,8 +408,8 @@ export default function MorningCheckIn() {
           </div>
 
           <BloatSummary />
-        </div>
-      </CollapsibleCard>
-    </div>
+        </Section>
+      </div>
+    </CollapsibleCard>
   );
 }

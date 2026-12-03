@@ -187,7 +187,24 @@ export default function Nutrition() {
         </div>
       </CollapsibleCard>
 
-      {/* 2. קופת הנשנושים השבועית (id kept from the old sweet bank so collapse state stays) */}
+      {/* 2. שתייה היום: 3 בקבוקי מים + מונסטר */}
+      <CollapsibleCard
+        id="nutrition-water"
+        title="שתייה היום: מים ומונסטר"
+        badge={`${liters(waterMl)} / ${liters(WATER_GOAL_ML)} ליטר • מונסטר ${week.monster}/${MONSTER_LIMIT} השבוע`}
+        icon={Droplets}
+      >
+        <WaterTracker />
+        <div className="space-y-3 border-t border-white/10 pt-3">
+          <p className="flex items-center gap-2 text-sm font-bold text-moon">
+            <Zap className="h-4 w-4 text-lilac" aria-hidden />
+            משקאות אנרגיה: מונסטר
+          </p>
+          <MonsterTracker />
+        </div>
+      </CollapsibleCard>
+
+      {/* 3. קופת הנשנושים השבועית (id kept from the old sweet bank so collapse state stays) */}
       <CollapsibleCard
         id="nutrition-sweet-bank"
         title="קופת הנשנושים השבועית"
@@ -200,29 +217,7 @@ export default function Nutrition() {
       >
         <SnackBank />
       </CollapsibleCard>
-
-      {/* 3. מונסטר: מונה שבועי */}
-      <CollapsibleCard
-        id="nutrition-monster"
-        title="משקאות אנרגיה: מונסטר"
-        badge={`${week.monster}/${MONSTER_LIMIT} פחיות השבוע${today.monster ? " • היום סומן" : ""}`}
-        icon={Zap}
-      >
-        <MonsterTracker />
-      </CollapsibleCard>
-
-
-      {/* 4. שתיית מים: 3 בקבוקים לאורך היום */}
-      <CollapsibleCard
-        id="nutrition-water"
-        title="שתיית מים: 3 בקבוקים ביום"
-        badge={`${liters(waterMl)} / ${liters(WATER_GOAL_ML)} ליטר`}
-        icon={Droplets}
-      >
-        <WaterTracker />
-      </CollapsibleCard>
-
-      {/* 5. שגרת ערב: מצרבות, נוזלים ושינה */}
+      {/* 4. שגרת ערב: מצרבות, נוזלים ושינה */}
       <CollapsibleCard
         id="nutrition-reflux"
         title="שגרת ערב: מצרבות, נוזלים ושינה"
@@ -267,11 +262,11 @@ export default function Nutrition() {
         </div>
       </CollapsibleCard>
 
-      {/* 6. מדריך מלחים ונוזלים (קריאה בלבד) */}
+      {/* 5. מדריכים: מלחים ונשנושים (קריאה בלבד) */}
       <CollapsibleCard
         id="nutrition-salt-guide"
-        title="מדריך מלחים ונוזלים ל-PCOS"
-        badge="אשלגן, נתרן, תיבול חכם ואינסולין"
+        title="מדריכים: מלחים, נוזלים ונשנושים"
+        badge="אשלגן ונתרן ל-PCOS • כללי הנשנושים והכמויות"
         icon={BookOpen}
       >
         <SaltGuide />

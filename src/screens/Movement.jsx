@@ -154,69 +154,6 @@ export default function Movement() {
         </section>
       )}
 
-      {/* Pre-workout Breathing Check (Collapsible) */}
-      <CollapsibleCard
-        id="movement-breathing"
-        title="בדיקת נשימה לפני אימון"
-        badge={heavy ? "כבדה 🫁" : "רגילה 🌿"}
-        icon={Wind}
-      >
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-xs text-soft">איך הנשימה במנוחה עכשיו?</p>
-            <button
-              aria-pressed={heavy}
-              onClick={() => updateToday({ heavyBreathing: !heavy })}
-              className={`shrink-0 rounded-2xl px-4 py-2 text-xs font-bold transition ${
-                heavy ? "bg-blush text-space" : "bg-mint/20 text-mint"
-              }`}
-            >
-              {heavy ? "כבדה 🫁" : "רגילה 🌿"}
-            </button>
-          </div>
-          {heavy && (
-            <p className="rounded-2xl border border-blush/40 bg-blush/15 p-3 text-xs text-blush">
-              💗 הנשימה כבדה היום — נוותר על אירובי. מתיחות עדינות זה ניצחון
-              מלא, עם אותם מטבעות.
-            </p>
-          )}
-        </div>
-      </CollapsibleCard>
-
-      {/* SOS Mode Toggle (Low Energy / Asthma Fallback - Collapsible) */}
-      <CollapsibleCard
-        id="movement-sos"
-        title="מצב SOS (עייפות משמרת / אסתמה)"
-        badge={sosMode ? "פעיל 🫁" : "כבוי"}
-        icon={LifeBuoy}
-        headerClassName={
-          sosMode ? "!border-blush/50 !bg-blush/10 text-blush" : ""
-        }
-      >
-        <div className="flex items-center justify-between p-1 text-right">
-          <div className="text-xs text-soft">
-            החלפה אוטומטית לרוטינת מתיחות עמידה עדינה של 8 דק׳ (100% מוגן גב
-            ואסתמה)
-          </div>
-
-          <button
-            type="button"
-            role="switch"
-            aria-checked={sosMode}
-            onClick={() => setCabin((s) => ({ ...s, sosMode: !s.sosMode }))}
-            className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-              sosMode ? "bg-blush" : "bg-white/20"
-            }`}
-          >
-            <span
-              className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-space shadow-md transition duration-200 ${
-                sosMode ? "-translate-x-5" : "translate-x-0"
-              }`}
-            />
-          </button>
-        </div>
-      </CollapsibleCard>
-
       {/* Daily Spine-Safe Workout — rotates every day (lib/workoutRotation.js) */}
       <CollapsibleCard
         id="movement-daily-workout"
@@ -225,11 +162,71 @@ export default function Movement() {
             ? "אימון מצב SOS מותאם אישית"
             : `אימון יום ${dayNameHe}: תנועה מותאמת לגב 🌸`
         }
-        badge={`${typeInfo.emoji} ${typeInfo.label} • ${workout.durationMinutes} דק׳`}
+        badge={[
+          `${typeInfo.emoji} ${typeInfo.label} • ${workout.durationMinutes} דק׳`,
+          sosMode && "SOS פעיל",
+          heavy && "נשימה כבדה",
+        ]
+          .filter(Boolean)
+          .join(" • ")}
         icon={ShieldCheck}
         headerClassName={sosMode ? "!border-blush/50" : "!border-mint/40"}
       >
         <div className="space-y-4">
+          {/* Before the workout: breathing check and SOS mode both adapt today's workout */}
+          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/5 text-xs">
+            <div className="flex items-center justify-between gap-3 p-3">
+              <span className="flex items-center gap-2 text-soft">
+                <Wind className="h-4 w-4 shrink-0 text-lilac" aria-hidden />
+                איך הנשימה במנוחה עכשיו?
+              </span>
+              <button
+                type="button"
+                aria-pressed={heavy}
+                onClick={() => updateToday({ heavyBreathing: !heavy })}
+                className={`shrink-0 rounded-xl px-3 py-1.5 font-bold transition ${
+                  heavy ? "bg-blush text-space" : "bg-mint/20 text-mint"
+                }`}
+              >
+                {heavy ? "כבדה 🫁" : "רגילה 🌿"}
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-3 p-3">
+              <span className="flex items-start gap-2 text-soft">
+                <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0 text-lilac" aria-hidden />
+                <span>
+                  <span className="block font-semibold text-moon">
+                    מצב SOS (עייפות משמרת / אסתמה)
+                  </span>
+                  <span className="text-2xs text-muted">
+                    מתיחות עמידה עדינות של 8 דק׳, מוגן גב ואסתמה
+                  </span>
+                </span>
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={sosMode}
+                aria-label="מצב SOS"
+                onClick={() => setCabin((s) => ({ ...s, sosMode: !s.sosMode }))}
+                className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
+                  sosMode ? "bg-blush" : "bg-white/20"
+                }`}
+              >
+                <span
+                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-space shadow-md transition duration-200 ${
+                    sosMode ? "-translate-x-5" : "translate-x-0"
+                  }`}
+                />
+              </button>
+            </div>
+          </div>
+          {heavy && (
+            <p className="rounded-2xl border border-blush/40 bg-blush/15 p-3 text-xs text-blush">
+              💗 הנשימה כבדה היום — נוותר על אירובי. מתיחות עדינות זה ניצחון
+              מלא, עם אותם מטבעות.
+            </p>
+          )}
           {ADAPTED_NOTE[adaptedReason] && (
             <p className="rounded-xl border border-mint/30 bg-mint/10 px-3 py-2 text-2xs font-semibold text-mint">
               {ADAPTED_NOTE[adaptedReason]}

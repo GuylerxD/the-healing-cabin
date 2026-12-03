@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   Scale,
   Shirt,
@@ -10,11 +9,7 @@ import {
 } from "lucide-react";
 import { todayKey, updateToday, useCabin, useToday } from "../store";
 import { compareBy, daysUntilNextWeighIn, smooth } from "../lib/tracking";
-import {
-  isValidWeight,
-  recordWeighIn,
-  WEEKLY_WEIGH_REWARD as WEIGH_REWARD,
-} from "../lib/weight";
+import { WEEKLY_WEIGH_REWARD as WEIGH_REWARD } from "../lib/weight";
 import CollapsibleCard from "../components/CollapsibleCard";
 import JourneyToEastWeightTracker from "../components/JourneyToEastWeightTracker";
 import MorningCheckIn from "../components/MorningCheckIn";
@@ -113,9 +108,7 @@ function Insight({ label, days, predicate }) {
 export default function Tracking() {
   const { weighIns, days, doctorPrep } = useCabin();
   const today = useToday();
-  const [kg, setKg] = useState("");
   const wait = daysUntilNextWeighIn(weighIns, todayKey());
-  const kgNum = Number(kg);
   const hasInsights = [
     (d) => d.workouts?.length > 0,
     (d) => !!d.earlyDinner,
@@ -128,17 +121,10 @@ export default function Tracking() {
   const trackedDays = Object.values(days).filter(
     (d) => d.energy != null || d.backPain != null,
   ).length;
-  const validKg = isValidWeight(kgNum);
-
-  const saveWeight = () => {
-    if (!validKg || wait > 0) return;
-    recordWeighIn(kgNum);
-    setKg("");
-  };
 
   return (
     <div className="space-y-3">
-      {/* 1. צ׳ק-אין בוקר: חומציות + זואלי (moved from the removed הקצב tab) */}
+      {/* 1. צ׳ק-אין בוקר: גלולה, חומציות ונפיחות */}
       <MorningCheckIn />
 
       {/* לפגישה הבאה עם הרופא/ה: בדיקות דם ושאלות */}
@@ -151,14 +137,14 @@ export default function Tracking() {
         <DoctorPrep />
       </CollapsibleCard>
 
-      {/* 2. אנרגיה, מצב רוח ו-PCOS (Collapsible) */}
+      {/* 2. איך אני מרגישה היום: אנרגיה, מצב רוח, גב ובגדי היעד */}
       <CollapsibleCard
         id="tracking-energy"
-        title="אנרגיה, מצב רוח ו-PCOS"
+        title="איך אני מרגישה היום"
         badge={
           today.energy
-            ? `אנרגיה: ${today.energy}/5 • גב: ${PAIN[today.backPain ?? 0]}`
-            : "מעקב יומי קצר"
+            ? `אנרגיה: ${today.energy}/5 • גב: ${PAIN[today.backPain ?? 0]}${today.fit ? ` • בגדים: ${FIT.find(([id]) => id === today.fit)?.[1]}` : ""}`
+            : "אנרגיה, מצב רוח, גב ובגדי היעד"
         }
         icon={Zap}
       >
@@ -222,88 +208,58 @@ export default function Tracking() {
               ))}
             </div>
           </div>
+          <div className="space-y-2">
+            <p className="flex items-center gap-1.5 text-xs text-soft">
+              <Shirt className="h-3.5 w-3.5" aria-hidden />
+              איך מרגישים בגדי היעד היום?
+            </p>
+            <div className="grid grid-cols-3 gap-2 text-sm font-bold">
+              {FIT.map(([id, label]) => (
+                <button
+                  key={id}
+                  aria-pressed={today.fit === id}
+                  onClick={() => updateToday({ fit: id })}
+                  className={`rounded-2xl py-2.5 transition ${
+                    today.fit === id
+                      ? "bg-mint/20 text-mint ring-1 ring-mint"
+                      : "bg-white/5 text-soft"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </CollapsibleCard>
 
-      {/* 3. בגדי היעד (Collapsible) */}
-      <CollapsibleCard
-        id="tracking-quick-check"
-        title="איך מרגישים בגדי היעד היום?"
-        badge={
-          today.fit
-            ? FIT.find(([id]) => id === today.fit)?.[1] || "סומן"
-            : "בחירת תחושת בגדים"
-        }
-        icon={Shirt}
-      >
-        <div className="grid grid-cols-3 gap-2 text-sm font-bold">
-          {FIT.map(([id, label]) => (
-            <button
-              key={id}
-              aria-pressed={today.fit === id}
-              onClick={() => updateToday({ fit: id })}
-              className={`rounded-2xl py-3 transition ${
-                today.fit === id
-                  ? "bg-mint/20 text-mint ring-1 ring-mint"
-                  : "bg-white/5 text-soft"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </CollapsibleCard>
-
-      {/* 4. המסע למזרח 2027: מפת ירידה במשקל (Gamified Weight Tracker) */}
-      <CollapsibleCard
-        id="tracking-journey-weight"
-        title="המסע למזרח 2027: מפת ירידה במשקל"
-        badge="מ-99 ק״ג עד 60 ק״ג • תחנות סיאול וטוקיו"
-        icon={Scale}
-      >
-        <JourneyToEastWeightTracker />
-      </CollapsibleCard>
-
-      {/* 5. שקילה שבועית וגרף מגמה (Collapsible) */}
+      {/* 3. משקל: המסע למזרח, שקילה שבועית וגרף מגמה (one weight input: the journey map's) */}
       <CollapsibleCard
         id="tracking-weighin"
-        title="שקילה שבועית רגועה וגרף מגמה"
+        title="משקל והמסע למזרח"
         badge={
           weighIns.length > 0
             ? `${weighIns[weighIns.length - 1].kg} ק״ג אחרון • ${wait > 0 ? `עוד ${wait} ימים לשקילה` : "מוכנה לשקילה"}`
-            : "שקילה אחת לשבוע"
+            : "מ-99 ק״ג עד 60 ק״ג • שקילה אחת לשבוע"
         }
         icon={Scale}
       >
         <div className="space-y-3">
+          <JourneyToEastWeightTracker />
+          <p className="text-xs font-bold text-moon">מגמה חודשית</p>
           <TrendChart weighIns={weighIns} />
           {wait > 0 ? (
             <p className="rounded-2xl bg-white/5 p-3 text-xs text-soft">
               השקילה הבאה בעוד {wait} ימים 🌙 הגוף משתנה לאט — וזה בסדר גמור.
             </p>
           ) : (
-            <div className="flex gap-2">
-              <input
-                type="number"
-                inputMode="decimal"
-                step="0.1"
-                placeholder="משקל בק״ג"
-                value={kg}
-                onChange={(e) => setKg(e.target.value)}
-                className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-2 text-moon placeholder:text-muted"
-              />
-              <button
-                disabled={!validKg}
-                onClick={saveWeight}
-                className="flex items-center gap-1 rounded-2xl bg-lilac px-4 py-2 text-sm font-bold text-space disabled:opacity-40"
-              >
-                שמירה · <CoinAmount amount={`+${WEIGH_REWARD}`} />
-              </button>
-            </div>
+            <p className="flex items-center gap-1 rounded-2xl bg-mint/10 p-3 text-xs text-mint">
+              מוכנה לשקילה השבועית: ״עדכון משקל״ למעלה ·{" "}
+              <CoinAmount amount={`+${WEIGH_REWARD}`} />
+            </p>
           )}
         </div>
       </CollapsibleCard>
-
       {/* 6. מה עוזר לי? (Collapsible) */}
       <CollapsibleCard
         id="tracking-history"

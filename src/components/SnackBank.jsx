@@ -7,7 +7,6 @@ import {
   Footprints,
   Soup,
   TriangleAlert,
-  BookOpen,
 } from "lucide-react";
 import {
   useCabin,
@@ -243,29 +242,9 @@ export default function SnackBank() {
         )}
       </div>
 
-      {/* The plan's rules */}
-      <details className="rounded-2xl bg-white/5 p-3 text-xs text-soft">
-        <summary className="flex cursor-pointer items-center gap-1.5 font-bold text-moon">
-          <BookOpen className="h-3.5 w-3.5 text-lilac" aria-hidden />
-          הכללים של התוכנית והכמויות
-        </summary>
-        <ul className="mt-2 list-disc space-y-1 pr-4">
-          {SNACKS.filter((s) => s.portion).map((s) => (
-            <li key={s.id}>
-              <strong className="text-moon">
-                {s.label} (עד {s.limit} בשבוע):
-              </strong>{" "}
-              {s.portion}
-            </li>
-          ))}
-          <li>מעבירים מראש לקערית קטנה לפני שמתיישבים, וחולקים עם גיא.</li>
-          <li>במבה קלאסית בלבד: הגרסאות הממולאות והמצופות מוסיפות סוכר.</li>
-          <li>
-            ערב עם מונסטר: רק במבה קלאסית, דובונים או נשנוש ביתי, בלי צ׳יטוס או
-            פופקו.
-          </li>
-        </ul>
-      </details>
+      <p className="text-2xs text-muted">
+        הכללים והכמויות המלאים נמצאים בכרטיס ״מדריכים״ בתחתית הטאב.
+      </p>
     </div>
   );
 }
