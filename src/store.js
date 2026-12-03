@@ -10,7 +10,7 @@ import {
 const KEY = "healing-cabin-v1";
 const DEFAULTS = {
   coins: 0,
-  days: {}, // { 'YYYY-MM-DD': { acid, qlaira, protein, ... } } — daily quests reset by date key
+  days: {}, // { 'YYYY-MM-DD': { acid, qlaira, pillSet, bloat, bloatAreas, edema, protein, ... } } — daily quests reset by date key
   weighIns: [], // [{ date, kg }]
   owned: [], // pet accessory ids
   badges: [], // earned badge ids
@@ -248,6 +248,7 @@ export function toggleSectionCollapsed(id, forcedState = null) {
 export const SECTION_IDS = [
   "quests-acid",
   "quests-qlaira",
+  "quests-bloat",
   "movement-breathing",
   "movement-sos",
   "movement-daily-workout",
