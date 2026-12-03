@@ -122,7 +122,7 @@ export default function PillReminderToggle({ onNotificationSent }) {
   }
 
   return (
-    <section className="glass space-y-4 p-5 text-right" dir="rtl">
+    <section className="glass space-y-3 p-4 text-right" dir="rtl">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div

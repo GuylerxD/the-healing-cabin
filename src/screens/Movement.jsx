@@ -100,10 +100,10 @@ export default function Movement() {
     : extras;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* Back Relief Advice Bubble when back pain is high */}
       {isBackPainHigh && (
-        <section className="p-5 rounded-3xl bg-blush/10 border border-blush/50 backdrop-blur-lg space-y-3">
+        <section className="p-4 rounded-3xl bg-blush/10 border border-blush/50 backdrop-blur-lg space-y-3">
           <div className="flex items-center gap-2">
             <Flame className="h-5 w-5 text-blush animate-pulse" />
             <h2 className="font-bold text-blush text-base">
@@ -160,7 +160,6 @@ export default function Movement() {
         title="בדיקת נשימה לפני אימון"
         badge={heavy ? "כבדה 🫁" : "רגילה 🌿"}
         icon={Wind}
-        defaultOpen={true}
       >
         <div className="space-y-3">
           <div className="flex items-center justify-between gap-3">
@@ -190,7 +189,6 @@ export default function Movement() {
         title="מצב SOS (עייפות משמרת / אסתמה)"
         badge={sosMode ? "פעיל 🫁" : "כבוי"}
         icon={LifeBuoy}
-        defaultOpen={true}
         headerClassName={
           sosMode ? "!border-blush/50 !bg-blush/10 text-blush" : ""
         }
@@ -229,7 +227,6 @@ export default function Movement() {
         }
         badge={`${typeInfo.emoji} ${typeInfo.label} • ${workout.durationMinutes} דק׳`}
         icon={ShieldCheck}
-        defaultOpen={true}
         headerClassName={sosMode ? "!border-blush/50" : "!border-mint/40"}
       >
         <div className="space-y-4">
@@ -339,7 +336,6 @@ export default function Movement() {
         title="המסע למזרח: בדרך לקוריאה ויפן"
         badge="מד צעדים ומרחק"
         icon={Compass}
-        defaultOpen={false}
       >
         <JourneyToEastMap />
       </CollapsibleCard>
@@ -350,7 +346,6 @@ export default function Movement() {
         title="עוד אפשרויות להיום"
         badge={`${visibleWorkouts.length} אימונים • מתחלפים כל יום`}
         icon={Dumbbell}
-        defaultOpen={false}
       >
         <div className="space-y-3 pt-1">
           {isBackPainHigh && (

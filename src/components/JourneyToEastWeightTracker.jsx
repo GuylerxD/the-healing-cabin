@@ -117,9 +117,9 @@ export default function JourneyToEastWeightTracker() {
   };
 
   return (
-    <div className="space-y-4 text-right" dir="rtl">
+    <div className="space-y-3 text-right" dir="rtl">
       {/* Main Glassmorphism Card */}
-      <section className="glass relative overflow-hidden p-5 space-y-4 border-mint/30 shadow-xl">
+      <section className="glass relative overflow-hidden p-4 space-y-3 border-mint/30 shadow-xl">
         {/* Glow ambient background effect */}
         <div className="absolute -top-12 -left-12 h-32 w-32 rounded-full bg-lilac/20 blur-3xl pointer-events-none" />
         <div className="absolute -bottom-12 -right-12 h-32 w-32 rounded-full bg-mint/20 blur-3xl pointer-events-none" />

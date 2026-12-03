@@ -110,14 +110,13 @@ export default function Cabin() {
     });
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* 1. החדר האינטראקטיבי של מוצ׳י וצ׳ארלי (Cozy Virtual Room Canvas) */}
       <CollapsibleCard
         id="cabin-pet-room"
         title="הבקתה האינטראקטיבית של מוצ׳י וצ׳ארלי"
         badge={resting ? "שנ״צ משותף בעיצומו 💤" : "מגע, משחק ותאורת אווירה"}
         icon={PawPrint}
-        defaultOpen={true}
       >
         <CozyPetRoom
           resting={resting}
@@ -133,7 +132,6 @@ export default function Cabin() {
         title="מדליות והישגי ריפוי"
         badge="פרסי מטבעות לחדר"
         icon={Star}
-        defaultOpen={false}
       >
         <AchievementBadges />
       </CollapsibleCard>
@@ -144,7 +142,6 @@ export default function Cabin() {
         title="חנות אביזרים"
         badge={`${owned.length} מתוך ${SHOP.length} נרכשו`}
         icon={ShoppingBag}
-        defaultOpen={false}
       >
         <div className="grid grid-cols-2 gap-2">
           {SHOP.map((item) => {

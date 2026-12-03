@@ -18,7 +18,7 @@
   --text-2xs--line-height: 1rem;
 }
 
-/* Spacing scale: 1 · 1.5 · 2 · 3 · 4 · 5 · 6 (Tailwind units). Cards pad 5, gaps between cards 5. */
+/* Spacing scale: 1 · 1.5 · 2 · 3 · 4 · 5 · 6 (Tailwind units). Kept compact so phone screens scroll less: cards pad 4 (headers py-3), gaps between cards 3. */
 @utility glass {
   @apply rounded-3xl border border-white/10 bg-white/5 backdrop-blur-lg;
 }

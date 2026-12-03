@@ -108,7 +108,6 @@ export default function MorningCheckIn() {
             : "1 = רגוע • 5 = צורב · +2 מטבעות"
         }
         icon={Flame}
-        defaultOpen={true}
       >
         <div className="space-y-3">
           <p className="text-xs text-soft">
@@ -155,7 +154,6 @@ export default function MorningCheckIn() {
             : "גלולה יומית · +4 מטבעות"
         }
         icon={Pill}
-        defaultOpen={true}
         headerClassName={
           activeDayData.qlaira ? "!border-mint/50 !bg-mint/10 text-mint" : ""
         }

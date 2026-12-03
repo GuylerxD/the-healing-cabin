@@ -60,14 +60,13 @@ export default function Nutrition() {
   };
 
   return (
-    <div className="space-y-4 text-right" dir="rtl">
+    <div className="space-y-3 text-right" dir="rtl">
       {/* 1. Nutrition Dashboard: Calories & Protein Progress Bars */}
       <CollapsibleCard
         id="nutrition-protein-bar"
         title="דשבורד תזונה יומי ומדדים"
         badge={`${calories} קק״ל • ${protein}ג׳ חלבון`}
         icon={Flame}
-        defaultOpen={true}
       >
         <div className="space-y-4">
           {/* Calories Progress Bar (Goal: 1600 - 1700 kcal) */}
@@ -173,7 +172,6 @@ export default function Nutrition() {
         title="קופת המתוקים ואתגר התזמון"
         badge="תקציב 4 אסימונים שבועי • מגן הגלוקוז"
         icon={Sparkles}
-        defaultOpen={true}
       >
         <SweetBank />
       </CollapsibleCard>
@@ -184,7 +182,6 @@ export default function Nutrition() {
         title="שתיית מים וחליטות מאזנות סוכר"
         badge={`${waterCups} / ${WATER_GOAL_CUPS} כוסות (2 ליטר)`}
         icon={Droplets}
-        defaultOpen={true}
       >
         <div className="space-y-3">
           {/* 8 Water Cup Bubbles */}
@@ -227,7 +224,6 @@ export default function Nutrition() {
         title="שגרת ערב בריאה (הגנה מצרבות)"
         badge={today.earlyDinner ? "הושלם" : "3 שעות לפני שינה"}
         icon={Trophy}
-        defaultOpen={true}
       >
         <button
           aria-pressed={!!today.earlyDinner}

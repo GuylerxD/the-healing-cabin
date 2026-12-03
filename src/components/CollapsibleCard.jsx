@@ -15,7 +15,7 @@ export default function CollapsibleCard({
   // If `id` is provided, collapse state is persisted in the global store across tabs.
   // When collapsedSections[id] is true => card is collapsed (!isOpen).
   // When collapsedSections[id] is false => card is expanded (isOpen).
-  // If undefined => falls back to defaultOpen.
+  // If undefined => falls back to defaultOpen (closed). Keep in sync with toggleSectionCollapsed.
   const isCollapsed =
     id && collapsedSections && id in collapsedSections
       ? !!collapsedSections[id]
@@ -38,11 +38,11 @@ export default function CollapsibleCard({
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}
-        className={`flex w-full items-center justify-between p-5 text-right transition hover:bg-white/[0.03] ${headerClassName}`}
+        className={`flex w-full items-center justify-between px-4 py-3 text-right transition hover:bg-white/[0.03] ${headerClassName}`}
       >
         <div className="flex items-center gap-3">
           {Icon && (
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-lilac/15 text-lilac shrink-0">
+            <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-lilac/15 text-lilac shrink-0">
               <Icon className="h-4 w-4" />
             </div>
           )}
@@ -68,7 +68,7 @@ export default function CollapsibleCard({
       </button>
 
       {isOpen && (
-        <div className="border-t border-white/10 p-5 space-y-4 animate-fade-in">
+        <div className="border-t border-white/10 p-4 space-y-3 animate-fade-in">
           {children}
         </div>
       )}

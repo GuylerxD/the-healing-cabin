@@ -127,7 +127,7 @@ export default function Tracking() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {/* 1. צ׳ק-אין בוקר: חומציות + זואלי (moved from the removed הקצב tab) */}
       <MorningCheckIn />
 
@@ -141,7 +141,6 @@ export default function Tracking() {
             : "מעקב יומי קצר"
         }
         icon={Zap}
-        defaultOpen={true}
       >
         <div className="space-y-4">
           <div className="space-y-2">
@@ -216,7 +215,6 @@ export default function Tracking() {
             : "בחירת תחושת בגדים"
         }
         icon={Shirt}
-        defaultOpen={true}
       >
         <div className="grid grid-cols-3 gap-2 text-sm font-bold">
           {FIT.map(([id, label]) => (
@@ -242,7 +240,6 @@ export default function Tracking() {
         title="המסע למזרח 2027: מפת ירידה במשקל"
         badge="מ-99 ק״ג עד 60 ק״ג • תחנות סיאול וטוקיו"
         icon={Scale}
-        defaultOpen={true}
       >
         <JourneyToEastWeightTracker />
       </CollapsibleCard>
@@ -257,7 +254,6 @@ export default function Tracking() {
             : "שקילה אחת לשבוע"
         }
         icon={Scale}
-        defaultOpen={true}
       >
         <div className="space-y-3">
           <TrendChart weighIns={weighIns} />
@@ -294,7 +290,6 @@ export default function Tracking() {
         title="מה עוזר לי? (תובנות)"
         badge="ממוצע בימים עם / בלי"
         icon={Sparkles}
-        defaultOpen={false}
       >
         {!hasInsights ? (
           <div className="flex items-start gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-4">

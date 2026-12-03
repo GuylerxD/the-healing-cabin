@@ -20,7 +20,8 @@ const DEFAULTS = {
   calorieGoal: 1650, // kcal/day target (range 1600 - 1700 kcal)
   recoveryStart: null, // ms timestamp while Active Recovery runs (survives closing the app)
   longGoal: "", // optional free-text long-term goal shown in the header
-  collapsedSections: {}, // { [sectionId]: boolean } - persisted collapse state
+  collapsedSections: {}, // { [sectionId]: boolean } - persisted collapse state; missing = closed
+  cardsStartClosed: true, // migration flag, see load()
   currentWeight: 99, // Current weight in kg (starting baseline: 99kg)
   startWeight: 99, // Starting weight (99kg)
   goalWeight: 60, // Final goal weight (60kg)
@@ -53,6 +54,12 @@ function load() {
       "customMealPlanDay",
     ]) {
       delete saved[k];
+    }
+    // Cards now start closed. Once, drop open/closed states saved under the old
+    // open-by-default layout so every card starts closed; later toggles persist.
+    if (!saved.cardsStartClosed) {
+      saved.collapsedSections = {};
+      saved.cardsStartClosed = true;
     }
     return { ...DEFAULTS, ...saved };
   } catch {
@@ -226,7 +233,7 @@ export function updateDay(dateKey, patch, coins = 0) {
 export function toggleSectionCollapsed(id, forcedState = null) {
   setCabin((s) => {
     const current = s.collapsedSections ?? {};
-    const nextVal = forcedState !== null ? forcedState : !current[id];
+    const nextVal = forcedState !== null ? forcedState : !(current[id] ?? true); // missing = closed
     return {
       ...s,
       collapsedSections: {
@@ -265,7 +272,7 @@ export const SECTION_IDS = [
 ];
 
 export const areAllSectionsCollapsed = (collapsedSections = {}) =>
-  SECTION_IDS.every((id) => collapsedSections[id] === true);
+  SECTION_IDS.every((id) => collapsedSections[id] !== false); // missing = closed
 
 export function setAllSectionsCollapsed(collapsed = true) {
   setCabin((s) => {
