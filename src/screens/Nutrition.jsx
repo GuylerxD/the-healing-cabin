@@ -3,18 +3,19 @@ import {
   Flame,
   Trophy,
   Droplets,
-  GlassWater,
-  CheckCircle2,
   Sparkles,
   Undo2,
   Check,
   Zap,
+  Lightbulb,
 } from "lucide-react";
 import { updateToday, useCabin, useToday, sweetWeekKey } from "../store";
 import { SNACK_BY_ID, MONSTER_LIMIT, snackWeekStats } from "../lib/snackBank";
 import CollapsibleCard from "../components/CollapsibleCard";
 import SnackBank from "../components/SnackBank";
 import MonsterTracker from "../components/MonsterTracker";
+import WaterTracker from "../components/WaterTracker";
+import { WATER_GOAL_ML, waterMlOf, liters } from "../lib/water";
 import CoinAmount from "../components/CoinAmount";
 
 const PROTEIN_ADDS = [
@@ -24,7 +25,27 @@ const PROTEIN_ADDS = [
   { label: "🥣 יוגורט / קוטג'", grams: 15 },
 ];
 
-const WATER_GOAL_CUPS = 8;
+// Evening routine: [field, label, hint, coins]
+const EVENING = [
+  [
+    "earlyDinner",
+    "סיימתי ארוחת ערב 3 שעות לפני השינה",
+    "שומר מצרבת וריפלוקס",
+    4,
+  ],
+  [
+    "calfRaises",
+    "פמפום שוקיים: 2–3 דקות הרמת עקבים מול המחשב",
+    "מפעיל את שריר הסולאוס ומזרים את הלימפה",
+    2,
+  ],
+  [
+    "legsUp",
+    "רגליים מורמות 5–15 דקות לפני השינה",
+    "על כרית או על הקיר, מעל גובה הלב, עם נשיפות ארוכות",
+    3,
+  ],
+];
 
 export default function Nutrition() {
   const { proteinGoal = 110, calorieGoal = 1650, days = {} } = useCabin();
@@ -34,7 +55,8 @@ export default function Nutrition() {
 
   const protein = today.protein ?? 0;
   const calories = today.calories ?? 0;
-  const waterCups = today.water ?? 0;
+  const waterMl = waterMlOf(today);
+  const eveningDone = EVENING.filter(([field]) => today[field]).length;
 
   const proteinPct = Math.min(100, Math.round((protein / proteinGoal) * 100));
   const caloriePct = Math.min(100, Math.round((calories / calorieGoal) * 100));
@@ -54,14 +76,6 @@ export default function Nutrition() {
       protein: Math.max(0, protein - last),
       quickProtein: quickProtein.slice(0, -1),
     });
-  };
-
-  const handleSetWater = (cupIndex) => {
-    const targetCups = cupIndex + 1;
-    const nextWater = waterCups === targetCups ? cupIndex : targetCups;
-    const rewardCoins =
-      nextWater === WATER_GOAL_CUPS && waterCups < WATER_GOAL_CUPS ? 2 : 0;
-    updateToday({ water: nextWater }, rewardCoins);
   };
 
   return (
@@ -195,84 +209,60 @@ export default function Nutrition() {
         <MonsterTracker />
       </CollapsibleCard>
 
-      {/* 3. מעקב שתיית מים וחליטות (Hydration Tracker) */}
+
+      {/* 4. שתיית מים: 3 בקבוקים לאורך היום */}
       <CollapsibleCard
         id="nutrition-water"
-        title="שתיית מים וחליטות מאזנות סוכר"
-        badge={`${waterCups} / ${WATER_GOAL_CUPS} כוסות (2 ליטר)`}
+        title="שתיית מים: 3 בקבוקים ביום"
+        badge={`${liters(waterMl)} / ${liters(WATER_GOAL_ML)} ליטר`}
         icon={Droplets}
       >
-        <div className="space-y-3">
-          {/* 8 Water Cup Bubbles */}
-          <div className="grid grid-cols-8 gap-2 pt-1">
-            {Array.from({ length: WATER_GOAL_CUPS }).map((_, i) => {
-              const isFilled = i < waterCups;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => handleSetWater(i)}
-                  aria-label={`כוס מים ${i + 1}`}
-                  className={`flex flex-col items-center justify-center rounded-2xl py-2.5 transition active:scale-90 ${
-                    isFilled
-                      ? "bg-sky-400/25 border border-sky-400 text-sky-300 shadow-md shadow-sky-400/20"
-                      : "bg-white/5 border border-white/10 text-muted/70 hover:bg-white/10"
-                  }`}
-                >
-                  <GlassWater
-                    className={`h-4 w-4 ${isFilled ? "animate-bounce" : ""}`}
-                  />
-                  <span className="text-2xs mt-1 font-mono">{i + 1}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {waterCups >= WATER_GOAL_CUPS && (
-            <div className="flex items-center gap-1.5 text-xs text-mint font-semibold">
-              <CheckCircle2 className="h-4 w-4" />
-              <span>הגעת ליעד השתייה היומי! שתית 2 ליטר מלאים 🎉 <CoinAmount amount="+2" /></span>
-            </div>
-          )}
-        </div>
+        <WaterTracker />
       </CollapsibleCard>
 
-      {/* 4. שמירה מצרבות (3 שעות לפני שינה - Collapsible) */}
+      {/* 5. שגרת ערב: מצרבות, נוזלים ושינה */}
       <CollapsibleCard
         id="nutrition-reflux"
-        title="שגרת ערב בריאה (הגנה מצרבות)"
-        badge={today.earlyDinner ? "הושלם" : "3 שעות לפני שינה"}
+        title="שגרת ערב: מצרבות, נוזלים ושינה"
+        badge={`${eveningDone}/${EVENING.length} הושלמו`}
         icon={Trophy}
       >
-        <button
-          aria-pressed={!!today.earlyDinner}
-          onClick={() =>
-            updateToday(
-              { earlyDinner: !today.earlyDinner },
-              today.earlyDinner ? -4 : 4,
-            )
-          }
-          className={`flex w-full items-center justify-between rounded-2xl px-4 py-3 text-right text-xs transition ${
-            today.earlyDinner
-              ? "bg-mint/15 text-mint border border-mint/40"
-              : "bg-white/5 text-soft"
-          }`}
-        >
-          <span>
-            סיימתי ארוחת ערב 3 שעות לפני השינה
-            <span className="block text-2xs opacity-70">
-              שומר מצרבת וריפלוקס • +4 מטבעות
-            </span>
-          </span>
-          <span
-            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
-              today.earlyDinner ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
-            }`}
-            aria-hidden
-          >
-            {today.earlyDinner && <Check className="h-4 w-4" />}
-          </span>
-        </button>
+        <div className="space-y-2">
+          {EVENING.map(([field, label, hint, coins]) => {
+            const done = !!today[field];
+            return (
+              <button
+                key={field}
+                type="button"
+                aria-pressed={done}
+                onClick={() => updateToday({ [field]: !done }, done ? -coins : coins)}
+                className={`flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-right text-xs transition ${
+                  done ? "bg-mint/15 text-mint border border-mint/40" : "bg-white/5 text-soft"
+                }`}
+              >
+                <span>
+                  {label}
+                  <span className="block text-2xs opacity-70">
+                    {hint} • <CoinAmount amount={`+${coins}`} />
+                  </span>
+                </span>
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
+                    done ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
+                  }`}
+                  aria-hidden
+                >
+                  {done && <Check className="h-4 w-4" />}
+                </span>
+              </button>
+            );
+          })}
+          <p className="flex items-start gap-2 pt-1 text-2xs text-muted">
+            <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            אימון כוח או הליכה נמרצת: לסיים 2–3 שעות לפני השינה. בשעות המאוחרות
+            רק תנועה עדינה ומתיחות.
+          </p>
+        </div>
       </CollapsibleCard>
     </div>
   );
