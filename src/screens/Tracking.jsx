@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { Scale, Shirt, Zap, Sparkles, TrendingDown, Lightbulb } from "lucide-react";
+import {
+  Scale,
+  Shirt,
+  Zap,
+  Sparkles,
+  TrendingDown,
+  Lightbulb,
+  Stethoscope,
+} from "lucide-react";
 import { todayKey, updateToday, useCabin, useToday } from "../store";
 import { compareBy, daysUntilNextWeighIn, smooth } from "../lib/tracking";
 import {
@@ -10,6 +18,8 @@ import {
 import CollapsibleCard from "../components/CollapsibleCard";
 import JourneyToEastWeightTracker from "../components/JourneyToEastWeightTracker";
 import MorningCheckIn from "../components/MorningCheckIn";
+import DoctorPrep from "../components/DoctorPrep";
+import { PREP_TOTAL, prepDoneCount } from "../lib/doctorPrep";
 import CoinAmount from "../components/CoinAmount";
 
 const FIT = [
@@ -101,7 +111,7 @@ function Insight({ label, days, predicate }) {
 }
 
 export default function Tracking() {
-  const { weighIns, days } = useCabin();
+  const { weighIns, days, doctorPrep } = useCabin();
   const today = useToday();
   const [kg, setKg] = useState("");
   const wait = daysUntilNextWeighIn(weighIns, todayKey());
@@ -130,6 +140,16 @@ export default function Tracking() {
     <div className="space-y-3">
       {/* 1. צ׳ק-אין בוקר: חומציות + זואלי (moved from the removed הקצב tab) */}
       <MorningCheckIn />
+
+      {/* לפגישה הבאה עם הרופא/ה: בדיקות דם ושאלות */}
+      <CollapsibleCard
+        id="tracking-doctor-prep"
+        title="לפגישה הבאה עם הרופא/ה"
+        badge={`${prepDoneCount(doctorPrep)}/${PREP_TOTAL} סומנו • בדיקות דם ושאלות`}
+        icon={Stethoscope}
+      >
+        <DoctorPrep />
+      </CollapsibleCard>
 
       {/* 2. אנרגיה, מצב רוח ו-PCOS (Collapsible) */}
       <CollapsibleCard

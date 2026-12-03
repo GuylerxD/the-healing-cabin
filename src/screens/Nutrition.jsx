@@ -8,6 +8,7 @@ import {
   Check,
   Zap,
   Lightbulb,
+  BookOpen,
 } from "lucide-react";
 import { updateToday, useCabin, useToday, sweetWeekKey } from "../store";
 import { SNACK_BY_ID, MONSTER_LIMIT, snackWeekStats } from "../lib/snackBank";
@@ -15,6 +16,7 @@ import CollapsibleCard from "../components/CollapsibleCard";
 import SnackBank from "../components/SnackBank";
 import MonsterTracker from "../components/MonsterTracker";
 import WaterTracker from "../components/WaterTracker";
+import SaltGuide from "../components/SaltGuide";
 import { WATER_GOAL_ML, waterMlOf, liters } from "../lib/water";
 import CoinAmount from "../components/CoinAmount";
 
@@ -263,6 +265,16 @@ export default function Nutrition() {
             רק תנועה עדינה ומתיחות.
           </p>
         </div>
+      </CollapsibleCard>
+
+      {/* 6. מדריך מלחים ונוזלים (קריאה בלבד) */}
+      <CollapsibleCard
+        id="nutrition-salt-guide"
+        title="מדריך מלחים ונוזלים ל-PCOS"
+        badge="אשלגן, נתרן, תיבול חכם ואינסולין"
+        icon={BookOpen}
+      >
+        <SaltGuide />
       </CollapsibleCard>
     </div>
   );

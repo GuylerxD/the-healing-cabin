@@ -39,6 +39,8 @@ const DEFAULTS = {
   petHappiness: { mochi: 85, charlie: 85 }, // legacy; migrated into `pets` on first tick
   pets: null, // tamagotchi state, see lib/pets.js: { mochi, charlie, updatedAt }
   selfCare: null, // personal-care routine, see components/SelfCareRoutine.jsx
+  doctorPrep: {}, // { [itemId]: true } next-visit checklist, see components/DoctorPrep.jsx
+  doctorNotes: "", // free-text notes from / for the visit
 };
 
 function load() {
@@ -261,6 +263,7 @@ export const SECTION_IDS = [
   "nutrition-monster",
   "nutrition-water",
   "nutrition-reflux",
+  "nutrition-salt-guide",
   "lifestyle-mochi-walks",
   "lifestyle-selfcare",
   "lifestyle-home-reset",
@@ -270,6 +273,7 @@ export const SECTION_IDS = [
   "tracking-quick-check",
   "tracking-energy",
   "tracking-history",
+  "tracking-doctor-prep",
   "cabin-pet-room",
   "cabin-badges",
   "cabin-shop",
