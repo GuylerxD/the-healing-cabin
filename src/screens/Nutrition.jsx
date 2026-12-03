@@ -8,10 +8,13 @@ import {
   Sparkles,
   Undo2,
   Check,
+  Zap,
 } from "lucide-react";
-import { updateToday, useCabin, useToday } from "../store";
+import { updateToday, useCabin, useToday, sweetWeekKey } from "../store";
+import { SNACK_BY_ID, MONSTER_LIMIT, snackWeekStats } from "../lib/snackBank";
 import CollapsibleCard from "../components/CollapsibleCard";
-import SweetBank from "../components/SweetBank";
+import SnackBank from "../components/SnackBank";
+import MonsterTracker from "../components/MonsterTracker";
 import CoinAmount from "../components/CoinAmount";
 
 const PROTEIN_ADDS = [
@@ -24,8 +27,10 @@ const PROTEIN_ADDS = [
 const WATER_GOAL_CUPS = 8;
 
 export default function Nutrition() {
-  const { proteinGoal = 110, calorieGoal = 1650 } = useCabin();
+  const { proteinGoal = 110, calorieGoal = 1650, days = {} } = useCabin();
   const today = useToday();
+  const week = snackWeekStats(days, sweetWeekKey());
+  const tonight = SNACK_BY_ID[today.snack];
 
   const protein = today.protein ?? 0;
   const calories = today.calories ?? 0;
@@ -166,14 +171,28 @@ export default function Nutrition() {
         </div>
       </CollapsibleCard>
 
-      {/* 2. קופת המתוקים ואתגר התזמון (Sugar Reduction & Sweet Bank) */}
+      {/* 2. קופת הנשנושים השבועית (id kept from the old sweet bank so collapse state stays) */}
       <CollapsibleCard
         id="nutrition-sweet-bank"
-        title="קופת המתוקים ואתגר התזמון"
-        badge="תקציב 4 אסימונים שבועי • מגן הגלוקוז"
+        title="קופת הנשנושים השבועית"
+        badge={
+          tonight
+            ? `הערב: ${tonight.emoji} ${tonight.label} • ${week.logged} ערבים השבוע`
+            : `מה מנשנשים הערב? • ${week.logged} ערבים השבוע`
+        }
         icon={Sparkles}
       >
-        <SweetBank />
+        <SnackBank />
+      </CollapsibleCard>
+
+      {/* 3. מונסטר: מונה שבועי */}
+      <CollapsibleCard
+        id="nutrition-monster"
+        title="משקאות אנרגיה: מונסטר"
+        badge={`${week.monster}/${MONSTER_LIMIT} פחיות השבוע${today.monster ? " • היום סומן" : ""}`}
+        icon={Zap}
+      >
+        <MonsterTracker />
       </CollapsibleCard>
 
       {/* 3. מעקב שתיית מים וחליטות (Hydration Tracker) */}

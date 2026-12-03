@@ -19,7 +19,7 @@ import {
   useCabin,
   setAllSectionsCollapsed,
   areAllSectionsCollapsed,
-  rolloverSweetBank,
+  rolloverSnackBank,
   tickPets,
   STORAGE_ERROR_EVENT,
 } from "./store";
@@ -68,11 +68,11 @@ export default function App() {
 
   const isAllCollapsed = areAllSectionsCollapsed(collapsedSections);
 
-  // Time-based updates: weekly sweet-bank reset, pet meters decay and meals eaten in My Recipes.
+  // Time-based updates: weekly snack-bank bonus, pet meters decay and meals eaten in My Recipes.
   // Run on load, every minute while open, and whenever the app returns to the foreground.
   useEffect(() => {
     const tick = () => {
-      rolloverSweetBank();
+      rolloverSnackBank();
       tickPets();
       syncEatenMeals();
     };

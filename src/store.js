@@ -5,12 +5,13 @@ import {
   boostPetState,
   initialPets,
 } from "./lib/pets";
+import { snackWeekBonus } from "./lib/snackBank";
 
 // Single localStorage-backed store. Bump the key version if the shape changes incompatibly.
 const KEY = "healing-cabin-v1";
 const DEFAULTS = {
   coins: 0,
-  days: {}, // { 'YYYY-MM-DD': { acid, qlaira, pillSet, bloat, bloatAreas, edema, protein, ... } } — daily quests reset by date key
+  days: {}, // { 'YYYY-MM-DD': { acid, qlaira, pillSet, bloat, bloatAreas, edema, snack, monster, protein, ... } } — daily quests reset by date key
   weighIns: [], // [{ date, kg }]
   owned: [], // pet accessory ids
   badges: [], // earned badge ids
@@ -26,9 +27,8 @@ const DEFAULTS = {
   startWeight: 99, // Starting weight (99kg)
   goalWeight: 60, // Final goal weight (60kg)
   unlockedWeightMilestones: [], // IDs of claimed / unlocked milestones
-  sweetTokensSpent: 0, // Weekly used tokens (max allowance: 4)
-  sweetBankWeekKey: null, // Sunday date (YYYY-MM-DD) of the week the tokens belong to
-  sweetBankClaimedWeek: null, // week key whose leftover-token bonus was already paid
+  snackWeekKey: null, // Sunday date (YYYY-MM-DD) of the snack-bank week last rolled over
+  snackBonusClaimedWeek: null, // week key whose on-plan bonus was already paid
   dogTreats: 0, // Virtual Dog Treats for Mochi in the Idle Room
   homeResetTasks: {}, // { [taskId]: boolean } weekly home checklist
   dailyHomeTasks: null, // { date: 'YYYY-MM-DD', ids: string[] } today's 3 home tasks
@@ -54,6 +54,20 @@ function load() {
       "customMealPlanDay",
     ]) {
       delete saved[k];
+    }
+    // The weekly sweet tokens were replaced by the snack bank. Once, pay out the
+    // leftover tokens of the last tracked week if its bonus wasn't collected yet.
+    if ("sweetTokensSpent" in saved) {
+      if (
+        saved.sweetBankWeekKey &&
+        saved.sweetBankClaimedWeek !== saved.sweetBankWeekKey
+      ) {
+        saved.coins =
+          (saved.coins ?? 0) + Math.max(0, 4 - (saved.sweetTokensSpent ?? 0)) * 10;
+      }
+      delete saved.sweetTokensSpent;
+      delete saved.sweetBankWeekKey;
+      delete saved.sweetBankClaimedWeek;
     }
     // Cards now start closed. Once, drop open/closed states saved under the old
     // open-by-default layout so every card starts closed; later toggles persist.
@@ -143,10 +157,7 @@ export function boostPet(petId, deltas, options) {
   );
 }
 
-// ---- Sweet bank (weekly sweet tokens, week starts Sunday) ----
-export const SWEET_TOKENS_PER_WEEK = 4;
-export const SWEET_BONUS_PER_TOKEN = 10;
-
+// ---- Weekly snack bank (week starts Sunday), see lib/snackBank.js ----
 export const sweetWeekKey = (d = new Date()) => {
   const sunday = new Date(d);
   sunday.setDate(d.getDate() - d.getDay());
@@ -154,46 +165,37 @@ export const sweetWeekKey = (d = new Date()) => {
 };
 
 // Motzei Shabbat: Saturday from 18:00
-export const isSweetBonusWindow = (d = new Date()) =>
+export const isWeekBonusWindow = (d = new Date()) =>
   d.getDay() === 6 && d.getHours() >= 18;
 
-const leftoverTokens = (s) =>
-  Math.max(0, SWEET_TOKENS_PER_WEEK - (s.sweetTokensSpent ?? 0));
-
-// New week: reset tokens; leftovers from a week whose bonus wasn't collected convert automatically.
-export function rolloverSweetBank() {
+// New week: a finished week that stayed on plan pays its bonus if it wasn't collected.
+export function rolloverSnackBank() {
   const wk = sweetWeekKey();
-  if (state.sweetBankWeekKey === wk) return;
+  if (state.snackWeekKey === wk) return;
   setCabin((s) => {
-    if (s.sweetBankWeekKey === wk) return s;
-    if (!s.sweetBankWeekKey) return { ...s, sweetBankWeekKey: wk }; // first run: keep current count
+    if (s.snackWeekKey === wk) return s;
+    if (!s.snackWeekKey) return { ...s, snackWeekKey: wk }; // first run
     const bonus =
-      s.sweetBankClaimedWeek === s.sweetBankWeekKey
+      s.snackBonusClaimedWeek === s.snackWeekKey
         ? 0
-        : leftoverTokens(s) * SWEET_BONUS_PER_TOKEN;
-    return {
-      ...s,
-      coins: s.coins + bonus,
-      sweetTokensSpent: 0,
-      sweetBankWeekKey: wk,
-    };
+        : snackWeekBonus(s.days, s.snackWeekKey);
+    return { ...s, coins: s.coins + bonus, snackWeekKey: wk };
   });
 }
 
-export function claimSweetBankBonus() {
-  if (!isSweetBonusWindow()) return 0;
+export function claimSnackBonus() {
+  if (!isWeekBonusWindow()) return 0;
   const wk = sweetWeekKey();
   let bonus = 0;
   setCabin((s) => {
-    if (s.sweetBankClaimedWeek === wk) return s;
-    bonus = leftoverTokens(s) * SWEET_BONUS_PER_TOKEN;
+    if (s.snackBonusClaimedWeek === wk) return s;
+    bonus = snackWeekBonus(s.days, wk);
     if (!bonus) return s;
     return {
       ...s,
       coins: s.coins + bonus,
-      sweetTokensSpent: SWEET_TOKENS_PER_WEEK, // leftovers were converted to coins
-      sweetBankClaimedWeek: wk,
-      sweetBankWeekKey: wk,
+      snackBonusClaimedWeek: wk,
+      snackWeekKey: wk,
     };
   });
   return bonus;
@@ -256,6 +258,7 @@ export const SECTION_IDS = [
   "movement-extra-workouts",
   "nutrition-protein-bar",
   "nutrition-sweet-bank",
+  "nutrition-monster",
   "nutrition-water",
   "nutrition-reflux",
   "lifestyle-mochi-walks",
