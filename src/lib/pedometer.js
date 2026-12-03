@@ -55,6 +55,17 @@ export function minutesToKm(minutes) {
   return Number((minutes * KM_PER_MINUTE).toFixed(1));
 }
 
+// Phone steps (typed in from Mi Fitness etc.) use the same stride as the minutes above
+export function stepsToKm(steps) {
+  if (!steps || steps <= 0) return 0;
+  return (steps / STEPS_PER_MINUTE) * KM_PER_MINUTE;
+}
+
+// days: { 'YYYY-MM-DD': { steps, ... } }
+export function totalLoggedSteps(days = {}) {
+  return Object.values(days).reduce((sum, d) => sum + (d?.steps || 0), 0);
+}
+
 export function kmToMinutes(km) {
   if (!km || km <= 0) return 0;
   return Math.round(km / KM_PER_MINUTE);
