@@ -17,7 +17,7 @@ import {
   Footprints,
 } from "lucide-react";
 import WalkingPad from "../components/WalkingPad";
-import { updateToday, useToday, useCabin, setCabin } from "../store";
+import { updateToday, useToday, useCabin, setCabin, todayKey } from "../store";
 import CastToTvButton from "../components/CastToTvButton";
 import JourneyToEastMap from "../components/JourneyToEastMap";
 import CollapsibleCard from "../components/CollapsibleCard";
@@ -49,7 +49,21 @@ export default function Movement() {
   const isBackPainHigh = backPainLevel >= 2; // בינוני או חזק
   const done = today.workouts ?? [];
 
-  const [now] = useState(() => new Date());
+  const [dateKey, setDateKey] = useState(todayKey);
+  useEffect(() => {
+    const syncDate = () =>
+      setDateKey((prev) => {
+        const next = todayKey();
+        return prev === next ? prev : next;
+      });
+    const id = setInterval(syncDate, 60_000);
+    document.addEventListener("visibilitychange", syncDate);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", syncDate);
+    };
+  }, []);
+  const now = new Date(`${dateKey}T12:00:00`);
   const dayNameHe = HEBREW_DAYS[now.getDay()];
   const swap = today.workoutSwap ?? 0;
   const { workout, type, adaptedReason } = getDailyWorkout(now, {

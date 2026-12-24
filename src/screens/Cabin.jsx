@@ -7,56 +7,14 @@ import CollapsibleCard from "../components/CollapsibleCard";
 import CozyPetRoom from "../components/CozyPetRoom";
 
 const SHOP = [
-  { id: "mochi-bow", pet: "mochi", emoji: "🎀", name: "פפיון ורוד", price: 100 },
-  {
-    id: "charlie-bell",
-    pet: "charlie",
-    emoji: "🔔",
-    name: "קולר פעמון",
-    price: 100,
-  },
-  {
-    id: "mochi-scarf",
-    pet: "mochi",
-    emoji: "🧣",
-    name: "צעיף חורף",
-    price: 180,
-  },
-  {
-    id: "charlie-hat",
-    pet: "charlie",
-    emoji: "🎩",
-    name: "כובע ג׳נטלמן",
-    price: 180,
-  },
-  {
-    id: "mochi-bone",
-    pet: "mochi",
-    emoji: "🦴",
-    name: "צעצוע עצם",
-    price: 280,
-  },
-  {
-    id: "charlie-fish",
-    pet: "charlie",
-    emoji: "🐟",
-    name: "צעצוע דג",
-    price: 280,
-  },
-  {
-    id: "mochi-crown",
-    pet: "mochi",
-    emoji: "👑",
-    name: "כתר נסיכה",
-    price: 450,
-  },
-  {
-    id: "charlie-bed",
-    pet: "charlie",
-    emoji: "🛏️",
-    name: "כרית מלוכה ענקית",
-    price: 450,
-  },
+  { id: "mochi-bow", pet: "mochi", name: "פפיון ורוד", price: 100 },
+  { id: "charlie-bell", pet: "charlie", name: "קולר פעמון", price: 100 },
+  { id: "mochi-scarf", pet: "mochi", name: "צעיף חורף", price: 180 },
+  { id: "charlie-hat", pet: "charlie", name: "כובע ג׳נטלמן", price: 180 },
+  { id: "mochi-bone", pet: "mochi", name: "צעצוע עצם", price: 280 },
+  { id: "charlie-fish", pet: "charlie", name: "צעצוע דג", price: 280 },
+  { id: "mochi-crown", pet: "mochi", name: "כתר נסיכה", price: 450 },
+  { id: "charlie-bed", pet: "charlie", name: "כרית מלוכה ענקית", price: 450 },
 ];
 
 function buy(item) {
@@ -110,12 +68,12 @@ export default function Cabin() {
     });
 
   return (
-    <div className="space-y-2">
-      {/* 1. החדר האינטראקטיבי של מוצ׳י וצ׳ארלי (Cozy Virtual Room Canvas) */}
+    <div className="space-y-1">
+      {/* 1. Pet room */}
       <CollapsibleCard
         id="cabin-pet-room"
-        title="הבקתה האינטראקטיבית של מוצ׳י וצ׳ארלי"
-        badge={resting ? "שנ״צ משותף בעיצומו 💤" : "מגע, משחק ותאורת אווירה"}
+        title="החדר של מוצ׳י וצ׳ארלי"
+        badge={resting ? "שנ״צ משותף פעיל" : "טיפול, שנ״צ ותאורת אווירה"}
         icon={PawPrint}
       >
         <CozyPetRoom
@@ -126,7 +84,7 @@ export default function Cabin() {
         />
       </CollapsibleCard>
 
-      {/* 2. מדליות והישגים (Collapsible) */}
+      {/* 2. Badges */}
       <CollapsibleCard
         id="cabin-badges"
         title="מדליות והישגי ריפוי"
@@ -136,35 +94,44 @@ export default function Cabin() {
         <AchievementBadges />
       </CollapsibleCard>
 
-      {/* 4. חנות אביזרים (Collapsible) */}
+      {/* 3. Accessory shop */}
       <CollapsibleCard
         id="cabin-shop"
         title="חנות אביזרים"
-        badge={`${owned.length} מתוך ${SHOP.length} נרכשו`}
+        badge={`${owned.length}/${SHOP.length} נרכשו`}
         icon={ShoppingBag}
       >
-        <div className="grid grid-cols-2 gap-2">
+        <div className="grid grid-cols-2 gap-2.5">
           {SHOP.map((item) => {
             const has = owned.includes(item.id);
             const canAfford = coins >= item.price;
             return (
               <button
                 key={item.id}
+                type="button"
                 disabled={has || !canAfford}
                 onClick={() => buy(item)}
-                className={`flex flex-col items-center gap-1 rounded-2xl p-3 text-xs transition active:scale-95 ${
+                className={
                   has
-                    ? "bg-bluebell/15 text-bluebell"
-                    : "bg-ink/5 text-ink disabled:opacity-40"
-                }`}
+                    ? "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border border-moss/30 bg-moss/10 px-3 py-2.5 text-center"
+                    : "btn btn-light flex-col gap-0.5 py-2.5"
+                }
               >
-                <span className="text-2xl" aria-hidden>
-                  {item.emoji}
+                <span className="font-display text-sm font-semibold text-ink">
+                  {item.name}
                 </span>
-                <span className="font-bold">{item.name}</span>
-                <span className="text-ink-muted">
-                  {item.pet === "mochi" ? "למוצ׳י" : "לצ׳ארלי"} •{" "}
-                  {has ? "שלך" : `${item.price} מטבעות`}
+                <span className="font-sans text-2xs font-normal text-ink-muted">
+                  {item.pet === "mochi" ? "למוצ׳י" : "לצ׳ארלי"} ·{" "}
+                  {has ? (
+                    "שלך"
+                  ) : (
+                    <>
+                      <span dir="ltr" className="tabular-nums">
+                        {item.price}
+                      </span>{" "}
+                      מטבעות
+                    </>
+                  )}
                 </span>
               </button>
             );

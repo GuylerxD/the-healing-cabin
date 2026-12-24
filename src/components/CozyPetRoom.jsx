@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from "react";
-import { Sparkles, Moon, Sun, Lightbulb } from "lucide-react";
+import { Heart, Moon, Sun, Lightbulb, Search, Stethoscope } from "lucide-react";
 import { useCabin, setCabin, petAction } from "../store";
 import { RECOVERY_DAILY_CAP } from "../lib/recovery";
 import {
@@ -14,109 +14,102 @@ import {
 } from "../lib/pets";
 import CoinAmount from "./CoinAmount";
 
-const HEART_EMOJIS = ["❤️", "💖", "💕", "💗", "💓", "💞", "🩷", "🩵", "💜", "🫶"];
-
+// Four light daylight-friendly tints for the watercolor portraits
 const LIGHTING_MODES = [
-  {
-    id: "cozy",
-    name: "אור חמים 🕯️",
-    bgClass: "from-amber-950/40 via-purple-950/40 to-paper",
-    glowColor: "bg-amber-500/20",
-    lampEmoji: "🕯️",
-  },
-  {
-    id: "sunset",
-    name: "שקיעה פסטלית 🌅",
-    bgClass: "from-pink-950/40 via-purple-900/30 to-paper",
-    glowColor: "bg-pink-500/20",
-    lampEmoji: "🧡",
-  },
-  {
-    id: "lofi",
-    name: "Lofi סגלגל 🎧",
-    bgClass: "from-indigo-950/50 via-purple-950/50 to-paper",
-    glowColor: "bg-moss/25",
-    lampEmoji: "💜",
-  },
-  {
-    id: "night",
-    name: "לילה שקט 🌙",
-    bgClass: "from-slate-950 via-purple-950/40 to-paper",
-    glowColor: "bg-blue-600/15",
-    lampEmoji: "💤",
-  },
+  { id: "cozy", name: "אור חמים", tintClass: "bg-amber-200/20" },
+  { id: "sunset", name: "שקיעה רכה", tintClass: "bg-rose-200/20" },
+  { id: "lofi", name: "אור ערביים", tintClass: "bg-indigo-200/20" },
+  { id: "night", name: "לילה שקט", tintClass: "bg-slate-300/25" },
 ];
 
 const PETS = {
   mochi: {
     name: "מוצ׳י",
-    emoji: "🐶",
-    size: "text-5xl",
+    image: "art/forest-mochi.jpg",
+    alt: "ציור בצבעי מים של מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד",
+    petAria: "ליטוף למוצ׳י",
+    awayText:
+      "מוצ׳י יצאה לטיול ארוך. טיול אמיתי איתה בחוץ יחזיר אותה הביתה בחינם.",
+    statusLabels: { sad: "עצובה", sick: "חולה", sleepy: "נחה" },
     accessories: [
-      ["mochi-bow", "🎀"],
-      ["mochi-scarf", "🧣"],
-      ["mochi-bone", "🦴"],
-      ["mochi-crown", "👑"],
+      ["mochi-bow", "פפיון ורוד"],
+      ["mochi-scarf", "צעיף חורף"],
+      ["mochi-bone", "צעצוע עצם"],
+      ["mochi-crown", "כתר נסיכה"],
     ],
     reactions: {
-      pet: "האו האו! קשקוש זנב! 🐕",
-      feed: "איזה טעים! 🦴✨",
-      play: "עוד פעם! 🎾",
-      bath: "מבריקה ונקייה! 🫧",
-      vet: "מרגישה טוב יותר 💊",
-      search: "חזרתי הביתה! 🏡",
+      pet: "מוצ׳י מקשקשת בזנב.",
+      feed: "טעים לה מאוד.",
+      play: "מוצ׳י קופצת אחרי הכדור.",
+      bath: "נקייה ומבריקה.",
+      vet: "מרגישה טוב יותר.",
+      search: "חזרה הביתה.",
     },
-    actions: { bath: "🛁 רחצה" },
+    bathLabel: "רחצה",
   },
   charlie: {
     name: "צ׳ארלי",
-    emoji: "🐈‍⬛",
-    size: "text-6xl",
+    image: "art/forest-charlie.jpg",
+    alt: "ציור בצבעי מים של צ׳ארלי, חתול שחור גדול",
+    petAria: "ליטוף לצ׳ארלי",
+    awayText: "צ׳ארלי יצא לטיול ארוך.",
+    statusLabels: { sad: "עצוב", sick: "חולה", sleepy: "נח" },
     accessories: [
-      ["charlie-bell", "🔔"],
-      ["charlie-hat", "🎩"],
-      ["charlie-fish", "🐟"],
+      ["charlie-bell", "קולר פעמון"],
+      ["charlie-hat", "כובע ג׳נטלמן"],
+      ["charlie-fish", "צעצוע דג"],
     ],
     reactions: {
-      pet: "גרררר... גרגור מרגיע 🐾",
-      feed: "מיאו! עוד טונה? 🐟",
-      play: "תופס את החוט! 🧶",
-      bath: "פרווה מבריקה ✨",
-      vet: "מרגיש טוב יותר 💊",
-      search: "חזרתי לכרית שלי 🏡",
+      pet: "צ׳ארלי מגרגר בשקט.",
+      feed: "טעים לו מאוד.",
+      play: "צ׳ארלי עוקב אחרי החוט.",
+      bath: "פרווה מבריקה ומסורקת.",
+      vet: "מרגיש טוב יותר.",
+      search: "חזר לכרית שלו.",
     },
-    actions: { bath: "🪮 סירוק" },
+    bathLabel: "סירוק",
   },
 };
 
-const STATUS_BADGE = { sad: "😢", sick: "🤒" };
+const DECOR_ITEMS = [
+  { id: "rug", label: "שטיח חמים", alwaysAvailable: true },
+  { id: "plant", label: "עציץ ירוק", alwaysAvailable: true },
+  { id: "salt-lamp", label: "מנורת מלח", unlockId: "salt-lamp" },
+  { id: "tarnaby-lamp", label: "מנורת TÄRNABY", unlockId: "tarnaby-lamp" },
+];
 
-function StatBar({ stat, value }) {
+function StatMeter({ petName, stat, value }) {
   const v = Math.round(value);
   const low = v < LOW_THRESHOLD;
+  const label = STAT_LABELS[stat].label;
   return (
-    <div className="flex items-center gap-1.5 text-2xs">
-      <span className="w-14 shrink-0 text-ink-soft">
-        {STAT_LABELS[stat].emoji} {STAT_LABELS[stat].label}
-      </span>
+    <div className="space-y-1">
+      <div className="flex items-center justify-between text-2xs">
+        <span className="font-semibold text-ink-soft">{label}</span>
+        <span
+          dir="ltr"
+          className={`tabular-nums font-semibold ${
+            low ? "text-alert" : "text-ink-muted"
+          }`}
+        >
+          {v}
+        </span>
+      </div>
       <div
-        className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10"
+        className="h-2 overflow-hidden rounded-full bg-moss/15"
         role="progressbar"
-        aria-label={STAT_LABELS[stat].label}
+        aria-label={`${petName} ${label}`}
         aria-valuenow={v}
         aria-valuemin={0}
         aria-valuemax={100}
       >
         <div
-          className={`h-full rounded-full transition-all duration-500 ${
-            low ? "bg-red-400" : "bg-moss"
+          className={`h-full rounded-full transition-all duration-300 ${
+            low ? "bg-alert" : "bg-moss"
           }`}
           style={{ width: `${v}%` }}
         />
       </div>
-      <span className={`w-7 text-left font-mono ${low ? "text-red-300 font-bold" : "text-ink-muted"}`}>
-        {v}
-      </span>
     </div>
   );
 }
@@ -137,20 +130,17 @@ export default function CozyPetRoom({
   } = cabin;
   const pets = cabin.pets ?? initialPets(cabin.petHappiness);
 
-  const [reaction, setReaction] = useState({}); // { [petId]: text }
-  const [notice, setNotice] = useState(null); // { petId, text }
-  const [activeTab, setActiveTab] = useState("interact"); // 'interact' | 'decor' | 'nap'
+  const [reaction, setReaction] = useState({});
+  const [notice, setNotice] = useState(null);
+  const [activeTab, setActiveTab] = useState("interact"); // 'interact' | 'nap' | 'decor'
   const [heartBursts, setHeartBursts] = useState([]);
-  const [isVibrating, setIsVibrating] = useState(false);
   const burstIdRef = useRef(0);
-  const vibrateTimerRef = useRef(null);
   const reactionTimers = useRef({});
   const noticeTimerRef = useRef(null);
 
   useEffect(() => {
     const timers = reactionTimers.current;
     return () => {
-      clearTimeout(vibrateTimerRef.current);
       clearTimeout(noticeTimerRef.current);
       Object.values(timers).forEach(clearTimeout);
     };
@@ -159,34 +149,21 @@ export default function CozyPetRoom({
   const currentLighting =
     LIGHTING_MODES.find((l) => l.id === roomLighting) || LIGHTING_MODES[1];
 
-  const triggerPetFeedback = (pet) => {
-    // Gentle screen vibration + mobile haptic
-    setIsVibrating(false);
-    requestAnimationFrame(() => setIsVibrating(true));
-    clearTimeout(vibrateTimerRef.current);
-    vibrateTimerRef.current = setTimeout(() => setIsVibrating(false), 230);
-    if (typeof navigator !== "undefined" && navigator.vibrate) {
-      navigator.vibrate(18);
-    }
-
-    // Spawn burst of varied heart emojis
-    const count = 8;
-    const newHearts = Array.from({ length: count }, () => {
+  const spawnHearts = (petId) => {
+    const newHearts = Array.from({ length: 5 }, () => {
       burstIdRef.current += 1;
       return {
         id: burstIdRef.current,
-        pet,
-        emoji: HEART_EMOJIS[Math.floor(Math.random() * HEART_EMOJIS.length)],
-        drift: Math.round((Math.random() - 0.5) * 90),
+        pet: petId,
+        drift: Math.round((Math.random() - 0.5) * 70),
         delay: Math.round(Math.random() * 140),
-        size: Math.random() > 0.45 ? "text-xl" : "text-base",
       };
     });
     const ids = new Set(newHearts.map((h) => h.id));
-    setHeartBursts((prev) => [...prev.slice(-24), ...newHearts]);
+    setHeartBursts((prev) => [...prev.slice(-16), ...newHearts]);
     setTimeout(() => {
       setHeartBursts((prev) => prev.filter((h) => !ids.has(h.id)));
-    }, 1350);
+    }, 1300);
   };
 
   const doAction = (petId, action) => {
@@ -198,8 +175,11 @@ export default function CozyPetRoom({
       return;
     }
     setNotice(null);
-    triggerPetFeedback(petId);
-    setReaction((prev) => ({ ...prev, [petId]: PETS[petId].reactions[action] }));
+    spawnHearts(petId);
+    setReaction((prev) => ({
+      ...prev,
+      [petId]: PETS[petId].reactions[action],
+    }));
     clearTimeout(reactionTimers.current[petId]);
     reactionTimers.current[petId] = setTimeout(
       () => setReaction((prev) => ({ ...prev, [petId]: null })),
@@ -207,7 +187,6 @@ export default function CozyPetRoom({
     );
   };
 
-  // Toggle Decor Item
   const handleToggleDecor = (decorId) => {
     const isPlaced = placedDecor.includes(decorId);
     const updated = isPlaced
@@ -216,184 +195,225 @@ export default function CozyPetRoom({
     setCabin((s) => ({ ...s, placedDecor: updated }));
   };
 
-  // Change room lighting
   const handleSetLighting = (modeId) => {
     setCabin((s) => ({ ...s, roomLighting: modeId }));
   };
 
-  const renderPetOnStage = (petId) => {
+  // Active furniture shown in the "בחדר" row (including charlie-bed when owned)
+  const activeFurniture = [
+    ...DECOR_ITEMS.filter(
+      (item) =>
+        placedDecor.includes(item.id) &&
+        (item.alwaysAvailable || unlockedFurniture.includes(item.unlockId)),
+    ).map((item) => item.label),
+    ...(owned.includes("charlie-bed") ? ["כרית ענקית לצ׳ארלי"] : []),
+  ];
+
+  const renderPetBlock = (petId) => {
     const def = PETS[petId];
     const pet = pets[petId];
+    const isAway = pet.status === "away";
+    const isSoftened = pet.status === "sad" || pet.status === "sick";
+    const sleepy = !isAway && (resting || pet.energy < LOW_THRESHOLD);
+    const displayMood = isAway ? "בטיול ארוך" : moodLabel(petId, pet);
+    const ownedAccessories = def.accessories.filter(([id]) => owned.includes(id));
 
-    if (pet.status === "away") {
-      return (
-        <div className="relative flex flex-col items-center opacity-80">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-ink/25 text-2xl">
-            🏃
-          </div>
-          <span className="mt-1 block font-bold text-xs text-ink">{def.name}</span>
-          <span className="text-2xs font-bold text-red-300">
-            {moodLabel(petId, pet)}
-          </span>
-        </div>
-      );
-    }
-
-    const sleepy = resting || pet.energy < LOW_THRESHOLD;
     return (
-      <div className="relative flex flex-col items-center">
-        {heartBursts
-          .filter((h) => h.pet === petId)
-          .map((h) => (
-            <span
-              key={h.id}
-              style={{
-                "--drift": `${h.drift}px`,
-                animationDelay: `${h.delay}ms`,
-              }}
-              className={`pointer-events-none absolute top-0 left-1/2 z-20 select-none animate-heart-float ${h.size}`}
-              aria-hidden
+      <section
+        key={petId}
+        aria-labelledby={`pet-heading-${petId}`}
+        className="space-y-3 border-b border-ink/15 pb-5 last:border-b-0 last:pb-1"
+      >
+        {/* Portrait or empty dashed frame when away */}
+        {isAway ? (
+          <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-ink/25 bg-paper px-4 py-6 text-center">
+            <p className="font-display text-base font-bold text-ink">
+              {def.name}
+            </p>
+            <p className="text-xs text-ink-soft">{def.awayText}</p>
+          </div>
+        ) : (
+          <div className="relative overflow-hidden rounded-2xl">
+            <button
+              type="button"
+              onClick={() => doAction(petId, "pet")}
+              aria-label={def.petAria}
+              className="relative block w-full overflow-hidden bg-paper text-center"
             >
-              {h.emoji}
-            </span>
-          ))}
+              <img
+                src={`${import.meta.env.BASE_URL}${def.image}`}
+                alt={def.alt}
+                width={800}
+                height={500}
+                loading="lazy"
+                className={`forest-pet-mask block h-[200px] w-full object-cover object-center ${
+                  isSoftened ? "opacity-75 saturate-50" : ""
+                }`}
+              />
 
-        <button
-          type="button"
-          onClick={() => doAction(petId, "pet")}
-          title={`לחצי כדי ללטף את ${def.name}!`}
-          aria-label={`ליטוף ${def.name}`}
-          className={`group relative flex flex-col items-center transition-all duration-300 active:scale-90 ${
-            sleepy ? "animate-pulse" : "hover:scale-110"
-          } ${pet.status !== "ok" ? "grayscale-[40%]" : ""}`}
-        >
-          <div className="flex h-5 gap-0.5 text-sm" aria-hidden>
-            {def.accessories.map(([id, emoji]) =>
-              owned.includes(id) ? <span key={id}>{emoji}</span> : null,
-            )}
+              {/* Subtle daylight tint from selected room lighting */}
+              <span
+                className={`pointer-events-none absolute inset-0 ${currentLighting.tintClass}`}
+                aria-hidden="true"
+              />
+
+              {/* Status or sleepy badge on the picture */}
+              {(isSoftened || sleepy) && (
+                <span className="pointer-events-none absolute right-3 top-3 rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 text-2xs font-bold text-berry">
+                  {pet.status === "sick"
+                    ? def.statusLabels.sick
+                    : pet.status === "sad"
+                      ? def.statusLabels.sad
+                      : def.statusLabels.sleepy}
+                </span>
+              )}
+
+              {/* Hearts burst on this pet's own picture */}
+              {heartBursts
+                .filter((h) => h.pet === petId)
+                .map((h) => (
+                  <Heart
+                    key={h.id}
+                    style={{
+                      "--drift": `${h.drift}px`,
+                      animationDelay: `${h.delay}ms`,
+                    }}
+                    className="animate-heart-float pointer-events-none absolute bottom-12 left-1/2 z-20 h-5 w-5 fill-berry text-berry"
+                    aria-hidden="true"
+                  />
+                ))}
+
+              {/* Reaction bubble on this pet's own picture */}
+              {reaction[petId] && (
+                <span
+                  role="status"
+                  aria-live="polite"
+                  className="pointer-events-none absolute inset-x-4 bottom-3 z-20 rounded-xl border border-moss bg-surface px-3 py-1.5 text-xs font-semibold text-ink"
+                >
+                  {reaction[petId]}
+                </span>
+              )}
+            </button>
           </div>
+        )}
 
-          <span
-            className={`${def.size} filter drop-shadow-lg cursor-pointer select-none`}
+        {/* Name & mood header */}
+        <div className="flex items-baseline justify-between gap-2">
+          <h3
+            id={`pet-heading-${petId}`}
+            className="font-display text-xl font-bold text-ink"
           >
-            {def.emoji}
-          </span>
-
-          {STATUS_BADGE[pet.status] && (
-            <span className="absolute bottom-0 -left-2 text-xl" aria-hidden>
-              {STATUS_BADGE[pet.status]}
-            </span>
-          )}
-
-          {reaction[petId] ? (
-            <span className="absolute -top-7 whitespace-nowrap rounded-full bg-bluebell px-2 py-0.5 text-2xs font-extrabold text-paper shadow-md animate-fade-in">
-              {reaction[petId]}
-            </span>
-          ) : (
-            sleepy && (
-              <span className="absolute -top-6 text-xs text-bluebell font-bold animate-pulse">
-                Zzz... 💤
-              </span>
-            )
-          )}
-        </button>
-
-        <span className="mt-1 block font-bold text-xs text-ink">{def.name}</span>
-        <span
-          className={`text-2xs ${
-            pet.status === "ok" ? "text-ink-muted" : "font-bold text-red-300"
-          }`}
-        >
-          {moodLabel(petId, pet)}
-        </span>
-      </div>
-    );
-  };
-
-  const renderCarePanel = (petId) => {
-    const def = PETS[petId];
-    const pet = pets[petId];
-    const btn =
-      "flex-1 rounded-xl border border-ink/10 bg-ink/5 px-1.5 py-2 text-2xs font-bold text-ink transition hover:bg-ink/10 active:scale-95 disabled:opacity-40";
-
-    return (
-      <div className="space-y-2 rounded-2xl border border-ink/10 bg-ink/5 p-3">
-        <div className="flex items-center justify-between">
-          <span className="font-bold text-ink">
-            {def.emoji} {def.name}
-          </span>
+            {def.name}
+          </h3>
           <span
-            className={`text-2xs ${
-              pet.status === "ok" ? "text-ink-muted" : "font-bold text-red-300"
+            className={`text-xs font-semibold ${
+              pet.status === "ok" ? "text-ink-muted" : "text-berry"
             }`}
           >
-            {moodLabel(petId, pet)}
+            {displayMood}
           </span>
         </div>
 
-        {pet.status !== "away" && (
-          <div className="space-y-1">
-            {STATS.map((s) => (
-              <StatBar key={s} stat={s} value={pet[s]} />
+        {/* Owned accessories */}
+        {ownedAccessories.length > 0 && (
+          <div className="flex flex-wrap items-center gap-1.5 text-2xs text-ink-soft">
+            <span className="font-semibold text-ink-muted">אביזרים:</span>
+            {ownedAccessories.map(([id, label]) => (
+              <span
+                key={id}
+                className="rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 font-semibold text-ink"
+              >
+                {label}
+              </span>
             ))}
           </div>
         )}
 
+        {/* Four meters */}
+        {!isAway && (
+          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+            {STATS.map((s) => (
+              <StatMeter
+                key={s}
+                petName={def.name}
+                stat={s}
+                value={pet[s]}
+              />
+            ))}
+          </div>
+        )}
+
+        {/* Vet button when sick */}
         {pet.status === "sick" && (
           <button
             type="button"
             onClick={() => doAction(petId, "vet")}
-            className="w-full rounded-xl bg-berry px-3 py-2 text-xs font-bold text-paper transition active:scale-95"
+            className="btn w-full"
           >
-            💊 וטרינר ותרופה (<CoinAmount amount={VET_COST} />)
+            <Stethoscope className="h-4 w-4" aria-hidden />
+            <span>
+              וטרינר ותרופה (<CoinAmount amount={VET_COST} />)
+            </span>
           </button>
         )}
 
-        {pet.status === "away" ? (
-          <div className="space-y-1.5">
-            <p className="text-2xs text-ink-soft">
-              {def.name} {petId === "mochi" ? "ברחה" : "ברח"} מהבית כי לא טיפלו
-              {petId === "mochi" ? " בה" : " בו"} זמן מה.
-              {petId === "mochi" && " טיול אמיתי עם מוצ׳י יחזיר אותה בחינם 🐾"}
-            </p>
+        {/* Search button when away, or 2x2 care buttons */}
+        {isAway ? (
+          <button
+            type="button"
+            onClick={() => doAction(petId, "search")}
+            className="btn w-full"
+          >
+            <Search className="h-4 w-4" aria-hidden />
+            <span>
+              לחפש את {def.name} (<CoinAmount amount={SEARCH_COST} />)
+            </span>
+          </button>
+        ) : (
+          <div className="grid grid-cols-2 gap-2.5">
             <button
               type="button"
-              onClick={() => doAction(petId, "search")}
-              className="w-full rounded-xl bg-moss px-3 py-2 text-xs font-bold text-paper transition active:scale-95"
+              onClick={() => doAction(petId, "feed")}
+              className="btn btn-light flex-col gap-0.5 py-2"
             >
-              🔦 לחפש את {def.name} (<CoinAmount amount={SEARCH_COST} />)
-            </button>
-          </div>
-        ) : (
-          <div className="flex gap-1.5">
-            <button type="button" onClick={() => doAction(petId, "feed")} className={btn}>
-              🍖 האכלה
-              <span className="block text-2xs font-normal text-ink-muted">
+              <span>האכלה</span>
+              <span className="font-sans text-2xs font-normal text-ink-muted">
                 {petId === "mochi" && dogTreats > 0
                   ? `חטיף (${dogTreats})`
                   : `${FOOD_COST} מטבעות`}
               </span>
             </button>
+
             <button
               type="button"
               onClick={() => doAction(petId, "play")}
               disabled={pet.status === "sad"}
-              className={btn}
+              className="btn btn-light flex-col gap-0.5 py-2"
             >
-              🎾 משחק
-              <span className="block text-2xs font-normal text-ink-muted">
-                −אנרגיה
+              <span>משחק</span>
+              <span className="font-sans text-2xs font-normal text-ink-muted">
+                מוריד אנרגיה
               </span>
             </button>
-            <button type="button" onClick={() => doAction(petId, "bath")} className={btn}>
-              {def.actions.bath}
-              <span className="block text-2xs font-normal text-ink-muted">
+
+            <button
+              type="button"
+              onClick={() => doAction(petId, "bath")}
+              className="btn btn-light flex-col gap-0.5 py-2"
+            >
+              <span>{def.bathLabel}</span>
+              <span className="font-sans text-2xs font-normal text-ink-muted">
                 פעם בשעתיים
               </span>
             </button>
-            <button type="button" onClick={() => doAction(petId, "pet")} className={btn}>
-              🤲 ליטוף
-              <span className="block text-2xs font-normal text-ink-muted">
+
+            <button
+              type="button"
+              onClick={() => doAction(petId, "pet")}
+              className="btn btn-light flex-col gap-0.5 py-2"
+            >
+              <span>ליטוף</span>
+              <span className="font-sans text-2xs font-normal text-ink-muted">
                 חינם
               </span>
             </button>
@@ -401,289 +421,196 @@ export default function CozyPetRoom({
         )}
 
         {notice?.petId === petId && (
-          <p className="rounded-xl bg-berry/15 px-2.5 py-1.5 text-2xs text-berry animate-fade-in">
+          <p
+            role="status"
+            className="rounded-xl border border-berry/30 bg-berry/10 px-3 py-2 text-xs font-semibold text-berry"
+          >
             {notice.text}
           </p>
         )}
-      </div>
+      </section>
     );
   };
 
   return (
     <div className="space-y-4 text-right" dir="rtl">
-      {/* 3D-Like Cozy Virtual Room Canvas */}
-      <div
-        className={`relative overflow-hidden rounded-3xl border border-ink/15 bg-gradient-to-b ${currentLighting.bgClass} p-5 shadow-2xl transition-all duration-700 min-h-[310px] flex flex-col justify-between ${
-          isVibrating ? "animate-gentle-vibrate" : ""
-        }`}
-      >
-        {/* Cozy Lighting Glow Orb */}
+      {/* Shared nap status line visible above sub-tabs whichever tab is open */}
+      {resting && (
         <div
-          className={`absolute top-0 right-1/4 h-48 w-48 rounded-full ${currentLighting.glowColor} blur-3xl pointer-events-none transition-all duration-700`}
-        />
-
-        {/* Room Header Controls */}
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-ink flex items-center gap-1.5">
-              <span>הבקתה של מוצ׳י וצ׳ארלי</span>
-              <Sparkles className="h-3.5 w-3.5 text-moss" />
+          role="status"
+          className="flex items-center justify-between gap-2 rounded-xl border border-moss/30 bg-moss/10 px-3 py-2 text-xs font-semibold text-moss"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Moon className="h-4 w-4 shrink-0" aria-hidden />
+            <span>
+              שנ״צ משותף:{" "}
+              <span dir="ltr" className="tabular-nums">
+                {elapsedMin}
+              </span>{" "}
+              דק׳
             </span>
-            {resting && (
-              <span className="rounded-full bg-bluebell/20 border border-bluebell/40 px-2.5 py-0.5 text-2xs font-bold text-bluebell animate-pulse">
-                שנ״צ משותף פעיל 💤
-              </span>
-            )}
-          </div>
-
-          {/* Quick Lighting Pill */}
-          <div className="flex items-center gap-1 rounded-full bg-ink/10 p-1 border border-ink/10 text-xs">
-            {LIGHTING_MODES.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => handleSetLighting(mode.id)}
-                title={mode.name}
-                className={`rounded-full px-2 py-0.5 text-2xs font-semibold transition ${
-                  roomLighting === mode.id
-                    ? "bg-ink/20 text-ink shadow-sm scale-105"
-                    : "text-ink-muted opacity-60 hover:opacity-100"
-                }`}
-              >
-                {mode.lampEmoji}
-              </button>
-            ))}
-          </div>
+          </span>
+          <span dir="ltr" className="tabular-nums">
+            +{pending} מטבעות
+          </span>
         </div>
+      )}
 
-        {/* Room Decor (Placed Furniture) */}
-        <div className="relative z-10 my-2 flex items-center justify-around pointer-events-none">
-          {placedDecor.includes("plant") && (
-            <div
-              className="text-2xl animate-bounce duration-1000"
-              title="צמח בית"
+      {/* Room furniture summary row */}
+      <div className="flex flex-wrap items-center gap-1.5 text-2xs text-ink-soft">
+        <span className="font-semibold text-ink-muted">בחדר:</span>
+        {activeFurniture.length > 0 ? (
+          activeFurniture.map((label) => (
+            <span
+              key={label}
+              className="rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 font-semibold text-ink"
             >
-              🪴
-            </div>
-          )}
-          {unlockedFurniture.includes("salt-lamp") &&
-            placedDecor.includes("salt-lamp") && (
-              <div className="text-xl animate-pulse" title="מנורת מלח דולקת">
-                🪨✨
-              </div>
-            )}
-          {unlockedFurniture.includes("tarnaby-lamp") &&
-            placedDecor.includes("tarnaby-lamp") && (
-              <div
-                className="text-xl animate-pulse"
-                title="מנורת אווירה TÄRNABY"
-              >
-                🕯️
-              </div>
-            )}
-          {owned.includes("charlie-bed") && (
-            <div className="text-2xl" title="כרית ענקית">
-              🛏️
-            </div>
-          )}
-        </div>
-
-        {/* Pets in Room Stage (Interactive Play Zone) */}
-        <div className="relative z-10 flex items-end justify-around pt-3 pb-2">
-          {renderPetOnStage("mochi")}
-
-          {/* Rug between pets */}
-          {placedDecor.includes("rug") && (
-            <div className="text-4xl opacity-80" title="שטיח חמים">
-              🧶
-            </div>
-          )}
-
-          {renderPetOnStage("charlie")}
-        </div>
-
-        {/* Room Floor Ground */}
-        <div className="relative z-10 border-t border-ink/10 pt-2 text-2xs text-ink-muted">
-          {resting
-            ? `💤 שנ״צ משותף: נחתן יחד ${elapsedMin} דקות (+${pending} מטבעות) • האנרגיה שלהם מתמלאת`
-            : "🕯️ לחיצה על מוצ׳י או צ׳ארלי = ליטוף • הם צריכים אוכל, משחק, ניקיון ושינה"}
-        </div>
+              {label}
+            </span>
+          ))
+        ) : (
+          <span className="text-ink-muted">אין פריטים מוצבים כרגע</span>
+        )}
       </div>
 
-      {/* Room Controls Navigation Tabs */}
-      <div className="flex gap-1.5 rounded-2xl bg-ink/5 p-1 border border-ink/10 text-xs">
-        <button
-          type="button"
-          onClick={() => setActiveTab("interact")}
-          className={`flex-1 rounded-xl py-2 font-bold transition ${
-            activeTab === "interact"
-              ? "bg-moss text-paper shadow-md"
-              : "text-ink-muted hover:bg-ink/5"
-          }`}
-        >
-          🐾 טיפול ומשחק
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("nap")}
-          className={`flex-1 rounded-xl py-2 font-bold transition ${
-            activeTab === "nap"
-              ? "bg-moss text-paper shadow-md"
-              : "text-ink-muted hover:bg-ink/5"
-          }`}
-        >
-          🛋️ זמן שנ״צ משותף (Lofi)
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab("decor")}
-          className={`flex-1 rounded-xl py-2 font-bold transition ${
-            activeTab === "decor"
-              ? "bg-pink-400 text-paper shadow-md"
-              : "text-ink-muted hover:bg-ink/5"
-          }`}
-        >
-          🎨 עיצוב ותאורה
-        </button>
+      {/* Sub-tabs: טיפול, שנ״צ, עיצוב */}
+      <div
+        role="tablist"
+        aria-label="אפשרויות החדר"
+        className="grid grid-cols-3 gap-1.5 border-b border-ink/15 pb-3"
+      >
+        {[
+          ["interact", "טיפול"],
+          ["nap", "שנ״צ"],
+          ["decor", "עיצוב"],
+        ].map(([id, label]) => {
+          const selected = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveTab(id)}
+              className={`min-h-11 rounded-xl font-display text-sm font-semibold transition-colors ${
+                selected
+                  ? "bg-moss text-surface"
+                  : "border border-ink/15 bg-surface text-ink-soft hover:bg-ink/5"
+              }`}
+            >
+              {label}
+            </button>
+          );
+        })}
       </div>
 
-      {/* Tab 1: Tamagotchi care */}
+      {/* Tab 1: Care (Mochi first, then Charlie) */}
       {activeTab === "interact" && (
-        <div className="space-y-3 text-xs">
-          {renderCarePanel("mochi")}
-          {renderCarePanel("charlie")}
-          <p className="flex items-start gap-1.5 px-1 text-2xs text-ink-muted">
-            <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            טיול אמיתי עם מוצ׳י ומשימות הסירוק ברולטת הבית מטפלים בהם גם כאן.
-            מטר שמתרוקן עלול לגרום לעצב, מחלה או בריחה מהבית!
+        <div className="space-y-5">
+          {renderPetBlock("mochi")}
+          {renderPetBlock("charlie")}
+          <p className="flex items-start gap-2 text-2xs text-ink-muted">
+            <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
+            <span>
+              טיול אמיתי עם מוצ׳י ומשימות הסירוק ברולטת הבית מטפלים בהם גם כאן.
+            </span>
           </p>
         </div>
       )}
 
-      {/* Tab 2: Sleep Together / Lofi Cozy Mode */}
+      {/* Tab 2: Shared Nap */}
       {activeTab === "nap" && (
-        <div className="rounded-2xl bg-ink/5 border border-ink/10 p-4 space-y-3 text-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-moss font-bold">
-              <Moon className="h-4 w-4" />
-              <span>מצב שנת צהריים משותפת (Lofi Cozy Mode)</span>
-            </div>
-            <span className="text-ink-muted">
-              עד {RECOVERY_DAILY_CAP} מטבעות ביום
+        <div className="space-y-3 py-1">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="flex items-center gap-2 font-display text-base font-bold text-ink">
+              <Moon className="h-4 w-4 text-moss" aria-hidden />
+              <span>שנת צהריים משותפת</span>
+            </h3>
+            <span className="text-2xs text-ink-muted">
+              עד{" "}
+              <span dir="ltr" className="tabular-nums">
+                {RECOVERY_DAILY_CAP}
+              </span>{" "}
+              מטבעות ביום
             </span>
           </div>
 
-          <p className="text-ink-soft leading-relaxed text-xs">
-            בהפעלת המנוחה, האורות בבקתה מתעמעמים, מוצ׳י וצ׳ארלי עוברים למצב שינה
-            ומתכרבלים יחד איתך — והאנרגיה שלהם מתמלאת. כל 5 דקות מנוחה צוברות
-            מטבע לחדר — גם כשהמסך כבוי!
+          <p className="text-xs leading-relaxed text-ink-soft">
+            בזמן מנוחה האנרגיה של מוצ׳י ושל צ׳ארלי מתמלאת. כל 5 דקות מנוחה
+            צוברות מטבע לחדר, גם כשהמסך כבוי.
           </p>
 
           <button
             type="button"
             onClick={onToggleRecovery}
-            className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 font-bold transition active:scale-95 shadow-lg ${
-              resting
-                ? "bg-bluebell text-paper shadow-bluebell/20"
-                : "bg-moss text-paper shadow-moss/20"
-            }`}
+            className="btn w-full"
           >
             {resting ? (
               <>
-                <Sun className="h-4 w-4" />
-                <span>התעוררנו מהשנ״צ — לאסוף <CoinAmount amount={pending} /></span>
+                <Sun className="h-4 w-4" aria-hidden />
+                <span>
+                  סיום השנ״צ ואיסוף <CoinAmount amount={pending} />
+                </span>
               </>
             ) : (
               <>
-                <Moon className="h-4 w-4" />
-                <span>להתכרבל לשנ״צ משותף 🛋️💤</span>
+                <Moon className="h-4 w-4" aria-hidden />
+                <span>להתחיל שנ״צ משותף</span>
               </>
             )}
           </button>
         </div>
       )}
 
-      {/* Tab 3: Room Decorator & Cozy Lighting */}
+      {/* Tab 3: Decor & Lighting */}
       {activeTab === "decor" && (
-        <div className="rounded-2xl bg-ink/5 border border-ink/10 p-4 space-y-3 text-xs">
-          <span className="font-bold text-ink block">
-            התאמת תאורת אווירה בחדר:
-          </span>
-          <div className="grid grid-cols-2 gap-2">
-            {LIGHTING_MODES.map((mode) => (
-              <button
-                key={mode.id}
-                type="button"
-                onClick={() => handleSetLighting(mode.id)}
-                className={`flex items-center gap-2 rounded-xl p-3 border transition ${
-                  roomLighting === mode.id
-                    ? "bg-bluebell/15 border-bluebell text-bluebell font-bold"
-                    : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
-                }`}
-              >
-                <span className="text-lg">{mode.lampEmoji}</span>
-                <span>{mode.name}</span>
-              </button>
-            ))}
+        <div className="space-y-4 py-1">
+          <div className="space-y-2">
+            <h3 className="font-display text-base font-bold text-ink">
+              תאורת אווירה
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              {LIGHTING_MODES.map((mode) => (
+                <button
+                  key={mode.id}
+                  type="button"
+                  aria-pressed={roomLighting === mode.id}
+                  onClick={() => handleSetLighting(mode.id)}
+                  className="choice justify-start"
+                >
+                  <span
+                    className={`h-4 w-4 shrink-0 rounded-full border border-ink/20 ${mode.tintClass}`}
+                    aria-hidden="true"
+                  />
+                  <span>{mode.name}</span>
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="border-t border-ink/10 pt-2.5 space-y-2">
-            <span className="font-bold text-ink block">
-              הצבת רהיטים ואביזרים בחלל החדר:
-            </span>
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => handleToggleDecor("rug")}
-                className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
-                  placedDecor.includes("rug")
-                    ? "bg-pink-400/20 border-pink-400 text-pink-300"
-                    : "bg-ink/5 border-ink/10 text-ink-muted/70"
-                }`}
-              >
-                🧶 שטיח K-pop חמים {placedDecor.includes("rug") ? "✔" : ""}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleToggleDecor("plant")}
-                className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
-                  placedDecor.includes("plant")
-                    ? "bg-emerald-400/20 border-emerald-400 text-emerald-300"
-                    : "bg-ink/5 border-ink/10 text-ink-muted/70"
-                }`}
-              >
-                🪴 עציץ שלווה ירוק {placedDecor.includes("plant") ? "✔" : ""}
-              </button>
-
-              {unlockedFurniture.includes("salt-lamp") && (
-                <button
-                  type="button"
-                  onClick={() => handleToggleDecor("salt-lamp")}
-                  className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
-                    placedDecor.includes("salt-lamp")
-                      ? "bg-amber-400/20 border-amber-400 text-amber-300"
-                      : "bg-ink/5 border-ink/10 text-ink-muted/70"
-                  }`}
-                >
-                  🪨 מנורת מלח {placedDecor.includes("salt-lamp") ? "✔" : ""}
-                </button>
-              )}
-
-              {unlockedFurniture.includes("tarnaby-lamp") && (
-                <button
-                  type="button"
-                  onClick={() => handleToggleDecor("tarnaby-lamp")}
-                  className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
-                    placedDecor.includes("tarnaby-lamp")
-                      ? "bg-moss/20 border-moss text-moss"
-                      : "bg-ink/5 border-ink/10 text-ink-muted/70"
-                  }`}
-                >
-                  🕯️ מנורת TÄRNABY{" "}
-                  {placedDecor.includes("tarnaby-lamp") ? "✔" : ""}
-                </button>
-              )}
+          <div className="space-y-2 border-t border-ink/15 pt-3">
+            <h3 className="font-display text-base font-bold text-ink">
+              רהיטים בחדר
+            </h3>
+            <div className="grid grid-cols-2 gap-2">
+              {DECOR_ITEMS.filter(
+                (item) =>
+                  item.alwaysAvailable ||
+                  unlockedFurniture.includes(item.unlockId),
+              ).map((item) => {
+                const isPlaced = placedDecor.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={isPlaced}
+                    onClick={() => handleToggleDecor(item.id)}
+                    className="choice"
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

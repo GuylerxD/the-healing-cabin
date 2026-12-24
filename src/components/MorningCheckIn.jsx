@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { updateDay, useCabin, dateKeyWithOffset, todayKey } from "../store";
 import { triggerInAppPillReminder } from "../lib/pillReminder";
+import { morningDoneCount } from "../lib/dayStatus";
 import {
   PACK_SIZE,
   PILL_COLOR_HE,
@@ -30,7 +31,7 @@ const BLOAT_REWARD = 2;
 const PILL_DOT = { pink: "bg-pink-300", yellow: "bg-amber-300" };
 const PILL_TEXT = { pink: "text-berry", yellow: "text-honey" };
 
-const fmtAvg = (n) => (n == null ? "—" : n.toFixed(1));
+const fmtAvg = (n) => (n == null ? "-" : n.toFixed(1));
 
 function BloatSummary() {
   const { days = {} } = useCabin();
@@ -46,25 +47,36 @@ function BloatSummary() {
         return;
       }
       await navigator.clipboard.writeText(text);
-      setStatus("הסיכום הועתק — אפשר להדביק בוואטסאפ או במייל");
+      setStatus("הסיכום הועתק, אפשר להדביק בוואטסאפ או במייל");
     } catch (err) {
       if (err?.name !== "AbortError") setStatus("לא הצלחתי להעתיק, נסי שוב");
     }
   };
 
   return (
-    <div className="space-y-2 border-t border-ink/10 pt-3">
+    <div className="space-y-2 border-t border-ink/15 pt-3">
       <p className="text-xs font-bold text-ink">
         ממוצע נפיחות לפי צבע הגלולה (12 שבועות אחרונים)
       </p>
       <div className="grid grid-cols-2 gap-2 text-center text-xs">
         {["pink", "yellow"].map((c) => (
-          <div key={c} className="rounded-2xl bg-ink/5 p-2.5">
-            <span className={`flex items-center justify-center gap-1.5 font-bold ${PILL_TEXT[c]}`}>
-              <span className={`h-2.5 w-2.5 rounded-full ${PILL_DOT[c]}`} aria-hidden />
+          <div
+            key={c}
+            className="rounded-xl border border-ink/15 bg-surface p-2.5"
+          >
+            <span
+              className={`flex items-center justify-center gap-1.5 font-bold ${PILL_TEXT[c]}`}
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${PILL_DOT[c]}`}
+                aria-hidden
+              />
               {c === "pink" ? "ימים ורודים" : "ימים צהובים"}
             </span>
-            <span className="mt-1 block text-lg font-extrabold text-ink">
+            <span
+              dir="ltr"
+              className="mt-1 block tabular-nums text-lg font-extrabold text-ink"
+            >
               {fmtAvg(summary[c])}
             </span>
             <span className="text-2xs text-ink-muted">
@@ -78,13 +90,9 @@ function BloatSummary() {
           בצקת גומתית סומנה ב-{summary.edemaDays} ימים
         </p>
       )}
-      <button
-        type="button"
-        onClick={share}
-        className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-moss/20 px-3 py-2 text-xs font-bold text-moss transition hover:bg-moss/30 active:scale-95"
-      >
-        <Share2 className="h-3.5 w-3.5" aria-hidden />
-        שיתוף סיכום לרופא/ה
+      <button type="button" onClick={share} className="btn btn-light w-full">
+        <Share2 className="h-4 w-4" aria-hidden />
+        <span>שיתוף סיכום לרופא/ה</span>
       </button>
       {status && <p className="text-2xs text-bluebell">{status}</p>}
     </div>
@@ -104,9 +112,9 @@ function getFormattedDayDetails(dayOffset) {
 
   const title =
     dayOffset === 0
-      ? `היום (יום ${dayName}, ${formatted})`
+      ? `היום, יום ${dayName} ${formatted}`
       : dayOffset === -1
-        ? `אתמול (יום ${dayName}, ${formatted})`
+        ? `אתמול, יום ${dayName} ${formatted}`
         : `יום ${dayName}, ${formatted}`;
 
   return { displayDateTitle: title, dayNameHe: dayName };
@@ -115,14 +123,14 @@ function getFormattedDayDetails(dayOffset) {
 // One part of the check-in card, with a check mark once it's filled in.
 function Section({ icon: Icon, title, hint, done, children }) {
   return (
-    <section className="space-y-3 border-t border-ink/10 pt-3">
+    <section className="space-y-3 border-t border-ink/15 pt-3">
       <div className="flex items-center justify-between gap-2">
-        <h4 className="flex items-center gap-2 text-sm font-bold text-ink">
+        <h3 className="flex items-center gap-2 font-display text-sm font-bold text-ink">
           <Icon className="h-4 w-4 text-moss" aria-hidden />
           {title}
-        </h4>
+        </h3>
         {done ? (
-          <Check className="h-4 w-4 shrink-0 text-bluebell" aria-label="סומן" />
+          <Check className="h-4 w-4 shrink-0 text-moss" aria-label="סומן" />
         ) : (
           <span className="text-2xs text-ink-muted">{hint}</span>
         )}
@@ -151,10 +159,12 @@ export default function MorningCheckIn() {
   const areas = activeDayData.bloatAreas ?? [];
   const toggleArea = (a) =>
     updateDay(activeDateKey, {
-      bloatAreas: areas.includes(a) ? areas.filter((x) => x !== a) : [...areas, a],
+      bloatAreas: areas.includes(a)
+        ? areas.filter((x) => x !== a)
+        : [...areas, a],
     });
 
-  const doneCount = [activeDayData.qlaira, activeDayData.acid, activeDayData.bloat].filter(Boolean).length;
+  const doneCount = morningDoneCount(activeDayData);
   const dayTag = !isToday ? ` (${dayNameHe})` : "";
 
   return (
@@ -163,66 +173,87 @@ export default function MorningCheckIn() {
       title={`צ׳ק-אין בוקר${dayTag}`}
       badge={`${doneCount}/3 • ${pillLabel ?? "בחרי מספר גלולה"}${activeDayData.qlaira ? " ✓" : ""}`}
       icon={Sunrise}
-      headerClassName={doneCount === 3 ? "!bg-bluebell/10 text-bluebell" : ""}
     >
       <div className="space-y-4">
-        {/* Date switcher: applies to all three checks */}
-        <div className="space-y-1.5 rounded-2xl border border-ink/10 bg-ink/5 p-3 text-xs text-ink">
-          <div className="flex items-center justify-between">
+        {/* Compact date switcher that fits 360px cleanly */}
+        <div className="space-y-1.5 rounded-2xl border border-ink/15 bg-surface p-2.5 text-xs text-ink">
+          <div className="flex items-center justify-between gap-1">
             <button
               type="button"
               onClick={() => setDayOffset((prev) => prev - 1)}
-              className="flex items-center gap-1 rounded-xl bg-ink/10 px-2.5 py-1.5 text-ink-soft transition hover:bg-ink/15 active:scale-95"
+              aria-label="יום קודם"
               title="יום קודם"
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink-soft transition-colors hover:bg-ink/5"
             >
-              <ChevronRight className="h-4 w-4" />
-              <span>יום קודם</span>
+              <ChevronRight className="h-5 w-5" aria-hidden />
             </button>
 
-            <div className="flex items-center gap-1.5 font-bold">
-              <Calendar className="h-4 w-4 text-moss" />
-              <span className={isToday ? "text-bluebell" : "font-extrabold text-berry"}>
+            <div className="flex min-w-0 flex-1 items-center justify-center gap-1.5 text-center font-bold">
+              <Calendar className="h-4 w-4 shrink-0 text-moss" aria-hidden />
+              <span
+                className={`truncate ${
+                  isToday ? "text-ink" : "text-berry"
+                }`}
+              >
                 {displayDateTitle}
               </span>
             </div>
 
-            <div className="flex items-center gap-1">
-              {dayOffset < 0 ? (
-                <button
-                  type="button"
-                  onClick={() => setDayOffset((prev) => Math.min(0, prev + 1))}
-                  className="flex items-center gap-1 rounded-xl bg-ink/10 px-2.5 py-1.5 text-ink-soft transition hover:bg-ink/15 active:scale-95"
-                  title="יום הבא"
-                >
-                  <span>יום הבא</span>
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-              ) : (
-                <div className="w-16" />
-              )}
-            </div>
+            <button
+              type="button"
+              disabled={dayOffset >= 0}
+              onClick={() => setDayOffset((prev) => Math.min(0, prev + 1))}
+              aria-label="יום הבא"
+              title="יום הבא"
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink-soft transition-colors hover:bg-ink/5 disabled:opacity-35"
+            >
+              <ChevronLeft className="h-5 w-5" aria-hidden />
+            </button>
           </div>
-          <p className="flex items-center gap-1.5 text-2xs text-ink-muted">
+          <p className="flex items-center justify-center gap-1.5 text-2xs text-ink-muted">
             <CalendarDays className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            אפשר לחזור לימים קודמים ולהשלים גלולה, חומציות ונפיחות
+            <span>אפשר לחזור לימים קודמים ולהשלים גלולה, חומציות ונפיחות</span>
           </p>
         </div>
 
         {!isToday && (
           <div className="flex items-start gap-2 rounded-xl border border-berry/40 bg-berry/10 p-3 text-xs font-semibold text-berry">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            את נמצאת בעריכת נתוני עבר ({displayDateTitle}). הסימון יעודכן
-            רטרואקטיבית לתאריך זה.
+            <span>
+              את נמצאת בעריכת נתוני עבר ({displayDateTitle}). הסימון יעודכן
+              רטרואקטיבית לתאריך זה.
+            </span>
           </div>
         )}
 
         {/* 1. Zoely pill */}
-        <Section icon={Pill} title="גלולת זואלי" hint="+4 מטבעות" done={activeDayData.qlaira}>
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-ink/5 p-3 text-xs">
+        <Section
+          icon={Pill}
+          title="גלולת זואלי"
+          hint="+4 מטבעות"
+          done={activeDayData.qlaira}
+        >
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-ink/15 bg-surface p-3 text-xs">
             {pillNum ? (
-              <span className={`flex items-center gap-2 font-bold ${PILL_TEXT[pillCol]}`}>
-                <span className={`h-3 w-3 rounded-full ${PILL_DOT[pillCol]}`} aria-hidden />
-                {activeDayData.qlaira ? "נלקחה" : isToday ? "היום" : "לא סומנה"}: גלולה {pillNum} מתוך {PACK_SIZE} ({PILL_COLOR_HE[pillCol]})
+              <span
+                className={`flex items-center gap-2 font-bold ${PILL_TEXT[pillCol]}`}
+              >
+                <span
+                  className={`h-3 w-3 shrink-0 rounded-full ${PILL_DOT[pillCol]}`}
+                  aria-hidden
+                />
+                <span>
+                  {activeDayData.qlaira
+                    ? "נלקחה"
+                    : isToday
+                      ? "היום"
+                      : "לא סומנה"}
+                  : גלולה{" "}
+                  <span dir="ltr" className="tabular-nums">
+                    {pillNum}/{PACK_SIZE}
+                  </span>{" "}
+                  ({PILL_COLOR_HE[pillCol]})
+                </span>
               </span>
             ) : (
               <span className="font-semibold text-berry">
@@ -239,9 +270,9 @@ export default function MorningCheckIn() {
                     pillSet: e.target.value ? Number(e.target.value) : undefined,
                   })
                 }
-                className="rounded-lg bg-ink/10 px-1.5 py-1 text-xs font-bold text-ink"
+                className="min-h-11 rounded-xl border border-ink/20 bg-paper px-2 py-1 text-xs font-bold text-ink"
               >
-                <option value="">{pillNum ?? "—"}</option>
+                <option value="">{pillNum ?? "-"}</option>
                 {Array.from({ length: PACK_SIZE }, (_, i) => i + 1).map((n) => (
                   <option key={n} value={n}>
                     {n}
@@ -250,19 +281,20 @@ export default function MorningCheckIn() {
               </select>
             </label>
           </div>
-          <div className="flex items-center justify-end gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             {!activeDayData.qlaira && isToday && (
               <button
                 type="button"
                 onClick={triggerInAppPillReminder}
-                className="flex items-center gap-1 rounded-xl bg-berry/20 px-2.5 py-1.5 text-xs font-semibold text-berry transition hover:bg-berry/30 active:scale-95"
+                className="btn btn-light"
               >
-                <Bell className="h-3.5 w-3.5" />
+                <Bell className="h-4 w-4" aria-hidden />
                 <span>הקפץ תזכורת</span>
               </button>
             )}
             <button
               type="button"
+              aria-pressed={!!activeDayData.qlaira}
               onClick={() =>
                 updateDay(
                   activeDateKey,
@@ -270,19 +302,17 @@ export default function MorningCheckIn() {
                   activeDayData.qlaira ? -4 : 4,
                 )
               }
-              className={`flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition ${
-                activeDayData.qlaira ? "bg-bluebell text-paper" : "bg-ink/10 text-ink"
-              }`}
+              className={activeDayData.qlaira ? "btn btn-light" : "btn"}
             >
               {activeDayData.qlaira ? (
                 <>
                   <Check className="h-4 w-4" aria-hidden />
-                  נלקחה
+                  <span>נלקחה</span>
                 </>
               ) : (
                 <>
                   <Pill className="h-4 w-4" aria-hidden />
-                  סמני שלקחתי
+                  <span>סמני שלקחתי</span>
                 </>
               )}
             </button>
@@ -303,22 +333,26 @@ export default function MorningCheckIn() {
                 type="button"
                 aria-pressed={activeDayData.acid === lvl}
                 onClick={() =>
-                  updateDay(activeDateKey, { acid: lvl }, activeDayData.acid ? 0 : 2)
+                  updateDay(
+                    activeDateKey,
+                    { acid: lvl },
+                    activeDayData.acid ? 0 : 2,
+                  )
                 }
-                className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
-                  activeDayData.acid === lvl
-                    ? "bg-moss text-paper shadow-lg shadow-moss/30"
-                    : "bg-ink/5 text-ink-soft"
-                }`}
+                className="choice flex-1"
               >
-                {lvl}
+                <span dir="ltr" className="tabular-nums">
+                  {lvl}
+                </span>
               </button>
             ))}
           </div>
           {activeDayData.acid >= 4 && (
-            <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/15 p-3 text-xs text-berry">
+            <p className="flex items-start gap-2 rounded-xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
               <Lightbulb className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-              החומציות גבוהה — מומלץ להתחיל עם מאפין פולנטה רך להרגעת הקיבה.
+              <span>
+                החומציות גבוהה, מומלץ להתחיל עם מאפין פולנטה רך להרגעת הקיבה.
+              </span>
             </p>
           )}
         </Section>
@@ -343,13 +377,11 @@ export default function MorningCheckIn() {
                     activeDayData.bloat ? 0 : BLOAT_REWARD,
                   )
                 }
-                className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
-                  activeDayData.bloat === lvl
-                    ? "bg-moss text-paper shadow-lg shadow-moss/30"
-                    : "bg-ink/5 text-ink-soft"
-                }`}
+                className="choice flex-1"
               >
-                {lvl}
+                <span dir="ltr" className="tabular-nums">
+                  {lvl}
+                </span>
               </button>
             ))}
           </div>
@@ -363,11 +395,7 @@ export default function MorningCheckIn() {
                   type="button"
                   aria-pressed={areas.includes(a)}
                   onClick={() => toggleArea(a)}
-                  className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
-                    areas.includes(a)
-                      ? "bg-moss/25 text-moss ring-1 ring-moss"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice"
                 >
                   {a}
                 </button>
@@ -393,13 +421,7 @@ export default function MorningCheckIn() {
                       edema: activeDayData.edema === val ? undefined : val,
                     })
                   }
-                  className={`rounded-2xl py-2 text-xs font-bold transition ${
-                    activeDayData.edema === val
-                      ? val
-                        ? "bg-berry/20 text-berry ring-1 ring-berry"
-                        : "bg-bluebell/20 text-bluebell ring-1 ring-bluebell"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice"
                 >
                   {label}
                 </button>

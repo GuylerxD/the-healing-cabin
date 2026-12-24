@@ -31,43 +31,41 @@ export default function CollapsibleCard({
 
   return (
     <section
-      className="glass overflow-hidden !rounded-2xl text-right transition-all duration-200"
+      id={id}
+      className="scroll-mt-16 border-b border-ink/15 text-right"
       dir="rtl"
     >
       <button
         type="button"
         onClick={handleToggle}
         aria-expanded={isOpen}
-        className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-right transition hover:bg-ink/[0.03] ${headerClassName}`}
+        className={`flex min-h-14 w-full items-center justify-between gap-3 px-1 py-3 text-right transition-colors hover:bg-ink/[0.03] ${headerClassName}`}
       >
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-start gap-3">
           {Icon && (
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-moss/15 text-moss shrink-0">
-              <Icon className="h-3.5 w-3.5" />
-            </div>
+            <Icon className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
           )}
           <div className="min-w-0">
-            <h3 className="truncate font-bold text-sm text-ink">{title}</h3>
+            <h2 className="font-display text-base font-bold leading-snug text-ink">
+              {title}
+            </h2>
             {badge && (
-              <span className="block truncate text-2xs text-ink-muted">{badge}</span>
+              <span className="mt-0.5 block line-clamp-2 text-xs text-ink-muted">
+                {badge}
+              </span>
             )}
           </div>
         </div>
 
-        <div
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink-muted transition-transform duration-200 ${
-            isOpen ? "rotate-180 text-moss bg-moss/15" : "rotate-0"
+        <ChevronDown
+          className={`h-5 w-5 shrink-0 transition-transform duration-200 ${
+            isOpen ? "rotate-180 text-moss" : "rotate-0 text-ink-muted"
           }`}
-        >
-          <ChevronDown className="h-3.5 w-3.5" />
-        </div>
+          aria-hidden
+        />
       </button>
 
-      {isOpen && (
-        <div className="border-t border-ink/10 p-3 space-y-3 animate-fade-in">
-          {children}
-        </div>
-      )}
+      {isOpen && <div className="space-y-3 pb-4 pt-1">{children}</div>}
     </section>
   );
 }

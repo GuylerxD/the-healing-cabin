@@ -1,4 +1,4 @@
-import { Compass, Dog, Home, Heart, Sparkles } from "lucide-react";
+import { Dog, Home, Heart, Sparkles } from "lucide-react";
 import SelfCareRoutine from "../components/SelfCareRoutine";
 import CollapsibleCard from "../components/CollapsibleCard";
 import MochiWalkTracker from "../components/MochiWalkTracker";
@@ -8,22 +8,6 @@ import DateNightRoulette from "../components/DateNightRoulette";
 export default function Lifestyle() {
   return (
     <div className="space-y-2 text-right" dir="rtl">
-      {/* Title Banner */}
-      <div className="flex items-center justify-between px-1">
-        <div>
-          <h2 className="text-lg font-bold text-bluebell flex items-center gap-2">
-            <Compass className="h-5 w-5" />
-            <span>אורח חיים, בית ודייטים (Lifestyle)</span>
-          </h2>
-          <p className="text-xs text-ink-muted">
-            הרגלי שטח עם מוצ׳י, שגרת סדר בבית ורולטת בילויים זוגית בחיפה
-          </p>
-        </div>
-        <span className="rounded-full bg-moss/20 border border-moss/30 px-3 py-1 text-xs font-bold text-moss">
-          חיים בריאים
-        </span>
-      </div>
-
       {/* 1. Mochi's Real-World Walks */}
       <CollapsibleCard
         id="lifestyle-mochi-walks"
