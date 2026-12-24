@@ -2,8 +2,8 @@
 
 @theme {
   --font-sans: "Assistant", system-ui, sans-serif;
-  /* Display face for greetings and screen titles only: never below 26px */
-  --font-display: "Amatic SC", "Assistant", cursive;
+  /* Rounded display face: greeting, screen titles, pet names, button labels */
+  --font-display: "Fredoka", "Assistant", sans-serif;
 
   /* Forest journal palette. Every text colour passes AA on paper and on surface. */
   --color-paper: #eef3f0;
@@ -29,6 +29,42 @@
 /* Kept for panels that need a sheet of their own; most content sits directly on the paper. */
 @utility glass {
   @apply rounded-2xl border border-ink/15 bg-surface;
+}
+
+/* Sticker buttons: a dark outline and a solid lower edge that is pressed in.
+   btn = the main action of a block. btn-light = quick adds, pet care, secondary actions.
+   choice = quiet toggles in health forms (scales, chips): outline only, no raised edge. */
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-ink bg-moss px-4 py-2 font-display text-sm font-semibold text-surface;
+  box-shadow: 0 3px 0 var(--color-ink);
+  transition: transform 90ms ease-out, box-shadow 90ms ease-out;
+  &:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--color-ink);
+  }
+  &:disabled {
+    @apply border-ink/30 bg-paper text-ink-muted;
+    box-shadow: none;
+  }
+}
+@utility btn-light {
+  @apply bg-surface text-ink;
+}
+@utility choice {
+  @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border-2 border-ink/25 bg-surface px-3 py-2 text-xs font-semibold text-ink-soft transition-colors;
+  &[aria-pressed="true"] {
+    @apply border-ink bg-moss text-surface;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 :focus-visible {
