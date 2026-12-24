@@ -1,3 +1,5 @@
+import { setCabin, todayKey } from "../store";
+
 // Daily water in ml: 3 bottles of 750 ml (morning / noon / afternoon) = 2.25 L,
 // inside the 2–2.5 L target. Days logged before this stored `water` as 250 ml cups.
 export const BOTTLE_ML = 750;
@@ -17,6 +19,29 @@ export const waterMlOf = (day) => day.waterMl ?? (day.water ?? 0) * 250;
 
 // Already rewarded today (old days: 8 cups)
 export const waterGoalPaid = (day) => day.waterGoalPaid ?? (day.water ?? 0) >= 8;
+
+// Adds to today's water, paying the goal reward the first time the minimum is reached
+export function addWaterMl(amount) {
+  setCabin((s) => {
+    const k = todayKey();
+    const day = s.days[k] ?? {};
+    const next = waterMlOf(day) + amount;
+    const reward = !waterGoalPaid(day) && next >= WATER_MIN_ML;
+    return {
+      ...s,
+      coins: s.coins + (reward ? WATER_REWARD : 0),
+      days: {
+        ...s.days,
+        [k]: {
+          ...day,
+          waterMl: next,
+          waterLog: [...(day.waterLog ?? []), amount],
+          ...(reward ? { waterGoalPaid: true } : {}),
+        },
+      },
+    };
+  });
+}
 
 // 2250 → "2.25", 1500 → "1.5", 2000 → "2", 0 → "0"
 export const liters = (ml) => String(Math.round(ml / 10) / 100);

@@ -8,7 +8,7 @@ import {
   WATER_REWARD,
   BOTTLES,
   waterMlOf,
-  waterGoalPaid,
+  addWaterMl,
   liters,
   waterTimingHint,
 } from "../lib/water";
@@ -23,20 +23,8 @@ export default function WaterTracker() {
   const today = useToday();
   const ml = waterMlOf(today);
   const log = today.waterLog ?? [];
-  const paid = waterGoalPaid(today);
 
-  const add = (amount) => {
-    const next = ml + amount;
-    const reward = !paid && next >= WATER_MIN_ML;
-    updateToday(
-      {
-        waterMl: next,
-        waterLog: [...log, amount],
-        ...(reward ? { waterGoalPaid: true } : {}),
-      },
-      reward ? WATER_REWARD : 0,
-    );
-  };
+  const add = addWaterMl;
 
   const undo = () => {
     if (!log.length) return;

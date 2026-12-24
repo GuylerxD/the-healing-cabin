@@ -14,7 +14,9 @@ import {
   Zap,
   Check,
   UtensilsCrossed,
+  Footprints,
 } from "lucide-react";
+import WalkingPad from "../components/WalkingPad";
 import { updateToday, useToday, useCabin, setCabin } from "../store";
 import CastToTvButton from "../components/CastToTvButton";
 import JourneyToEastMap from "../components/JourneyToEastMap";
@@ -99,8 +101,40 @@ export default function Movement() {
     ? extras.filter((w) => w.type !== "cardio")
     : extras;
 
+  const view = cabin.movementTab === "pad" ? "pad" : "daily";
+  const setView = (v) => setCabin((s) => ({ ...s, movementTab: v }));
+
   return (
     <div className="space-y-2">
+      <div
+        role="tablist"
+        aria-label="סוג אימון"
+        className="flex gap-1 rounded-2xl border border-white/10 bg-white/5 p-1"
+      >
+        {[
+          ["daily", "אימון יומי", Dumbbell],
+          ["pad", "Walking Pad", Footprints],
+        ].map(([id, label, Icon]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={view === id}
+            onClick={() => setView(id)}
+            className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-1.5 text-xs font-bold transition ${
+              view === id ? "bg-lilac text-space shadow" : "text-muted hover:text-moon"
+            }`}
+          >
+            <Icon className="h-3.5 w-3.5" aria-hidden />
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {view === "pad" ? (
+        <WalkingPad backPainHigh={isBackPainHigh} heavy={heavy} sos={sosMode} />
+      ) : (
+      <>
       {/* Back Relief Advice Bubble when back pain is high */}
       {isBackPainHigh && (
         <section className="p-4 rounded-3xl bg-blush/10 border border-blush/50 backdrop-blur-lg space-y-3">
@@ -413,6 +447,8 @@ export default function Movement() {
           })}
         </div>
       </CollapsibleCard>
+      </>
+      )}
     </div>
   );
 }

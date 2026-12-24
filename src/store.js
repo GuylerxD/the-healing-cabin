@@ -41,6 +41,8 @@ const DEFAULTS = {
   selfCare: null, // personal-care routine, see components/SelfCareRoutine.jsx
   doctorPrep: {}, // { [itemId]: true } next-visit checklist, see components/DoctorPrep.jsx
   doctorNotes: "", // free-text notes from / for the visit
+  movementTab: "daily", // "daily" | "pad": sub-tab of the Movement screen
+  walkingPad: null, // Walking Pad plan state, see lib/walkingPad.js (day.pad / day.glute per day)
 };
 
 function load() {
@@ -253,6 +255,10 @@ export const SECTION_IDS = [
   "movement-daily-workout",
   "movement-map",
   "movement-extra-workouts",
+  "movement-pad-plan",
+  "movement-pad-glutes",
+  "movement-pad-week",
+  "movement-pad-tips",
   "nutrition-protein-bar",
   "nutrition-water",
   "nutrition-sweet-bank",
