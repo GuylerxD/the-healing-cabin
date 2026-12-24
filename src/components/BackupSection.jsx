@@ -72,7 +72,7 @@ export default function BackupSection() {
 
   return (
     <div className="space-y-3 text-xs">
-      <p className={due ? "text-blush" : "text-muted"}>
+      <p className={due ? "text-berry" : "text-ink-muted"}>
         {lastAt
           ? `גיבוי אחרון: ${formatDate(lastAt)}`
           : "עוד לא נשמר גיבוי."}
@@ -83,7 +83,7 @@ export default function BackupSection() {
         <button
           type="button"
           onClick={handleDownload}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-lilac px-3 py-2 font-bold text-space transition active:scale-95"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-moss px-3 py-2 font-bold text-paper transition active:scale-95"
         >
           <Download className="h-4 w-4" />
           <span>הורדת גיבוי</span>
@@ -91,9 +91,9 @@ export default function BackupSection() {
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-2 font-semibold text-moon transition hover:bg-white/10 active:scale-95"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-ink/15 bg-ink/5 px-3 py-2 font-semibold text-ink transition hover:bg-ink/10 active:scale-95"
         >
-          <Upload className="h-4 w-4 text-lilac" />
+          <Upload className="h-4 w-4 text-moss" />
           <span>שחזור מקובץ</span>
         </button>
         <input
@@ -110,16 +110,16 @@ export default function BackupSection() {
         <div
           role="alertdialog"
           aria-label="אישור שחזור"
-          className="space-y-2 rounded-2xl border border-blush/40 bg-blush/10 p-3"
+          className="space-y-2 rounded-2xl border border-berry/40 bg-berry/10 p-3"
         >
-          <p className="flex items-start gap-1.5 font-bold text-blush">
+          <p className="flex items-start gap-1.5 font-bold text-berry">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>
               השחזור יחליף את כל הנתונים הנוכחיים בשתי האפליקציות בנתונים מ-
               {formatDate(new Date(pending.file.createdAt))}.
             </span>
           </p>
-          <p className="text-soft">
+          <p className="text-ink-soft">
             בקתת הריפוי: {pending.summary.cabinKeys} פריטים • My Recipes:{" "}
             {pending.summary.recipesKeys} פריטים • {pending.summary.kb}KB
           </p>
@@ -127,14 +127,14 @@ export default function BackupSection() {
             <button
               type="button"
               onClick={confirmRestore}
-              className="flex-1 rounded-xl bg-blush py-2 font-bold text-space active:scale-95"
+              className="flex-1 rounded-xl bg-berry py-2 font-bold text-paper active:scale-95"
             >
               כן, לשחזר
             </button>
             <button
               type="button"
               onClick={() => setPending(null)}
-              className="flex-1 rounded-xl bg-white/10 py-2 font-semibold text-moon active:scale-95"
+              className="flex-1 rounded-xl bg-ink/10 py-2 font-semibold text-ink active:scale-95"
             >
               ביטול
             </button>
@@ -147,15 +147,15 @@ export default function BackupSection() {
           role="status"
           className={`rounded-xl p-2 ${
             message.type === "ok"
-              ? "border border-mint/40 bg-mint/10 text-mint"
-              : "border border-blush/40 bg-blush/10 text-blush"
+              ? "border border-bluebell/40 bg-bluebell/10 text-bluebell"
+              : "border border-berry/40 bg-berry/10 text-berry"
           }`}
         >
           {message.text}
         </p>
       )}
 
-      <p className="text-2xs text-muted">
+      <p className="text-2xs text-ink-muted">
         קובץ אחד שומר את בקתת הריפוי ואת My Recipes יחד (מטבעות, חיות, משקל,
         מתכונים ותפריט). מפתח ה-Gemini לא נכלל בקובץ.
       </p>

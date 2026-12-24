@@ -13,15 +13,15 @@ function Item({ id, label, doneLabel, prep }) {
         setCabin((s) => ({ ...s, doctorPrep: { ...s.doctorPrep, [id]: !done } }))
       }
       className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-right text-xs transition ${
-        done ? "bg-mint/10 text-mint" : "bg-white/5 text-moon hover:bg-white/10"
+        done ? "bg-bluebell/10 text-bluebell" : "bg-ink/5 text-ink hover:bg-ink/10"
       }`}
     >
-      <span className={done ? "line-through decoration-mint/50" : ""}>{label}</span>
+      <span className={done ? "line-through decoration-bluebell/50" : ""}>{label}</span>
       <span className="flex shrink-0 items-center gap-1.5 text-2xs">
         {done && doneLabel}
         <span
           className={`flex h-5 w-5 items-center justify-center rounded-md border ${
-            done ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
+            done ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
           }`}
           aria-hidden
         >
@@ -65,8 +65,8 @@ export default function DoctorPrep() {
   return (
     <div className="space-y-4 text-right" dir="rtl">
       <div className="space-y-2">
-        <p className="flex items-center gap-2 text-xs font-bold text-moon">
-          <FlaskConical className="h-4 w-4 text-lilac" aria-hidden />
+        <p className="flex items-center gap-2 text-xs font-bold text-ink">
+          <FlaskConical className="h-4 w-4 text-moss" aria-hidden />
           בדיקות דם: לבקש הפניה מרופא/ת המשפחה
         </p>
         <div className="grid grid-cols-2 gap-1.5">
@@ -77,8 +77,8 @@ export default function DoctorPrep() {
       </div>
 
       <div className="space-y-2">
-        <p className="flex items-center gap-2 text-xs font-bold text-moon">
-          <MessageCircleQuestionMark className="h-4 w-4 text-lilac" aria-hidden />
+        <p className="flex items-center gap-2 text-xs font-bold text-ink">
+          <MessageCircleQuestionMark className="h-4 w-4 text-moss" aria-hidden />
           שאלות לגינקולוג/ית
         </p>
         <div className="space-y-1.5">
@@ -89,8 +89,8 @@ export default function DoctorPrep() {
       </div>
 
       <label className="block space-y-1.5">
-        <span className="flex items-center gap-2 text-xs font-bold text-moon">
-          <NotebookPen className="h-4 w-4 text-lilac" aria-hidden />
+        <span className="flex items-center gap-2 text-xs font-bold text-ink">
+          <NotebookPen className="h-4 w-4 text-moss" aria-hidden />
           מה אמרו לי / מה לזכור
         </span>
         <textarea
@@ -98,7 +98,7 @@ export default function DoctorPrep() {
           value={doctorNotes}
           onChange={(e) => setCabin((s) => ({ ...s, doctorNotes: e.target.value }))}
           placeholder="תשובות, תוצאות, המלצות..."
-          className="w-full resize-y rounded-2xl bg-white/10 px-3 py-2 text-xs text-moon placeholder:text-muted"
+          className="w-full resize-y rounded-2xl bg-ink/10 px-3 py-2 text-xs text-ink placeholder:text-ink-muted"
         />
       </label>
 
@@ -106,7 +106,7 @@ export default function DoctorPrep() {
         <button
           type="button"
           onClick={share}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-lilac/20 px-3 py-2 text-xs font-bold text-lilac transition hover:bg-lilac/30 active:scale-95"
+          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-moss/20 px-3 py-2 text-xs font-bold text-moss transition hover:bg-moss/30 active:scale-95"
         >
           <Share2 className="h-3.5 w-3.5" aria-hidden />
           שיתוף מה שנשאר
@@ -116,15 +116,15 @@ export default function DoctorPrep() {
           onClick={reset}
           disabled={prepDoneCount(prep) === 0}
           className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition active:scale-95 disabled:opacity-40 ${
-            confirmReset ? "bg-blush/20 text-blush" : "bg-white/5 text-soft hover:bg-white/10"
+            confirmReset ? "bg-berry/20 text-berry" : "bg-ink/5 text-ink-soft hover:bg-ink/10"
           }`}
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden />
           {confirmReset ? "לחצי שוב לאיפוס" : "איפוס לפגישה הבאה"}
         </button>
       </div>
-      {status && <p className="text-2xs text-mint">{status}</p>}
-      <p className="text-2xs text-muted">
+      {status && <p className="text-2xs text-bluebell">{status}</p>}
+      <p className="text-2xs text-ink-muted">
         האיפוס מנקה רק את הסימונים. ההערות נשארות.
       </p>
     </div>

@@ -26,63 +26,63 @@ const HOME_TASKS = [
     title: "טיפול פנים מפנק ✨",
     desc: "ניקוי עדין, מסכה או לחות לפנים לרגע של טיפוח אישי ורוגע",
     icon: Sparkles,
-    color: "text-pink-300",
+    color: "text-berry",
   },
   {
     id: "candles",
     title: "הדלקת נרות בבית 🕯️",
     desc: "יצירת אווירה חמימה, רכה ומרגיעה ברחבי הבית",
     icon: Flame,
-    color: "text-amber-300",
+    color: "text-honey",
   },
   {
     id: "baking-cake",
     title: "אפיית עוגה מרגיעה 🍰",
     desc: "אפייה בנחת שממלאת את הבית בריח ביתי מתוק ונעים",
     icon: CakeSlice,
-    color: "text-orange-300",
+    color: "text-honey",
   },
   {
     id: "brush-mochi",
     title: "סירוק של מוצ׳י 🐶",
     desc: "טיפוח הפרווה וזמן חיבור רגוע ונעים עם מוצ׳י",
     icon: Dog,
-    color: "text-lilac",
+    color: "text-moss",
   },
   {
     id: "brush-charlie",
     title: "סירוק של צ׳רלי 🐱",
     desc: "הברשה עדינה, גרגורים וזמן פינוק משותף עם צ׳רלי",
     icon: Cat,
-    color: "text-sky-300",
+    color: "text-bluebell",
   },
   {
     id: "plants",
     title: "השקיית צמחים (סינגוניום, גוזמניה, דיפנבכיה) 🪴",
     desc: "טיפוח הצמחים הירוקים בבית להכנסת אנרגיה של צמיחה ושלווה",
     icon: Droplets,
-    color: "text-emerald-300",
+    color: "text-moss",
   },
   {
     id: "herbal-tea",
     title: "הכנת חליטת תה / משקה חם מרגיע ☕",
     desc: "רגע של הפסקה, חמימות ונשימה עמוקה עם כוס תה נעימה",
     icon: Coffee,
-    color: "text-amber-200",
+    color: "text-honey",
   },
   {
     id: "fresh-air",
     title: "אוורור הבית ופתיחת תריסים לאור טבעי 🪟",
     desc: "הכנסת אוויר צח ואור נעים לרענון האנרגיה בחדר",
     icon: Sun,
-    color: "text-yellow-300",
+    color: "text-honey",
   },
   {
     id: "body-lotion",
     title: "מריחת קרם גוף / ידיים ריחני 🧴",
     desc: "השלמת שגרת הטיפוח האישי בתחושה רכה ונעימה",
     icon: Heart,
-    color: "text-rose-300",
+    color: "text-berry",
   },
 ];
 
@@ -274,20 +274,20 @@ export default function HomeResetOrganization() {
       {/* Header & Progress */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-lilac/20 text-lilac">
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-moss/20 text-moss">
             <Lamp className="h-5 w-5" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-moon">
+            <h4 className="font-bold text-sm text-ink">
               שגרת טיפוח הבית ואיפוס שבועי
             </h4>
-            <p className="text-2xs text-muted">
+            <p className="text-2xs text-ink-muted">
               בית רגוע ומסודר = שקט נפשי וריפוי עמוק
             </p>
           </div>
         </div>
 
-        <span className="rounded-full bg-lilac/15 border border-lilac/30 px-2.5 py-0.5 text-2xs font-bold text-lilac">
+        <span className="rounded-full bg-moss/15 border border-moss/30 px-2.5 py-0.5 text-2xs font-bold text-moss">
           {completedCount} / {visibleTasks.length} בוצעו
         </span>
       </div>
@@ -297,10 +297,10 @@ export default function HomeResetOrganization() {
         type="button"
         onClick={handleSpinFlowerRoulette}
         disabled={isSpinning}
-        className="w-full flex items-center justify-center gap-2 rounded-2xl border border-lilac/35 bg-lilac/15 px-4 py-2.5 text-xs font-bold text-moon shadow-sm transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
+        className="w-full flex items-center justify-center gap-2 rounded-2xl border border-moss/35 bg-moss/15 px-4 py-2.5 text-xs font-bold text-ink shadow-sm transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
       >
         <Flower2
-          className={`h-4 w-4 text-pink-300 ${isSpinning ? "animate-spin" : ""}`}
+          className={`h-4 w-4 text-berry ${isSpinning ? "animate-spin" : ""}`}
         />
         <span>
           {isSpinning
@@ -320,8 +320,8 @@ export default function HomeResetOrganization() {
               key={task.id}
               className={`flex items-start justify-between gap-2 rounded-2xl border p-4 transition-all ${
                 isDone
-                  ? "bg-mint/15 border-mint/50 text-mint"
-                  : "bg-white/5 border-white/10 text-moon hover:bg-white/[0.08]"
+                  ? "bg-bluebell/15 border-bluebell/50 text-bluebell"
+                  : "bg-ink/5 border-ink/10 text-ink hover:bg-ink/[0.08]"
               }`}
             >
               <button
@@ -332,15 +332,15 @@ export default function HomeResetOrganization() {
                 <div
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border mt-0.5 transition ${
                     isDone
-                      ? "bg-mint text-space border-mint shadow-md shadow-mint/20"
-                      : "bg-white/10 border-white/15 " + task.color
+                      ? "bg-bluebell text-paper border-bluebell shadow-md shadow-bluebell/20"
+                      : "bg-ink/10 border-ink/15 " + task.color
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
                   <span className="font-bold text-xs block">{task.title}</span>
-                  <p className="text-2xs text-soft mt-0.5 leading-snug">
+                  <p className="text-2xs text-ink-soft mt-0.5 leading-snug">
                     {task.desc}
                   </p>
                 </div>
@@ -354,7 +354,7 @@ export default function HomeResetOrganization() {
                     disabled={isSpinning}
                     title="החלף משימה זו"
                     aria-label={`החלף את ${task.title}`}
-                    className="flex h-6 w-6 items-center justify-center rounded-lg border border-pink-300/30 bg-pink-400/10 text-pink-300 hover:bg-pink-400/20 transition active:scale-95"
+                    className="flex h-6 w-6 items-center justify-center rounded-lg border border-berry/30 bg-berry/10 text-berry hover:bg-berry/20 transition active:scale-95"
                   >
                     <Flower2 className="h-3.5 w-3.5" />
                   </button>
@@ -365,8 +365,8 @@ export default function HomeResetOrganization() {
                   aria-label={isDone ? "בטל סימון" : "סמן כבוצע"}
                   className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
                     isDone
-                      ? "bg-mint text-space border-mint"
-                      : "border-white/20 bg-white/5"
+                      ? "bg-bluebell text-paper border-bluebell"
+                      : "border-ink/20 bg-ink/5"
                   }`}
                 >
                   {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -378,23 +378,23 @@ export default function HomeResetOrganization() {
       </div>
 
       {/* Rewards Status & Unlocked Furniture */}
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-3 text-xs">
-        <div className="flex items-center justify-between text-moon font-semibold">
-          <div className="flex items-center gap-1.5 text-soft">
-            <Gift className="h-4 w-4 text-lilac" />
+      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 space-y-3 text-xs">
+        <div className="flex items-center justify-between text-ink font-semibold">
+          <div className="flex items-center gap-1.5 text-ink-soft">
+            <Gift className="h-4 w-4 text-moss" />
             <span>פרס חדר הריפוי הוירטואלי:</span>
           </div>
-          <span className="text-2xs text-muted">
+          <span className="text-2xs text-ink-muted">
             {unlockedFurniture.length} רהיטי אווירה נפתחו
           </span>
         </div>
 
-        <p className="text-2xs text-muted">
+        <p className="text-2xs text-ink-muted">
           השלמת 3 המשימות השבוע פותחת רהיט אסתטי מרגיע לחדר של מוצ׳י וצ׳ארלי 🛋️
         </p>
 
         {isAllCompleted && (
-          <div className="flex items-center justify-between rounded-xl bg-mint/15 border border-mint/40 p-2 text-mint font-bold text-2xs">
+          <div className="flex items-center justify-between rounded-xl bg-bluebell/15 border border-bluebell/40 p-2 text-bluebell font-bold text-2xs">
             <span className="flex items-center gap-1">
               <CheckCircle2 className="h-4 w-4" />
               <span>כל משימות הבית הושלמו לשבוע זה! ✨ <CoinAmount amount="+15" /></span>
@@ -402,7 +402,7 @@ export default function HomeResetOrganization() {
             <button
               type="button"
               onClick={handleResetChecklist}
-              className="text-2xs text-muted hover:underline"
+              className="text-2xs text-ink-muted hover:underline"
             >
               איפוס לשבוע הבא
             </button>
@@ -412,11 +412,11 @@ export default function HomeResetOrganization() {
 
       {/* Celebration Banner if unlocked furniture */}
       {justUnlocked && (
-        <div className="rounded-2xl border border-mint/40 bg-mint/15 p-4 text-xs text-mint text-center space-y-1 animate-fade-in shadow-lg">
+        <div className="rounded-2xl border border-bluebell/40 bg-bluebell/15 p-4 text-xs text-bluebell text-center space-y-1 animate-fade-in shadow-lg">
           <span className="font-extrabold text-sm block">
             🎉 רהיט חדש נפתח לחדר הריפוי: {justUnlocked.name}!
           </span>
-          <p className="text-2xs text-moon">{justUnlocked.desc}</p>
+          <p className="text-2xs text-ink">{justUnlocked.desc}</p>
         </div>
       )}
     </div>

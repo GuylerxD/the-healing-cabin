@@ -79,10 +79,10 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
           onClick={handleCastToggle}
           className={`flex items-center gap-2 rounded-2xl px-4 py-2 text-xs font-bold transition active:scale-95 ${
             castState === "connected"
-              ? "bg-mint text-space shadow-lg shadow-mint/20"
+              ? "bg-bluebell text-paper shadow-lg shadow-bluebell/20"
               : castState === "connecting"
-                ? "bg-lilac/30 text-lilac animate-pulse"
-                : "border border-white/15 bg-white/10 text-moon hover:bg-white/15"
+                ? "bg-moss/30 text-moss animate-pulse"
+                : "border border-ink/15 bg-ink/10 text-ink hover:bg-ink/15"
           }`}
           aria-label="שידור לטלוויזיה בסלון"
         >
@@ -98,7 +98,7 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
             </>
           ) : (
             <>
-              <Tv className="h-4 w-4 text-mint" />
+              <Tv className="h-4 w-4 text-bluebell" />
               <span>שדרי לטלוויזיה בסלון</span>
             </>
           )}
@@ -108,7 +108,7 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
           <button
             type="button"
             onClick={openOnSmartTv}
-            className="text-2xs text-muted underline hover:text-moon"
+            className="text-2xs text-ink-muted underline hover:text-ink"
           >
             פתח בממשק YouTube TV
           </button>
@@ -117,29 +117,29 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
 
       {/* Active TV Broadcast Control Overlay */}
       {castState === "connected" && (
-        <div className="rounded-2xl border border-mint/40 bg-space/80 p-4 space-y-3 backdrop-blur-md">
+        <div className="rounded-2xl border border-bluebell/40 bg-paper/80 p-4 space-y-3 backdrop-blur-md">
           <div className="flex items-center justify-between text-xs">
-            <div className="flex items-center gap-2 text-mint font-semibold">
+            <div className="flex items-center gap-2 text-bluebell font-semibold">
               <Cast className="h-4 w-4 animate-pulse" />
               <span>Smart TV בסלון (מרחב אימון פתוח)</span>
             </div>
             <button
               onClick={() => setCastState("disconnected")}
-              className="flex items-center gap-1 text-2xs text-muted hover:text-blush transition"
+              className="flex items-center gap-1 text-2xs text-ink-muted hover:text-berry transition"
             >
               <XCircle className="h-3.5 w-3.5" />
               <span>נתק שידור</span>
             </button>
           </div>
 
-          <p className="text-2xs text-soft">
-            מתנגן כעת: <strong className="text-moon">{workoutTitle}</strong>
+          <p className="text-2xs text-ink-soft">
+            מתנגן כעת: <strong className="text-ink">{workoutTitle}</strong>
           </p>
 
-          <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/10 text-xs">
+          <div className="flex items-center justify-between gap-3 pt-1 border-t border-ink/10 text-xs">
             <button
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-1.5 rounded-xl bg-white/10 px-3 py-1.5 text-moon hover:bg-white/20 transition active:scale-95"
+              className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-1.5 text-ink hover:bg-ink/20 transition active:scale-95"
             >
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5" />
@@ -149,7 +149,7 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
               <span>{isPlaying ? "השהה בטלוויזיה" : "המשך ניגון"}</span>
             </button>
 
-            <div className="flex items-center gap-2 text-muted">
+            <div className="flex items-center gap-2 text-ink-muted">
               <Volume2 className="h-3.5 w-3.5" />
               <input
                 type="range"
@@ -157,7 +157,7 @@ export default function CastToTvButton({ workoutTitle, youtubeQuery }) {
                 max="100"
                 value={volume}
                 onChange={(e) => setVolume(Number(e.target.value))}
-                className="h-1.5 w-20 accent-mint cursor-pointer"
+                className="h-1.5 w-20 accent-bluebell cursor-pointer"
                 aria-label="עוצמת שמע בטלוויזיה"
               />
               <span className="text-2xs font-mono">{volume}%</span>

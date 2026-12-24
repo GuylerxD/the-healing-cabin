@@ -106,13 +106,13 @@ export default function App() {
         isOpen={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-space/80 backdrop-blur-md pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-20 border-b border-ink/10 bg-paper/80 backdrop-blur-md pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-md items-center justify-between px-4 py-2.5">
           <div className="min-w-0">
-            <h1 className="whitespace-nowrap text-xl font-extrabold leading-tight text-moon">
+            <h1 className="whitespace-nowrap text-xl font-extrabold leading-tight text-ink">
               The Healing Cabin
             </h1>
-            <p className="truncate text-xs text-muted">
+            <p className="truncate text-xs text-ink-muted">
               {longGoal || "צעד קטן כל יום"}
             </p>
           </div>
@@ -122,12 +122,12 @@ export default function App() {
               onClick={() => setSettingsOpen(true)}
               aria-label={backupDue ? "הגדרות — מומלץ לגבות את הנתונים" : "הגדרות"}
               title={backupDue ? "הגדרות — מומלץ לגבות" : "הגדרות"}
-              className="relative flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-2 text-moon transition hover:bg-white/15 active:scale-95"
+              className="relative flex items-center justify-center rounded-2xl border border-ink/15 bg-ink/10 p-2 text-ink transition hover:bg-ink/15 active:scale-95"
             >
-              <Settings className="h-4 w-4 text-lilac" />
+              <Settings className="h-4 w-4 text-moss" />
               {backupDue && (
                 <span
-                  className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-red-400 ring-2 ring-space"
+                  className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-alert ring-2 ring-paper"
                   aria-hidden
                 />
               )}
@@ -136,7 +136,7 @@ export default function App() {
             <button
               type="button"
               onClick={handleToggleCollapseAll}
-              className="flex items-center justify-center rounded-2xl border border-white/15 bg-white/10 p-2 text-lilac transition hover:bg-white/15 active:scale-95"
+              className="flex items-center justify-center rounded-2xl border border-ink/15 bg-ink/10 p-2 text-moss transition hover:bg-ink/15 active:scale-95"
               title={
                 isAllCollapsed ? "פתח את כל התפריטים" : "כווץ את כל התפריטים"
               }
@@ -151,9 +151,9 @@ export default function App() {
               )}
             </button>
 
-            <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 py-1.5">
-              <Coins className="h-4 w-4 text-mint" aria-hidden />
-              <span className="text-sm font-bold text-mint" aria-label="מטבעות">
+            <div className="flex items-center gap-2 rounded-2xl border border-ink/15 bg-ink/10 px-4 py-1.5">
+              <Coins className="h-4 w-4 text-bluebell" aria-hidden />
+              <span className="text-sm font-bold text-bluebell" aria-label="מטבעות">
                 {coins}
               </span>
             </div>
@@ -165,7 +165,7 @@ export default function App() {
         {storageFull && (
           <div
             role="alert"
-            className="flex items-start gap-2 rounded-2xl border border-blush/50 bg-blush/15 p-4 text-right text-xs text-blush"
+            className="flex items-start gap-2 rounded-2xl border border-berry/50 bg-berry/15 p-4 text-right text-xs text-berry"
             dir="rtl"
           >
             <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
@@ -190,7 +190,7 @@ export default function App() {
 
       <nav
         aria-label="ניווט ראשי"
-        className="fixed inset-x-1 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center justify-between rounded-3xl border border-white/15 bg-space-light/95 p-1 shadow-2xl backdrop-blur-xl"
+        className="fixed inset-x-1 bottom-[calc(0.5rem+env(safe-area-inset-bottom))] z-30 mx-auto flex max-w-md items-center justify-between rounded-3xl border border-ink/15 bg-surface/95 p-1 shadow-2xl backdrop-blur-xl"
       >
         {TABS.map(({ id, label, icon: Icon }) => {
           const isActive = id === activeTab;
@@ -205,12 +205,12 @@ export default function App() {
                   : undefined
               }
               className={`relative flex flex-col items-center gap-1 rounded-2xl px-1.5 py-1.5 transition ${
-                isActive ? "bg-lilac/20 text-lilac" : "text-muted/70"
+                isActive ? "bg-moss/20 text-moss" : "text-ink-muted/70"
               }`}
             >
               {id === "cabin" && petsNeedCare && (
                 <span
-                  className="absolute right-1 top-1 h-2 w-2 rounded-full bg-red-400 ring-2 ring-space-light animate-pulse"
+                  className="absolute right-1 top-1 h-2 w-2 rounded-full bg-alert ring-2 ring-surface animate-pulse"
                   aria-hidden
                 />
               )}

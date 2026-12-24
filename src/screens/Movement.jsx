@@ -109,7 +109,7 @@ export default function Movement() {
       <div
         role="tablist"
         aria-label="סוג אימון"
-        className="flex gap-1 rounded-2xl border border-white/10 bg-white/5 p-1"
+        className="flex gap-1 rounded-2xl border border-ink/10 bg-ink/5 p-1"
       >
         {[
           ["daily", "אימון יומי", Dumbbell],
@@ -122,7 +122,7 @@ export default function Movement() {
             aria-selected={view === id}
             onClick={() => setView(id)}
             className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl py-1.5 text-xs font-bold transition ${
-              view === id ? "bg-lilac text-space shadow" : "text-muted hover:text-moon"
+              view === id ? "bg-moss text-paper shadow" : "text-ink-muted hover:text-ink"
             }`}
           >
             <Icon className="h-3.5 w-3.5" aria-hidden />
@@ -137,25 +137,25 @@ export default function Movement() {
       <>
       {/* Back Relief Advice Bubble when back pain is high */}
       {isBackPainHigh && (
-        <section className="p-4 rounded-3xl bg-blush/10 border border-blush/50 backdrop-blur-lg space-y-3">
+        <section className="p-4 rounded-3xl bg-berry/10 border border-berry/50 backdrop-blur-lg space-y-3">
           <div className="flex items-center gap-2">
-            <Flame className="h-5 w-5 text-blush animate-pulse" />
-            <h2 className="font-bold text-blush text-base">
+            <Flame className="h-5 w-5 text-berry animate-pulse" />
+            <h2 className="font-bold text-berry text-base">
               המלצת חימום והקלה לגב להיום 🛋️
             </h2>
           </div>
-          <p className="text-xs text-moon leading-relaxed">
+          <p className="text-xs text-ink leading-relaxed">
             מזוהה כאב גב מוגבר היום. מומלץ להניח **כרית חמה או בקבוק חם** על הגב
             התחתון או הבטן התחתונה כדי להרפות את השרירים ולהקל על הלחץ.
           </p>
 
-          <div className="flex items-center justify-between rounded-2xl bg-white/10 px-4 py-3 border border-white/10">
+          <div className="flex items-center justify-between rounded-2xl bg-ink/10 px-4 py-3 border border-ink/10">
             <div className="flex items-center gap-2">
-              <Timer className="h-5 w-5 text-mint" />
-              <span className="font-mono text-base font-bold text-mint">
+              <Timer className="h-5 w-5 text-bluebell" />
+              <span className="font-mono text-base font-bold text-bluebell">
                 {formatTimer(timerSeconds)}
               </span>
-              <span className="text-xs text-soft">
+              <span className="text-xs text-ink-soft">
                 טיימר כרית חמה (10 דק׳)
               </span>
             </div>
@@ -163,7 +163,7 @@ export default function Movement() {
               <button
                 onClick={() => setTimerRunning(!timerRunning)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-                  timerRunning ? "bg-blush text-space" : "bg-lilac text-space"
+                  timerRunning ? "bg-berry text-paper" : "bg-moss text-paper"
                 }`}
               >
                 {timerRunning
@@ -178,7 +178,7 @@ export default function Movement() {
                     setTimerRunning(false);
                     setTimerSeconds(600);
                   }}
-                  className="px-2 py-1.5 rounded-xl text-xs text-muted bg-white/5"
+                  className="px-2 py-1.5 rounded-xl text-xs text-ink-muted bg-ink/5"
                 >
                   איפוס
                 </button>
@@ -204,14 +204,14 @@ export default function Movement() {
           .filter(Boolean)
           .join(" • ")}
         icon={ShieldCheck}
-        headerClassName={sosMode ? "!border-blush/50" : "!border-mint/40"}
+        headerClassName={sosMode ? "!border-berry/50" : "!border-bluebell/40"}
       >
         <div className="space-y-4">
           {/* Before the workout: breathing check and SOS mode both adapt today's workout */}
-          <div className="divide-y divide-white/10 rounded-2xl border border-white/10 bg-white/5 text-xs">
+          <div className="divide-y divide-ink/10 rounded-2xl border border-ink/10 bg-ink/5 text-xs">
             <div className="flex items-center justify-between gap-3 p-3">
-              <span className="flex items-center gap-2 text-soft">
-                <Wind className="h-4 w-4 shrink-0 text-lilac" aria-hidden />
+              <span className="flex items-center gap-2 text-ink-soft">
+                <Wind className="h-4 w-4 shrink-0 text-moss" aria-hidden />
                 איך הנשימה במנוחה עכשיו?
               </span>
               <button
@@ -219,20 +219,20 @@ export default function Movement() {
                 aria-pressed={heavy}
                 onClick={() => updateToday({ heavyBreathing: !heavy })}
                 className={`shrink-0 rounded-xl px-3 py-1.5 font-bold transition ${
-                  heavy ? "bg-blush text-space" : "bg-mint/20 text-mint"
+                  heavy ? "bg-berry text-paper" : "bg-bluebell/20 text-bluebell"
                 }`}
               >
                 {heavy ? "כבדה 🫁" : "רגילה 🌿"}
               </button>
             </div>
             <div className="flex items-center justify-between gap-3 p-3">
-              <span className="flex items-start gap-2 text-soft">
-                <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0 text-lilac" aria-hidden />
+              <span className="flex items-start gap-2 text-ink-soft">
+                <LifeBuoy className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
                 <span>
-                  <span className="block font-semibold text-moon">
+                  <span className="block font-semibold text-ink">
                     מצב SOS (עייפות משמרת / אסתמה)
                   </span>
-                  <span className="text-2xs text-muted">
+                  <span className="text-2xs text-ink-muted">
                     מתיחות עמידה עדינות של 8 דק׳, מוגן גב ואסתמה
                   </span>
                 </span>
@@ -244,11 +244,11 @@ export default function Movement() {
                 aria-label="מצב SOS"
                 onClick={() => setCabin((s) => ({ ...s, sosMode: !s.sosMode }))}
                 className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ${
-                  sosMode ? "bg-blush" : "bg-white/20"
+                  sosMode ? "bg-berry" : "bg-ink/20"
                 }`}
               >
                 <span
-                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-space shadow-md transition duration-200 ${
+                  className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-paper shadow-md transition duration-200 ${
                     sosMode ? "-translate-x-5" : "translate-x-0"
                   }`}
                 />
@@ -256,46 +256,46 @@ export default function Movement() {
             </div>
           </div>
           {heavy && (
-            <p className="rounded-2xl border border-blush/40 bg-blush/15 p-3 text-xs text-blush">
+            <p className="rounded-2xl border border-berry/40 bg-berry/15 p-3 text-xs text-berry">
               💗 הנשימה כבדה היום — נוותר על אירובי. מתיחות עדינות זה ניצחון
               מלא, עם אותם מטבעות.
             </p>
           )}
           {ADAPTED_NOTE[adaptedReason] && (
-            <p className="rounded-xl border border-mint/30 bg-mint/10 px-3 py-2 text-2xs font-semibold text-mint">
+            <p className="rounded-xl border border-bluebell/30 bg-bluebell/10 px-3 py-2 text-2xs font-semibold text-bluebell">
               {ADAPTED_NOTE[adaptedReason]}
             </p>
           )}
           <div>
-            <h3 className="font-bold text-moon text-base">{workout.title}</h3>
-            <p className="text-xs text-soft mt-1">{workout.description}</p>
+            <h3 className="font-bold text-ink text-base">{workout.title}</h3>
+            <p className="text-xs text-ink-soft mt-1">{workout.description}</p>
           </div>
 
-          <div className="rounded-2xl bg-white/5 p-3 space-y-1.5 text-xs">
+          <div className="rounded-2xl bg-ink/5 p-3 space-y-1.5 text-xs">
             <div
-              className={`flex items-center gap-2 ${sosMode ? "text-blush" : "text-mint"}`}
+              className={`flex items-center gap-2 ${sosMode ? "text-berry" : "text-bluebell"}`}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
               <span>{workout.spineSafety}</span>
             </div>
-            <div className="flex items-center gap-3 text-muted">
+            <div className="flex items-center gap-3 text-ink-muted">
               <span className="flex items-center gap-1"><Zap className="h-3.5 w-3.5" aria-hidden />{workout.impact}</span>
               <span className="flex items-center gap-1"><Timer className="h-3.5 w-3.5" aria-hidden />{workout.durationMinutes} דקות</span>
             </div>
           </div>
 
           {/* Why this helps: back + PCOS + weight + cortisol/insulin */}
-          <p className="rounded-2xl border border-lilac/30 bg-lilac/10 p-3 text-xs leading-relaxed text-moon">
-            <strong className="text-lilac">למה זה טוב לך: </strong>
+          <p className="rounded-2xl border border-moss/30 bg-moss/10 p-3 text-xs leading-relaxed text-ink">
+            <strong className="text-moss">למה זה טוב לך: </strong>
             {typeInfo.benefit}
           </p>
 
-          <details className="group rounded-2xl bg-white/5 px-3 py-2 text-xs">
-            <summary className="flex cursor-pointer select-none items-center gap-1.5 font-bold text-mint">
+          <details className="group rounded-2xl bg-ink/5 px-3 py-2 text-xs">
+            <summary className="flex cursor-pointer select-none items-center gap-1.5 font-bold text-bluebell">
               <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
               כללי בטיחות לגב ולקורטיזול
             </summary>
-            <ul className="mt-2 list-disc space-y-1 pr-4 text-soft">
+            <ul className="mt-2 list-disc space-y-1 pr-4 text-ink-soft">
               {SAFETY_RULES.map((rule) => (
                 <li key={rule}>{rule}</li>
               ))}
@@ -312,8 +312,8 @@ export default function Movement() {
             href={`https://www.youtube.com/results?search_query=${encodeURIComponent(workout.youtubeQuery)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold text-space shadow-lg transition active:scale-95 ${
-              sosMode ? "bg-blush shadow-blush/20" : "bg-lilac shadow-lilac/20"
+            className={`flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold text-paper shadow-lg transition active:scale-95 ${
+              sosMode ? "bg-berry shadow-berry/20" : "bg-moss shadow-moss/20"
             }`}
           >
             <PlayCircle className="h-4 w-4" />
@@ -329,9 +329,9 @@ export default function Movement() {
               <button
                 type="button"
                 onClick={() => updateToday({ workoutSwap: swap + 1 })}
-                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-moon transition hover:bg-white/10 active:scale-95"
+                className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-ink/15 bg-ink/5 py-2 text-xs font-semibold text-ink transition hover:bg-ink/10 active:scale-95"
               >
-                <Shuffle className="h-3.5 w-3.5 text-lilac" />
+                <Shuffle className="h-3.5 w-3.5 text-moss" />
                 <span>אימון אחר</span>
               </button>
             )}
@@ -340,20 +340,20 @@ export default function Movement() {
               aria-pressed={dailyDone}
               onClick={() => toggleDone(dailyDoneId)}
               className={`flex flex-1 items-center justify-center gap-1.5 rounded-2xl py-2 text-xs font-bold transition active:scale-95 ${
-                dailyDone ? "bg-mint/20 text-mint" : "bg-lilac text-space"
+                dailyDone ? "bg-bluebell/20 text-bluebell" : "bg-moss text-paper"
               }`}
             >
               {dailyDone ? (<><Check className="h-4 w-4" aria-hidden />בוצע</>) : (<>סיימתי · <CoinAmount amount={`+${REWARD}`} /></>)}
             </button>
           </div>
 
-          <p className="flex items-start gap-1.5 text-2xs leading-relaxed text-mint">
+          <p className="flex items-start gap-1.5 text-2xs leading-relaxed text-bluebell">
             <UtensilsCrossed className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             {POST_MEAL_TIP}
           </p>
 
           {!sosMode && (
-            <p className="flex items-center gap-1.5 text-2xs text-muted">
+            <p className="flex items-center gap-1.5 text-2xs text-ink-muted">
               <CalendarClock className="h-3.5 w-3.5 shrink-0" />
               <span>מחר: {tomorrow.title}</span>
             </p>
@@ -380,7 +380,7 @@ export default function Movement() {
       >
         <div className="space-y-3 pt-1">
           {isBackPainHigh && (
-            <div className="flex items-center gap-1.5 text-xs text-mint px-1">
+            <div className="flex items-center gap-1.5 text-xs text-bluebell px-1">
               <Sparkles className="h-4 w-4" />
               <span>האימונים הותאמו להקלה ופריקת עומס מהגב 💆‍♀️</span>
             </div>
@@ -396,29 +396,29 @@ export default function Movement() {
               <article
                 key={w.id}
                 className={`glass space-y-3 p-4 transition ${locked ? "opacity-40" : ""} ${
-                  recommended ? "!border-mint/60 ring-2 ring-mint/30" : ""
+                  recommended ? "!border-bluebell/60 ring-2 ring-bluebell/30" : ""
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <span className="block text-2xs font-semibold text-lilac">
+                    <span className="block text-2xs font-semibold text-moss">
                       {t.emoji} {t.label}
                     </span>
                     <h3 className="font-bold">{w.title}</h3>
                   </div>
-                  <span className="shrink-0 text-xs text-muted">
+                  <span className="shrink-0 text-xs text-ink-muted">
                     {w.durationMinutes} דק׳
                   </span>
                 </div>
                 {recommended && (
-                  <p className="text-xs text-mint">
+                  <p className="text-xs text-bluebell">
                     {w.backFocused
                       ? "✨ ממוקד להקלה על כאבי גב"
                       : "✨ מומלץ במיוחד להיום"}
                   </p>
                 )}
                 {locked ? (
-                  <p className="text-xs text-soft">
+                  <p className="text-xs text-ink-soft">
                     נשמור לאחרי שהנשימה תירגע 🌙
                   </p>
                 ) : (
@@ -427,7 +427,7 @@ export default function Movement() {
                       href={`https://www.youtube.com/results?search_query=${encodeURIComponent(w.youtubeQuery)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-white/10 py-2 text-sm"
+                      className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-ink/10 py-2 text-sm"
                     >
                       <PlayCircle className="h-4 w-4" aria-hidden /> לסרטון
                     </a>
@@ -435,7 +435,7 @@ export default function Movement() {
                       aria-pressed={isDone}
                       onClick={() => toggleDone(w.id)}
                       className={`flex flex-1 items-center justify-center gap-1.5 rounded-2xl py-2 text-sm font-bold transition ${
-                        isDone ? "bg-mint/20 text-mint" : "bg-lilac text-space"
+                        isDone ? "bg-bluebell/20 text-bluebell" : "bg-moss text-paper"
                       }`}
                     >
                       {isDone ? (<><Check className="h-4 w-4" aria-hidden />בוצע</>) : (<>סיימתי · <CoinAmount amount={`+${REWARD}`} /></>)}

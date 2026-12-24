@@ -97,16 +97,16 @@ export default function MochiWalkTracker() {
         <div className="flex items-center gap-2">
           <span className="text-3xl animate-bounce">🐶</span>
           <div>
-            <h4 className="font-bold text-sm text-moon">
+            <h4 className="font-bold text-sm text-ink">
               טיולי שטח עם מוצ׳י בחיפה
             </h4>
-            <p className="text-2xs text-muted">
+            <p className="text-2xs text-ink-muted">
               הליכה בחוץ טובה לגב, לנפש ולמוצ׳י הקטנה
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-2xl bg-amber-400/20 border border-amber-400/30 px-3 py-1.5 text-xs font-bold text-amber-300 shadow-sm">
+        <div className="flex items-center gap-1.5 rounded-2xl bg-honey/20 border border-honey/30 px-3 py-1.5 text-xs font-bold text-honey shadow-sm">
           <Bone className="h-4 w-4" />
           <span>{dogTreats} חטיפי כלבים</span>
         </div>
@@ -114,7 +114,7 @@ export default function MochiWalkTracker() {
 
       {/* Location Selector */}
       <div className="space-y-2">
-        <label className="text-xs font-semibold text-soft block">
+        <label className="text-xs font-semibold text-ink-soft block">
           יעד הטיול בחיפה (מישורי ומוגן גב):
         </label>
         <div className="grid grid-cols-2 gap-2">
@@ -126,15 +126,15 @@ export default function MochiWalkTracker() {
               onClick={() => setSelectedLocation(loc.id)}
               className={`rounded-2xl p-3 text-right border transition active:scale-95 text-xs ${
                 selectedLocation === loc.id
-                  ? "bg-mint/20 border-mint text-mint font-bold shadow-md shadow-mint/20"
-                  : "bg-white/5 border-white/10 text-soft hover:bg-white/10"
+                  ? "bg-bluebell/20 border-bluebell text-bluebell font-bold shadow-md shadow-bluebell/20"
+                  : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
               }`}
             >
               <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-blush shrink-0" />
+                <MapPin className="h-3.5 w-3.5 text-berry shrink-0" />
                 <span className="font-bold truncate">{loc.name}</span>
               </div>
-              <span className="text-2xs text-muted block mt-1 opacity-80 leading-tight">
+              <span className="text-2xs text-ink-muted block mt-1 opacity-80 leading-tight">
                 {loc.desc}
               </span>
             </button>
@@ -143,21 +143,21 @@ export default function MochiWalkTracker() {
       </div>
 
       {/* Active Walk Timer & Controls */}
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center space-y-3">
+      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 text-center space-y-3">
         {isWalking ? (
           <div className="space-y-1">
-            <span className="text-2xs text-mint font-semibold animate-pulse block">
+            <span className="text-2xs text-bluebell font-semibold animate-pulse block">
               🐾 מוצ׳י ואת בטיול כעת...
             </span>
-            <div className="text-3xl font-mono font-extrabold text-moon tracking-wider">
+            <div className="text-3xl font-mono font-extrabold text-ink tracking-wider">
               {formatTimer(walkSeconds)}
             </div>
-            <span className="text-2xs text-muted">
+            <span className="text-2xs text-ink-muted">
               {HAIFA_LOCATIONS.find((l) => l.id === selectedLocation)?.name}
             </span>
           </div>
         ) : (
-          <div className="text-xs text-soft">
+          <div className="text-xs text-ink-soft">
             {lastMochiWalk ? (
               <span>
                 טיול אחרון: יום {lastMochiWalk.date} • {lastMochiWalk.minutes}{" "}
@@ -174,8 +174,8 @@ export default function MochiWalkTracker() {
           onClick={handleToggleWalk}
           className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold transition active:scale-95 shadow-lg ${
             isWalking
-              ? "bg-blush text-space shadow-blush/25 hover:bg-blush/90"
-              : "bg-lilac text-space shadow-lilac/25 hover:bg-lilac/90"
+              ? "bg-berry text-paper shadow-berry/25 hover:bg-berry/90"
+              : "bg-moss text-paper shadow-moss/25 hover:bg-moss/90"
           }`}
         >
           {isWalking ? (
@@ -193,8 +193,8 @@ export default function MochiWalkTracker() {
       </div>
 
       {/* Post-walk Health Checklist for Mochi */}
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-4 space-y-2">
-        <span className="text-xs font-bold text-moon block">
+      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 space-y-2">
+        <span className="text-xs font-bold text-ink block">
           שגרת בריאות לאחר הטיול:
         </span>
         <button
@@ -202,8 +202,8 @@ export default function MochiWalkTracker() {
           onClick={() => setProbioticChecked(!probioticChecked)}
           className={`w-full flex items-center justify-between rounded-xl p-3 text-xs transition border ${
             probioticChecked
-              ? "bg-mint/15 border-mint text-mint"
-              : "bg-white/5 border-white/10 text-soft hover:bg-white/10"
+              ? "bg-bluebell/15 border-bluebell text-bluebell"
+              : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
           }`}
         >
           <div className="flex items-center gap-2">
@@ -213,8 +213,8 @@ export default function MochiWalkTracker() {
           <div
             className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
               probioticChecked
-                ? "bg-mint text-space border-mint"
-                : "border-white/20 bg-white/5"
+                ? "bg-bluebell text-paper border-bluebell"
+                : "border-ink/20 bg-ink/5"
             }`}
           >
             {probioticChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -224,7 +224,7 @@ export default function MochiWalkTracker() {
 
       {/* Feedback Alert */}
       {walkSuccessMessage && (
-        <div className="rounded-2xl border border-mint/40 bg-mint/15 p-3 text-xs text-mint font-bold text-center animate-fade-in flex items-center justify-center gap-1.5">
+        <div className="rounded-2xl border border-bluebell/40 bg-bluebell/15 p-3 text-xs text-bluebell font-bold text-center animate-fade-in flex items-center justify-center gap-1.5">
           <Sparkles className="h-4 w-4" />
           <span>{walkSuccessMessage}</span>
         </div>

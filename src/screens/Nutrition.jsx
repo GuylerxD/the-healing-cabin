@@ -93,16 +93,16 @@ export default function Nutrition() {
           {/* Calories Progress Bar (Goal: 1600 - 1700 kcal) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-blush flex items-center gap-1.5">
+              <span className="font-bold text-berry flex items-center gap-1.5">
                 <Flame className="h-4 w-4" />
                 <span>מד קלוריות יומי</span>
               </span>
-              <span className="text-soft">
+              <span className="text-ink-soft">
                 <strong>{calories}</strong> / {calorieGoal} קק״ל (יעד 1600-1700)
               </span>
             </div>
             <div
-              className="h-3 overflow-hidden rounded-full bg-white/10"
+              className="h-3 overflow-hidden rounded-full bg-ink/10"
               role="progressbar"
               aria-valuenow={caloriePct}
               aria-valuemin={0}
@@ -111,8 +111,8 @@ export default function Nutrition() {
               <div
                 className={`h-full rounded-full transition-all duration-300 ${
                   caloriePct >= 100
-                    ? "bg-blush"
-                    : "bg-lilac"
+                    ? "bg-berry"
+                    : "bg-moss"
                 }`}
                 style={{ width: `${caloriePct}%` }}
               />
@@ -122,27 +122,27 @@ export default function Nutrition() {
           {/* Protein Progress Bar (Goal: 100g - 120g) */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-mint flex items-center gap-1.5">
+              <span className="font-bold text-bluebell flex items-center gap-1.5">
                 <Beef className="h-4 w-4" />
                 <span>מד חלבון יומי</span>
               </span>
-              <span className="text-soft">
+              <span className="text-ink-soft">
                 <strong>{protein}</strong> / {proteinGoal} גרם (יעד 100-120ג׳)
               </span>
             </div>
             <div
-              className="h-3 overflow-hidden rounded-full bg-white/10"
+              className="h-3 overflow-hidden rounded-full bg-ink/10"
               role="progressbar"
               aria-valuenow={proteinPct}
               aria-valuemin={0}
               aria-valuemax={100}
             >
               <div
-                className="h-full rounded-full bg-mint transition-all duration-300"
+                className="h-full rounded-full bg-bluebell transition-all duration-300"
                 style={{ width: `${proteinPct}%` }}
               />
             </div>
-            <p className="text-2xs text-muted pt-0.5">
+            <p className="text-2xs text-ink-muted pt-0.5">
               {proteinPct >= 100
                 ? "הגעת ליעד החלבון הגבוה! 🎉 שומר על מסת שריר וממתן אינסולין ב-PCOS"
                 : "חלבון ושומן בריא בכל ארוחה מאטים ספיגת סוכר ומאזנים את התיאבון"}
@@ -150,16 +150,16 @@ export default function Nutrition() {
           </div>
 
           {/* Quick protein buttons */}
-          <div className="border-t border-white/10 pt-2.5">
+          <div className="border-t border-ink/10 pt-2.5">
             <div className="flex items-center justify-between mb-1.5">
-              <span className="text-2xs text-muted">
+              <span className="text-2xs text-ink-muted">
                 הוספה מהירה של חלבון:
               </span>
               {quickProtein.length > 0 && (
                 <button
                   type="button"
                   onClick={handleUndoQuickProtein}
-                  className="flex items-center gap-1 text-2xs text-muted hover:text-moon"
+                  className="flex items-center gap-1 text-2xs text-ink-muted hover:text-ink"
                 >
                   <Undo2 className="h-3 w-3" />
                   <span>
@@ -174,10 +174,10 @@ export default function Nutrition() {
                   key={label}
                   type="button"
                   onClick={() => handleQuickProtein(grams)}
-                  className="flex-1 rounded-2xl bg-white/5 py-2 text-xs text-moon transition active:scale-95 hover:bg-white/10"
+                  className="flex-1 rounded-2xl bg-ink/5 py-2 text-xs text-ink transition active:scale-95 hover:bg-ink/10"
                 >
                   {label}
-                  <span className="block text-2xs text-muted">
+                  <span className="block text-2xs text-ink-muted">
                     +{grams}ג׳
                   </span>
                 </button>
@@ -195,9 +195,9 @@ export default function Nutrition() {
         icon={Droplets}
       >
         <WaterTracker />
-        <div className="space-y-3 border-t border-white/10 pt-3">
-          <p className="flex items-center gap-2 text-sm font-bold text-moon">
-            <Zap className="h-4 w-4 text-lilac" aria-hidden />
+        <div className="space-y-3 border-t border-ink/10 pt-3">
+          <p className="flex items-center gap-2 text-sm font-bold text-ink">
+            <Zap className="h-4 w-4 text-moss" aria-hidden />
             משקאות אנרגיה: מונסטר
           </p>
           <MonsterTracker />
@@ -234,7 +234,7 @@ export default function Nutrition() {
                 aria-pressed={done}
                 onClick={() => updateToday({ [field]: !done }, done ? -coins : coins)}
                 className={`flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-right text-xs transition ${
-                  done ? "bg-mint/15 text-mint border border-mint/40" : "bg-white/5 text-soft"
+                  done ? "bg-bluebell/15 text-bluebell border border-bluebell/40" : "bg-ink/5 text-ink-soft"
                 }`}
               >
                 <span>
@@ -245,7 +245,7 @@ export default function Nutrition() {
                 </span>
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
-                    done ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
+                    done ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
                   }`}
                   aria-hidden
                 >
@@ -254,7 +254,7 @@ export default function Nutrition() {
               </button>
             );
           })}
-          <p className="flex items-start gap-2 pt-1 text-2xs text-muted">
+          <p className="flex items-start gap-2 pt-1 text-2xs text-ink-muted">
             <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             אימון כוח או הליכה נמרצת: לסיים 2–3 שעות לפני השינה. בשעות המאוחרות
             רק תנועה עדינה ומתיחות.

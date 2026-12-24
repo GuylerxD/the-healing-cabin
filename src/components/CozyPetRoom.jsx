@@ -20,28 +20,28 @@ const LIGHTING_MODES = [
   {
     id: "cozy",
     name: "אור חמים 🕯️",
-    bgClass: "from-amber-950/40 via-purple-950/40 to-space",
+    bgClass: "from-amber-950/40 via-purple-950/40 to-paper",
     glowColor: "bg-amber-500/20",
     lampEmoji: "🕯️",
   },
   {
     id: "sunset",
     name: "שקיעה פסטלית 🌅",
-    bgClass: "from-pink-950/40 via-purple-900/30 to-space",
+    bgClass: "from-pink-950/40 via-purple-900/30 to-paper",
     glowColor: "bg-pink-500/20",
     lampEmoji: "🧡",
   },
   {
     id: "lofi",
     name: "Lofi סגלגל 🎧",
-    bgClass: "from-indigo-950/50 via-purple-950/50 to-space",
-    glowColor: "bg-lilac/25",
+    bgClass: "from-indigo-950/50 via-purple-950/50 to-paper",
+    glowColor: "bg-moss/25",
     lampEmoji: "💜",
   },
   {
     id: "night",
     name: "לילה שקט 🌙",
-    bgClass: "from-slate-950 via-purple-950/40 to-space",
+    bgClass: "from-slate-950 via-purple-950/40 to-paper",
     glowColor: "bg-blue-600/15",
     lampEmoji: "💤",
   },
@@ -96,11 +96,11 @@ function StatBar({ stat, value }) {
   const low = v < LOW_THRESHOLD;
   return (
     <div className="flex items-center gap-1.5 text-2xs">
-      <span className="w-14 shrink-0 text-soft">
+      <span className="w-14 shrink-0 text-ink-soft">
         {STAT_LABELS[stat].emoji} {STAT_LABELS[stat].label}
       </span>
       <div
-        className="h-2 flex-1 overflow-hidden rounded-full bg-white/10"
+        className="h-2 flex-1 overflow-hidden rounded-full bg-ink/10"
         role="progressbar"
         aria-label={STAT_LABELS[stat].label}
         aria-valuenow={v}
@@ -109,12 +109,12 @@ function StatBar({ stat, value }) {
       >
         <div
           className={`h-full rounded-full transition-all duration-500 ${
-            low ? "bg-red-400" : "bg-lilac"
+            low ? "bg-red-400" : "bg-moss"
           }`}
           style={{ width: `${v}%` }}
         />
       </div>
-      <span className={`w-7 text-left font-mono ${low ? "text-red-300 font-bold" : "text-muted"}`}>
+      <span className={`w-7 text-left font-mono ${low ? "text-red-300 font-bold" : "text-ink-muted"}`}>
         {v}
       </span>
     </div>
@@ -228,10 +228,10 @@ export default function CozyPetRoom({
     if (pet.status === "away") {
       return (
         <div className="relative flex flex-col items-center opacity-80">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-white/25 text-2xl">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-dashed border-ink/25 text-2xl">
             🏃
           </div>
-          <span className="mt-1 block font-bold text-xs text-moon">{def.name}</span>
+          <span className="mt-1 block font-bold text-xs text-ink">{def.name}</span>
           <span className="text-2xs font-bold text-red-300">
             {moodLabel(petId, pet)}
           </span>
@@ -286,22 +286,22 @@ export default function CozyPetRoom({
           )}
 
           {reaction[petId] ? (
-            <span className="absolute -top-7 whitespace-nowrap rounded-full bg-mint px-2 py-0.5 text-2xs font-extrabold text-space shadow-md animate-fade-in">
+            <span className="absolute -top-7 whitespace-nowrap rounded-full bg-bluebell px-2 py-0.5 text-2xs font-extrabold text-paper shadow-md animate-fade-in">
               {reaction[petId]}
             </span>
           ) : (
             sleepy && (
-              <span className="absolute -top-6 text-xs text-mint font-bold animate-pulse">
+              <span className="absolute -top-6 text-xs text-bluebell font-bold animate-pulse">
                 Zzz... 💤
               </span>
             )
           )}
         </button>
 
-        <span className="mt-1 block font-bold text-xs text-moon">{def.name}</span>
+        <span className="mt-1 block font-bold text-xs text-ink">{def.name}</span>
         <span
           className={`text-2xs ${
-            pet.status === "ok" ? "text-muted" : "font-bold text-red-300"
+            pet.status === "ok" ? "text-ink-muted" : "font-bold text-red-300"
           }`}
         >
           {moodLabel(petId, pet)}
@@ -314,17 +314,17 @@ export default function CozyPetRoom({
     const def = PETS[petId];
     const pet = pets[petId];
     const btn =
-      "flex-1 rounded-xl border border-white/10 bg-white/5 px-1.5 py-2 text-2xs font-bold text-moon transition hover:bg-white/10 active:scale-95 disabled:opacity-40";
+      "flex-1 rounded-xl border border-ink/10 bg-ink/5 px-1.5 py-2 text-2xs font-bold text-ink transition hover:bg-ink/10 active:scale-95 disabled:opacity-40";
 
     return (
-      <div className="space-y-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+      <div className="space-y-2 rounded-2xl border border-ink/10 bg-ink/5 p-3">
         <div className="flex items-center justify-between">
-          <span className="font-bold text-moon">
+          <span className="font-bold text-ink">
             {def.emoji} {def.name}
           </span>
           <span
             className={`text-2xs ${
-              pet.status === "ok" ? "text-muted" : "font-bold text-red-300"
+              pet.status === "ok" ? "text-ink-muted" : "font-bold text-red-300"
             }`}
           >
             {moodLabel(petId, pet)}
@@ -343,7 +343,7 @@ export default function CozyPetRoom({
           <button
             type="button"
             onClick={() => doAction(petId, "vet")}
-            className="w-full rounded-xl bg-blush px-3 py-2 text-xs font-bold text-space transition active:scale-95"
+            className="w-full rounded-xl bg-berry px-3 py-2 text-xs font-bold text-paper transition active:scale-95"
           >
             💊 וטרינר ותרופה (<CoinAmount amount={VET_COST} />)
           </button>
@@ -351,7 +351,7 @@ export default function CozyPetRoom({
 
         {pet.status === "away" ? (
           <div className="space-y-1.5">
-            <p className="text-2xs text-soft">
+            <p className="text-2xs text-ink-soft">
               {def.name} {petId === "mochi" ? "ברחה" : "ברח"} מהבית כי לא טיפלו
               {petId === "mochi" ? " בה" : " בו"} זמן מה.
               {petId === "mochi" && " טיול אמיתי עם מוצ׳י יחזיר אותה בחינם 🐾"}
@@ -359,7 +359,7 @@ export default function CozyPetRoom({
             <button
               type="button"
               onClick={() => doAction(petId, "search")}
-              className="w-full rounded-xl bg-lilac px-3 py-2 text-xs font-bold text-space transition active:scale-95"
+              className="w-full rounded-xl bg-moss px-3 py-2 text-xs font-bold text-paper transition active:scale-95"
             >
               🔦 לחפש את {def.name} (<CoinAmount amount={SEARCH_COST} />)
             </button>
@@ -368,7 +368,7 @@ export default function CozyPetRoom({
           <div className="flex gap-1.5">
             <button type="button" onClick={() => doAction(petId, "feed")} className={btn}>
               🍖 האכלה
-              <span className="block text-2xs font-normal text-muted">
+              <span className="block text-2xs font-normal text-ink-muted">
                 {petId === "mochi" && dogTreats > 0
                   ? `חטיף (${dogTreats})`
                   : `${FOOD_COST} מטבעות`}
@@ -381,19 +381,19 @@ export default function CozyPetRoom({
               className={btn}
             >
               🎾 משחק
-              <span className="block text-2xs font-normal text-muted">
+              <span className="block text-2xs font-normal text-ink-muted">
                 −אנרגיה
               </span>
             </button>
             <button type="button" onClick={() => doAction(petId, "bath")} className={btn}>
               {def.actions.bath}
-              <span className="block text-2xs font-normal text-muted">
+              <span className="block text-2xs font-normal text-ink-muted">
                 פעם בשעתיים
               </span>
             </button>
             <button type="button" onClick={() => doAction(petId, "pet")} className={btn}>
               🤲 ליטוף
-              <span className="block text-2xs font-normal text-muted">
+              <span className="block text-2xs font-normal text-ink-muted">
                 חינם
               </span>
             </button>
@@ -401,7 +401,7 @@ export default function CozyPetRoom({
         )}
 
         {notice?.petId === petId && (
-          <p className="rounded-xl bg-blush/15 px-2.5 py-1.5 text-2xs text-blush animate-fade-in">
+          <p className="rounded-xl bg-berry/15 px-2.5 py-1.5 text-2xs text-berry animate-fade-in">
             {notice.text}
           </p>
         )}
@@ -413,7 +413,7 @@ export default function CozyPetRoom({
     <div className="space-y-4 text-right" dir="rtl">
       {/* 3D-Like Cozy Virtual Room Canvas */}
       <div
-        className={`relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b ${currentLighting.bgClass} p-5 shadow-2xl transition-all duration-700 min-h-[310px] flex flex-col justify-between ${
+        className={`relative overflow-hidden rounded-3xl border border-ink/15 bg-gradient-to-b ${currentLighting.bgClass} p-5 shadow-2xl transition-all duration-700 min-h-[310px] flex flex-col justify-between ${
           isVibrating ? "animate-gentle-vibrate" : ""
         }`}
       >
@@ -425,19 +425,19 @@ export default function CozyPetRoom({
         {/* Room Header Controls */}
         <div className="relative z-10 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-moon flex items-center gap-1.5">
+            <span className="text-xs font-bold text-ink flex items-center gap-1.5">
               <span>הבקתה של מוצ׳י וצ׳ארלי</span>
-              <Sparkles className="h-3.5 w-3.5 text-lilac" />
+              <Sparkles className="h-3.5 w-3.5 text-moss" />
             </span>
             {resting && (
-              <span className="rounded-full bg-mint/20 border border-mint/40 px-2.5 py-0.5 text-2xs font-bold text-mint animate-pulse">
+              <span className="rounded-full bg-bluebell/20 border border-bluebell/40 px-2.5 py-0.5 text-2xs font-bold text-bluebell animate-pulse">
                 שנ״צ משותף פעיל 💤
               </span>
             )}
           </div>
 
           {/* Quick Lighting Pill */}
-          <div className="flex items-center gap-1 rounded-full bg-white/10 p-1 border border-white/10 text-xs">
+          <div className="flex items-center gap-1 rounded-full bg-ink/10 p-1 border border-ink/10 text-xs">
             {LIGHTING_MODES.map((mode) => (
               <button
                 key={mode.id}
@@ -446,8 +446,8 @@ export default function CozyPetRoom({
                 title={mode.name}
                 className={`rounded-full px-2 py-0.5 text-2xs font-semibold transition ${
                   roomLighting === mode.id
-                    ? "bg-white/20 text-moon shadow-sm scale-105"
-                    : "text-muted opacity-60 hover:opacity-100"
+                    ? "bg-ink/20 text-ink shadow-sm scale-105"
+                    : "text-ink-muted opacity-60 hover:opacity-100"
                 }`}
               >
                 {mode.lampEmoji}
@@ -503,7 +503,7 @@ export default function CozyPetRoom({
         </div>
 
         {/* Room Floor Ground */}
-        <div className="relative z-10 border-t border-white/10 pt-2 text-2xs text-muted">
+        <div className="relative z-10 border-t border-ink/10 pt-2 text-2xs text-ink-muted">
           {resting
             ? `💤 שנ״צ משותף: נחתן יחד ${elapsedMin} דקות (+${pending} מטבעות) • האנרגיה שלהם מתמלאת`
             : "🕯️ לחיצה על מוצ׳י או צ׳ארלי = ליטוף • הם צריכים אוכל, משחק, ניקיון ושינה"}
@@ -511,14 +511,14 @@ export default function CozyPetRoom({
       </div>
 
       {/* Room Controls Navigation Tabs */}
-      <div className="flex gap-1.5 rounded-2xl bg-white/5 p-1 border border-white/10 text-xs">
+      <div className="flex gap-1.5 rounded-2xl bg-ink/5 p-1 border border-ink/10 text-xs">
         <button
           type="button"
           onClick={() => setActiveTab("interact")}
           className={`flex-1 rounded-xl py-2 font-bold transition ${
             activeTab === "interact"
-              ? "bg-lilac text-space shadow-md"
-              : "text-muted hover:bg-white/5"
+              ? "bg-moss text-paper shadow-md"
+              : "text-ink-muted hover:bg-ink/5"
           }`}
         >
           🐾 טיפול ומשחק
@@ -528,8 +528,8 @@ export default function CozyPetRoom({
           onClick={() => setActiveTab("nap")}
           className={`flex-1 rounded-xl py-2 font-bold transition ${
             activeTab === "nap"
-              ? "bg-lilac text-space shadow-md"
-              : "text-muted hover:bg-white/5"
+              ? "bg-moss text-paper shadow-md"
+              : "text-ink-muted hover:bg-ink/5"
           }`}
         >
           🛋️ זמן שנ״צ משותף (Lofi)
@@ -539,8 +539,8 @@ export default function CozyPetRoom({
           onClick={() => setActiveTab("decor")}
           className={`flex-1 rounded-xl py-2 font-bold transition ${
             activeTab === "decor"
-              ? "bg-pink-400 text-space shadow-md"
-              : "text-muted hover:bg-white/5"
+              ? "bg-pink-400 text-paper shadow-md"
+              : "text-ink-muted hover:bg-ink/5"
           }`}
         >
           🎨 עיצוב ותאורה
@@ -552,7 +552,7 @@ export default function CozyPetRoom({
         <div className="space-y-3 text-xs">
           {renderCarePanel("mochi")}
           {renderCarePanel("charlie")}
-          <p className="flex items-start gap-1.5 px-1 text-2xs text-muted">
+          <p className="flex items-start gap-1.5 px-1 text-2xs text-ink-muted">
             <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             טיול אמיתי עם מוצ׳י ומשימות הסירוק ברולטת הבית מטפלים בהם גם כאן.
             מטר שמתרוקן עלול לגרום לעצב, מחלה או בריחה מהבית!
@@ -562,18 +562,18 @@ export default function CozyPetRoom({
 
       {/* Tab 2: Sleep Together / Lofi Cozy Mode */}
       {activeTab === "nap" && (
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3 text-xs">
+        <div className="rounded-2xl bg-ink/5 border border-ink/10 p-4 space-y-3 text-xs">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-lilac font-bold">
+            <div className="flex items-center gap-2 text-moss font-bold">
               <Moon className="h-4 w-4" />
               <span>מצב שנת צהריים משותפת (Lofi Cozy Mode)</span>
             </div>
-            <span className="text-muted">
+            <span className="text-ink-muted">
               עד {RECOVERY_DAILY_CAP} מטבעות ביום
             </span>
           </div>
 
-          <p className="text-soft leading-relaxed text-xs">
+          <p className="text-ink-soft leading-relaxed text-xs">
             בהפעלת המנוחה, האורות בבקתה מתעמעמים, מוצ׳י וצ׳ארלי עוברים למצב שינה
             ומתכרבלים יחד איתך — והאנרגיה שלהם מתמלאת. כל 5 דקות מנוחה צוברות
             מטבע לחדר — גם כשהמסך כבוי!
@@ -584,8 +584,8 @@ export default function CozyPetRoom({
             onClick={onToggleRecovery}
             className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 font-bold transition active:scale-95 shadow-lg ${
               resting
-                ? "bg-mint text-space shadow-mint/20"
-                : "bg-lilac text-space shadow-lilac/20"
+                ? "bg-bluebell text-paper shadow-bluebell/20"
+                : "bg-moss text-paper shadow-moss/20"
             }`}
           >
             {resting ? (
@@ -605,8 +605,8 @@ export default function CozyPetRoom({
 
       {/* Tab 3: Room Decorator & Cozy Lighting */}
       {activeTab === "decor" && (
-        <div className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-3 text-xs">
-          <span className="font-bold text-moon block">
+        <div className="rounded-2xl bg-ink/5 border border-ink/10 p-4 space-y-3 text-xs">
+          <span className="font-bold text-ink block">
             התאמת תאורת אווירה בחדר:
           </span>
           <div className="grid grid-cols-2 gap-2">
@@ -617,8 +617,8 @@ export default function CozyPetRoom({
                 onClick={() => handleSetLighting(mode.id)}
                 className={`flex items-center gap-2 rounded-xl p-3 border transition ${
                   roomLighting === mode.id
-                    ? "bg-mint/15 border-mint text-mint font-bold"
-                    : "bg-white/5 border-white/10 text-soft hover:bg-white/10"
+                    ? "bg-bluebell/15 border-bluebell text-bluebell font-bold"
+                    : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
                 }`}
               >
                 <span className="text-lg">{mode.lampEmoji}</span>
@@ -627,8 +627,8 @@ export default function CozyPetRoom({
             ))}
           </div>
 
-          <div className="border-t border-white/10 pt-2.5 space-y-2">
-            <span className="font-bold text-moon block">
+          <div className="border-t border-ink/10 pt-2.5 space-y-2">
+            <span className="font-bold text-ink block">
               הצבת רהיטים ואביזרים בחלל החדר:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -638,7 +638,7 @@ export default function CozyPetRoom({
                 className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
                   placedDecor.includes("rug")
                     ? "bg-pink-400/20 border-pink-400 text-pink-300"
-                    : "bg-white/5 border-white/10 text-muted/70"
+                    : "bg-ink/5 border-ink/10 text-ink-muted/70"
                 }`}
               >
                 🧶 שטיח K-pop חמים {placedDecor.includes("rug") ? "✔" : ""}
@@ -650,7 +650,7 @@ export default function CozyPetRoom({
                 className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
                   placedDecor.includes("plant")
                     ? "bg-emerald-400/20 border-emerald-400 text-emerald-300"
-                    : "bg-white/5 border-white/10 text-muted/70"
+                    : "bg-ink/5 border-ink/10 text-ink-muted/70"
                 }`}
               >
                 🪴 עציץ שלווה ירוק {placedDecor.includes("plant") ? "✔" : ""}
@@ -663,7 +663,7 @@ export default function CozyPetRoom({
                   className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
                     placedDecor.includes("salt-lamp")
                       ? "bg-amber-400/20 border-amber-400 text-amber-300"
-                      : "bg-white/5 border-white/10 text-muted/70"
+                      : "bg-ink/5 border-ink/10 text-ink-muted/70"
                   }`}
                 >
                   🪨 מנורת מלח {placedDecor.includes("salt-lamp") ? "✔" : ""}
@@ -676,8 +676,8 @@ export default function CozyPetRoom({
                   onClick={() => handleToggleDecor("tarnaby-lamp")}
                   className={`rounded-xl px-3 py-1.5 border text-2xs font-semibold transition ${
                     placedDecor.includes("tarnaby-lamp")
-                      ? "bg-lilac/20 border-lilac text-lilac"
-                      : "bg-white/5 border-white/10 text-muted/70"
+                      ? "bg-moss/20 border-moss text-moss"
+                      : "bg-ink/5 border-ink/10 text-ink-muted/70"
                   }`}
                 >
                   🕯️ מנורת TÄRNABY{" "}

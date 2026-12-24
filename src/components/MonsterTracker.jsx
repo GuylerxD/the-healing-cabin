@@ -31,7 +31,7 @@ export default function MonsterTracker() {
   return (
     <div className="space-y-3 text-right" dir="rtl">
       <div className="flex items-center justify-between">
-        <span className="text-xs text-soft">השבוע (עד {MONSTER_LIMIT} פחיות):</span>
+        <span className="text-xs text-ink-soft">השבוע (עד {MONSTER_LIMIT} פחיות):</span>
         <span className="flex gap-1.5" aria-label={`${monster} מתוך ${MONSTER_LIMIT} פחיות השבוע`}>
           {Array.from({ length: Math.max(MONSTER_LIMIT, Math.ceil(monster)) }).map(
             (_, i) => {
@@ -40,12 +40,12 @@ export default function MonsterTracker() {
                 <span
                   key={i}
                   className={`relative h-7 w-4 overflow-hidden rounded-md border ${
-                    i >= MONSTER_LIMIT ? "border-blush" : "border-white/20"
-                  } bg-white/5`}
+                    i >= MONSTER_LIMIT ? "border-berry" : "border-ink/20"
+                  } bg-ink/5`}
                 >
                   <span
                     className={`absolute inset-x-0 bottom-0 ${
-                      i >= MONSTER_LIMIT ? "bg-blush" : "bg-lime-400/70"
+                      i >= MONSTER_LIMIT ? "bg-berry" : "bg-lime-400/70"
                     }`}
                     style={{ height: `${fill * 100}%` }}
                   />
@@ -57,7 +57,7 @@ export default function MonsterTracker() {
       </div>
 
       <div className="space-y-1.5">
-        <p className="text-xs text-soft">היום:</p>
+        <p className="text-xs text-ink-soft">היום:</p>
         <div className="grid grid-cols-2 gap-2">
           {SIZES.map(([size, label, hint]) => (
             <button
@@ -67,8 +67,8 @@ export default function MonsterTracker() {
               onClick={() => set(size)}
               className={`rounded-2xl py-2.5 text-xs font-bold transition active:scale-95 ${
                 today.monster === size
-                  ? "bg-lilac text-space shadow-lg shadow-lilac/30"
-                  : "bg-white/5 text-soft hover:bg-white/10"
+                  ? "bg-moss text-paper shadow-lg shadow-moss/30"
+                  : "bg-ink/5 text-ink-soft hover:bg-ink/10"
               }`}
             >
               {label}
@@ -79,7 +79,7 @@ export default function MonsterTracker() {
       </div>
 
       {monster > MONSTER_LIMIT && (
-        <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/10 p-3 text-xs text-blush">
+        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           עברת השבוע את {MONSTER_LIMIT} הפחיות. בפעם הבאה אפשר לנסות סודה קרה עם
           לימון ונענע.
@@ -87,7 +87,7 @@ export default function MonsterTracker() {
       )}
 
       {late && (
-        <p className="flex items-start gap-2 rounded-2xl border border-lilac/30 bg-lilac/10 p-3 text-xs text-lilac">
+        <p className="flex items-start gap-2 rounded-2xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
           <Moon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           קפאין אחרי הצהריים פוגע בשינה ומעלה קורטיזול. בפעם הבאה עדיף לשתות עד
           השעה {LATE_HOUR}:00.
@@ -95,14 +95,14 @@ export default function MonsterTracker() {
       )}
 
       {isClash(today) && (
-        <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/10 p-3 text-xs text-blush">
+        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           הערב סומן גם {SNACK_BY_ID[today.snack].label}. בערבי מונסטר עדיף במבה
           קלאסית, דובונים או נשנוש ביתי.
         </p>
       )}
 
-      <p className="flex items-start gap-2 text-2xs text-muted">
+      <p className="flex items-start gap-2 text-2xs text-ink-muted">
         <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
         חצי פחית לכוס עם קרח, ואת השאר למחר או לחלוק עם גיא. כוס מים גדולה ליד
         כל פחית.

@@ -153,7 +153,7 @@ export default function SelfCareRoutine() {
   return (
     <div className="space-y-3 text-right text-xs" dir="rtl">
       {/* Period tabs */}
-      <div className="flex gap-1.5 rounded-2xl border border-white/10 bg-white/5 p-1">
+      <div className="flex gap-1.5 rounded-2xl border border-ink/10 bg-ink/5 p-1">
         {PERIODS.map((p) => (
           <button
             key={p.id}
@@ -162,8 +162,8 @@ export default function SelfCareRoutine() {
             aria-pressed={p.id === periodId}
             className={`flex-1 rounded-xl py-1.5 font-bold transition ${
               p.id === periodId
-                ? "bg-pink-400 text-space shadow-md"
-                : "text-muted hover:bg-white/5"
+                ? "bg-berry text-paper shadow-md"
+                : "text-ink-muted hover:bg-ink/5"
             }`}
           >
             {p.label}
@@ -174,8 +174,8 @@ export default function SelfCareRoutine() {
       {/* Progress */}
       <div className="space-y-1.5">
         <div className="flex items-center justify-between">
-          <span className="text-soft">
-            <strong className="text-moon">
+          <span className="text-ink-soft">
+            <strong className="text-ink">
               {doneCount} / {list.length}
             </strong>{" "}
             בוצעו • {period.resetNote}
@@ -184,7 +184,7 @@ export default function SelfCareRoutine() {
             type="button"
             onClick={() => (editing ? finishEditing() : setEditing(true))}
             className={`flex items-center gap-1 rounded-xl px-2.5 py-1 font-bold transition active:scale-95 ${
-              editing ? "bg-lilac text-space" : "bg-white/10 text-soft hover:bg-white/15"
+              editing ? "bg-moss text-paper" : "bg-ink/10 text-ink-soft hover:bg-ink/15"
             }`}
           >
             {editing ? <Check className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
@@ -192,14 +192,14 @@ export default function SelfCareRoutine() {
           </button>
         </div>
         <div
-          className="h-2 overflow-hidden rounded-full bg-white/10"
+          className="h-2 overflow-hidden rounded-full bg-ink/10"
           role="progressbar"
           aria-valuenow={pct}
           aria-valuemin={0}
           aria-valuemax={100}
         >
           <div
-            className="h-full rounded-full bg-lilac transition-all duration-300"
+            className="h-full rounded-full bg-moss transition-all duration-300"
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -208,11 +208,11 @@ export default function SelfCareRoutine() {
       {/* Tasks */}
       <div className="space-y-1.5">
         {list.length === 0 && (
-          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-4">
-            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-lilac" aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
+            <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-moon">הרשימה ריקה</p>
-              <p className="text-xs text-muted">
+              <p className="text-sm font-semibold text-ink">הרשימה ריקה</p>
+              <p className="text-xs text-ink-muted">
                 לחצי על ״עריכה״ למעלה והוסיפי את הצעדים שלך — למשל קרם לחות או
                 ניקוי פנים.
               </p>
@@ -228,13 +228,13 @@ export default function SelfCareRoutine() {
                 maxLength={60}
                 onChange={(e) => renameTask(task.id, e.target.value)}
                 aria-label="שם המשימה"
-                className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-moon focus:border-lilac focus:outline-none"
+                className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-ink/5 px-3 py-2 text-ink focus:border-moss focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => deleteTask(task.id)}
                 aria-label={`מחיקת ${task.title}`}
-                className="rounded-xl border border-blush/30 bg-blush/10 p-2 text-blush transition hover:bg-blush/20 active:scale-95"
+                className="rounded-xl border border-berry/30 bg-berry/10 p-2 text-berry transition hover:bg-berry/20 active:scale-95"
               >
                 <Trash2 className="h-3.5 w-3.5" />
               </button>
@@ -247,18 +247,18 @@ export default function SelfCareRoutine() {
               aria-pressed={isDone}
               className={`flex w-full items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-right transition active:scale-[0.99] ${
                 isDone
-                  ? "border-mint/50 bg-mint/15 text-mint"
-                  : "border-white/10 bg-white/5 text-moon hover:bg-white/[0.08]"
+                  ? "border-bluebell/50 bg-bluebell/15 text-bluebell"
+                  : "border-ink/10 bg-ink/5 text-ink hover:bg-ink/[0.08]"
               }`}
             >
-              <span className={`font-semibold ${isDone ? "line-through decoration-mint/50" : ""}`}>
+              <span className={`font-semibold ${isDone ? "line-through decoration-bluebell/50" : ""}`}>
                 {task.title}
               </span>
               <span className="flex shrink-0 items-center gap-2">
-                <span className="text-2xs text-muted"><CoinAmount amount={`+${period.reward}`} /></span>
+                <span className="text-2xs text-ink-muted"><CoinAmount amount={`+${period.reward}`} /></span>
                 <span
                   className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
-                    isDone ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
+                    isDone ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
                   }`}
                 >
                   {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -276,12 +276,12 @@ export default function SelfCareRoutine() {
             maxLength={60}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={`משימה ${period.label}ת חדשה...`}
-            className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-moon placeholder:text-muted/70 focus:border-lilac focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-ink/5 px-3 py-2 text-ink placeholder:text-ink-muted/70 focus:border-moss focus:outline-none"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="flex items-center gap-1 rounded-xl bg-lilac px-3 py-2 font-bold text-space transition active:scale-95 disabled:opacity-40"
+            className="flex items-center gap-1 rounded-xl bg-moss px-3 py-2 font-bold text-paper transition active:scale-95 disabled:opacity-40"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>הוספה</span>
@@ -290,13 +290,13 @@ export default function SelfCareRoutine() {
       )}
 
       {bonusMsg ? (
-        <div className="flex items-center gap-1.5 rounded-xl border border-mint/40 bg-mint/15 p-2 font-bold text-mint animate-fade-in">
+        <div className="flex items-center gap-1.5 rounded-xl border border-bluebell/40 bg-bluebell/15 p-2 font-bold text-bluebell animate-fade-in">
           <Sparkles className="h-4 w-4" />
           <span>{bonusMsg}</span>
         </div>
       ) : (
         !editing && (
-          <p className="text-2xs text-muted">
+          <p className="text-2xs text-ink-muted">
             השלמת כל הרשימה ה{period.label}ת = בונוס <CoinAmount amount={`+${period.bonus}`} />
           </p>
         )

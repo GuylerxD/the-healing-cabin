@@ -88,22 +88,22 @@ export default function DateNightRoulette() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-blush/20 text-blush">
-            <Heart className="h-5 w-5 fill-blush" />
+          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-berry/20 text-berry">
+            <Heart className="h-5 w-5 fill-berry" />
           </div>
           <div>
-            <h4 className="font-bold text-sm text-moon flex items-center gap-1.5">
+            <h4 className="font-bold text-sm text-ink flex items-center gap-1.5">
               <span>רולטת דייטים בחיפה 🎡</span>
-              <Sparkles className="h-3.5 w-3.5 text-blush" />
+              <Sparkles className="h-3.5 w-3.5 text-berry" />
             </h4>
-            <p className="text-2xs text-muted">
+            <p className="text-2xs text-ink-muted">
               מוגן גב 100% • מותאם לאכלנים בררנים (שניצל, פיצה, בורגר בלי
               ירקות/רטבים)
             </p>
           </div>
         </div>
 
-        <span className="rounded-full bg-blush/15 border border-blush/30 px-2.5 py-0.5 text-2xs font-bold text-blush">
+        <span className="rounded-full bg-berry/15 border border-berry/30 px-2.5 py-0.5 text-2xs font-bold text-berry">
           5 רעיונות מושלמים
         </span>
       </div>
@@ -112,36 +112,36 @@ export default function DateNightRoulette() {
       <div
         className={`relative overflow-hidden rounded-3xl border p-4 transition-all duration-300 space-y-3 ${
           isSpinning
-            ? "border-blush/60 bg-blush/10 scale-95 blur-[0.5px]"
-            : "border-mint/50 bg-white/5 shadow-xl"
+            ? "border-berry/60 bg-berry/10 scale-95 blur-[0.5px]"
+            : "border-bluebell/50 bg-ink/5 shadow-xl"
         }`}
       >
         <div className="flex items-start justify-between">
-          <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-2xs font-bold text-mint">
+          <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-2xs font-bold text-bluebell">
             {selectedDate.category}
           </span>
           <span className="text-xl">✨</span>
         </div>
 
         <div className="space-y-1">
-          <h3 className="font-extrabold text-moon text-base">
+          <h3 className="font-extrabold text-ink text-base">
             {selectedDate.title}
           </h3>
-          <p className="text-xs text-soft leading-relaxed">
+          <p className="text-xs text-ink-soft leading-relaxed">
             {selectedDate.desc}
           </p>
         </div>
 
         {/* Picky Eater & Spine-Safe Tags */}
-        <div className="space-y-1.5 pt-1 border-t border-white/10 text-xs">
-          <div className="flex items-center gap-1.5 text-amber-300">
+        <div className="space-y-1.5 pt-1 border-t border-ink/10 text-xs">
+          <div className="flex items-center gap-1.5 text-honey">
             <UtensilsCrossed className="h-3.5 w-3.5 shrink-0" />
             <span className="text-2xs">
               <strong>אוכל מותאם:</strong> {selectedDate.foodMatch}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-mint">
+          <div className="flex items-center gap-1.5 text-bluebell">
             <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
             <span className="text-2xs">
               <strong>בטיחות גב:</strong> {selectedDate.spineSafeNote}
@@ -157,8 +157,8 @@ export default function DateNightRoulette() {
         onClick={handleSpinRoulette}
         className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold transition-all active:scale-95 shadow-lg ${
           isSpinning
-            ? "bg-blush text-space shadow-blush/30 animate-pulse"
-            : "bg-lilac text-space shadow-lilac/30 hover:opacity-95"
+            ? "bg-berry text-paper shadow-berry/30 animate-pulse"
+            : "bg-moss text-paper shadow-moss/30 hover:opacity-95"
         }`}
       >
         <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} />

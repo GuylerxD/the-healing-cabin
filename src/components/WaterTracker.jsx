@@ -44,24 +44,24 @@ export default function WaterTracker() {
           const fill = Math.min(1, Math.max(0, (ml - i * BOTTLE_ML) / BOTTLE_ML));
           return (
             <div key={label} className="flex flex-col items-center gap-1">
-              <div className="relative h-20 w-12 overflow-hidden rounded-b-2xl rounded-t-xl border border-sky-400/40 bg-white/5">
+              <div className="relative h-20 w-12 overflow-hidden rounded-b-2xl rounded-t-xl border border-bluebell/40 bg-ink/5">
                 <div
-                  className="absolute inset-x-0 bottom-0 bg-sky-400/50 transition-all duration-500"
+                  className="absolute inset-x-0 bottom-0 bg-bluebell/50 transition-all duration-500"
                   style={{ height: `${fill * 100}%` }}
                 />
-                <span className="absolute inset-0 flex items-center justify-center text-2xs font-bold text-moon">
+                <span className="absolute inset-0 flex items-center justify-center text-2xs font-bold text-ink">
                   {Math.round(fill * 100)}%
                 </span>
               </div>
-              <span className="text-xs font-bold text-moon">{label}</span>
-              <span className="text-2xs text-muted">עד {by}:00</span>
+              <span className="text-xs font-bold text-ink">{label}</span>
+              <span className="text-2xs text-ink-muted">עד {by}:00</span>
             </div>
           );
         })}
       </div>
 
-      <p className="text-center text-xs text-soft">
-        <strong className="text-moon">{liters(ml)} ל׳</strong> מתוך {liters(WATER_GOAL_ML)} ל׳
+      <p className="text-center text-xs text-ink-soft">
+        <strong className="text-ink">{liters(ml)} ל׳</strong> מתוך {liters(WATER_GOAL_ML)} ל׳
         (יעד 2–2.5 ל׳)
       </p>
 
@@ -72,10 +72,10 @@ export default function WaterTracker() {
             key={amount}
             type="button"
             onClick={() => add(amount)}
-            className="rounded-2xl bg-white/5 px-1 py-2 text-xs font-bold text-moon transition hover:bg-white/10 active:scale-95"
+            className="rounded-2xl bg-ink/5 px-1 py-2 text-xs font-bold text-ink transition hover:bg-ink/10 active:scale-95"
           >
             + {label}
-            <span className="block text-2xs font-normal text-muted">{hint}</span>
+            <span className="block text-2xs font-normal text-ink-muted">{hint}</span>
           </button>
         ))}
       </div>
@@ -83,7 +83,7 @@ export default function WaterTracker() {
         <button
           type="button"
           onClick={undo}
-          className="flex items-center gap-1 text-2xs text-muted hover:text-moon"
+          className="flex items-center gap-1 text-2xs text-ink-muted hover:text-ink"
         >
           <Undo2 className="h-3 w-3" aria-hidden />
           ביטול {log[log.length - 1]} מ״ל אחרון
@@ -91,7 +91,7 @@ export default function WaterTracker() {
       )}
 
       {ml >= WATER_MIN_ML ? (
-        <p className="flex items-center gap-1.5 text-xs font-semibold text-mint">
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-bluebell">
           <CheckCircle2 className="h-4 w-4" aria-hidden />
           {ml >= WATER_GOAL_ML
             ? "שלושת הבקבוקים מלאים, כל הכבוד! 🎉"
@@ -99,19 +99,19 @@ export default function WaterTracker() {
           <CoinAmount amount={`+${WATER_REWARD}`} />
         </p>
       ) : hint === "late" ? (
-        <p className="flex items-start gap-2 rounded-2xl border border-lilac/30 bg-lilac/10 p-3 text-xs text-lilac">
+        <p className="flex items-start gap-2 rounded-2xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
           <Moon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           כבר ערב: לא כדאי להשלים עכשיו כמות גדולה לפני השינה. מחר מתחילים
           מבקבוק הבוקר.
         </p>
       ) : hint?.behind ? (
-        <p className="flex items-start gap-2 rounded-2xl bg-white/5 p-3 text-xs text-soft">
-          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-sky-300" aria-hidden />
+        <p className="flex items-start gap-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+          <Clock className="mt-0.5 h-4 w-4 shrink-0 text-bluebell" aria-hidden />
           לפי השעה כדאי לסיים עכשיו את {hint.behind}.
         </p>
       ) : null}
 
-      <p className="flex items-start gap-2 text-2xs text-muted">
+      <p className="flex items-start gap-2 text-2xs text-ink-muted">
         <Lightbulb className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
         במקום ויטמינצ׳יק או מיץ: סודה קרה עם לימון, נענע או פירות יער קפואים.
         בקבוק עם קשית בהישג יד עוזר לשתות בלי לשים לב.

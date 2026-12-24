@@ -29,7 +29,7 @@ function TrendChart({ weighIns }) {
   if (weighIns.length < 2) {
     const first = weighIns.length === 0;
     return (
-      <div className="relative flex h-32 flex-col items-start justify-end gap-1 overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-4">
+      <div className="relative flex h-32 flex-col items-start justify-end gap-1 overflow-hidden rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
         <svg
           viewBox="0 0 300 100"
           preserveAspectRatio="none"
@@ -40,17 +40,17 @@ function TrendChart({ weighIns }) {
           <polyline
             points="10,12 80,20 150,18 220,30 290,36"
             fill="none"
-            stroke="var(--color-muted)"
+            stroke="var(--color-ink-muted)"
             strokeWidth="3"
             strokeDasharray="6 8"
             strokeLinecap="round"
           />
         </svg>
-        <TrendingDown className="relative h-5 w-5 text-lilac" aria-hidden />
-        <p className="relative text-sm font-semibold text-moon">
+        <TrendingDown className="relative h-5 w-5 text-moss" aria-hidden />
+        <p className="relative text-sm font-semibold text-ink">
           {first ? "עוד אין שקילות" : "עוד שקילה אחת והגרף יופיע"}
         </p>
-        <p className="relative text-xs text-muted">
+        <p className="relative text-xs text-ink-muted">
           {first
             ? "אחרי שתי שקילות שבועיות יופיע כאן קו המגמה החודשי."
             : "הקו מחליק תנודות של יום־יומיים ומראה רק את הכיוון הכללי."}
@@ -76,13 +76,13 @@ function TrendChart({ weighIns }) {
       <polyline
         points={xy.map((p) => p.join(",")).join(" ")}
         fill="none"
-        stroke="var(--color-mint)"
+        stroke="var(--color-bluebell)"
         strokeWidth="3"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
       {xy.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="3.5" fill="var(--color-lilac)" />
+        <circle key={i} cx={x} cy={y} r="3.5" fill="var(--color-moss)" />
       ))}
     </svg>
   );
@@ -93,7 +93,7 @@ function Insight({ label, days, predicate }) {
   const energy = compareBy(days, "energy", predicate);
   const fmt = (n) => (n == null ? "—" : n.toFixed(1));
   return (
-    <tr className="border-t border-white/10">
+    <tr className="border-t border-ink/10">
       <td className="py-2">{label}</td>
       <td className="py-2 text-center">
         {fmt(pain.yes)} / {fmt(pain.no)}
@@ -150,7 +150,7 @@ export default function Tracking() {
       >
         <div className="space-y-4">
           <div className="space-y-2">
-            <p className="text-xs text-soft">
+            <p className="text-xs text-ink-soft">
               רמת אנרגיה (1 = מרוקנת • 5 = מלאת כוח)
             </p>
             <div className="flex gap-2">
@@ -161,8 +161,8 @@ export default function Tracking() {
                   onClick={() => updateToday({ energy: n })}
                   className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
                     today.energy === n
-                      ? "bg-lilac text-space"
-                      : "bg-white/5 text-soft"
+                      ? "bg-moss text-paper"
+                      : "bg-ink/5 text-ink-soft"
                   }`}
                 >
                   {n}
@@ -171,7 +171,7 @@ export default function Tracking() {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-xs text-soft">מצב נפשי ורגשי היום 🧘‍♀️</p>
+            <p className="text-xs text-ink-soft">מצב נפשי ורגשי היום 🧘‍♀️</p>
             <div className="grid grid-cols-4 gap-2">
               {MOOD.map((label, n) => (
                 <button
@@ -180,8 +180,8 @@ export default function Tracking() {
                   onClick={() => updateToday({ mood: n })}
                   className={`rounded-2xl py-2.5 text-xs font-bold transition ${
                     today.mood === n
-                      ? "bg-lilac text-space"
-                      : "bg-white/5 text-soft"
+                      ? "bg-moss text-paper"
+                      : "bg-ink/5 text-ink-soft"
                   }`}
                 >
                   {label}
@@ -190,7 +190,7 @@ export default function Tracking() {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="text-xs text-soft">כאבי גב היום 🦴</p>
+            <p className="text-xs text-ink-soft">כאבי גב היום 🦴</p>
             <div className="grid grid-cols-4 gap-2">
               {PAIN.map((label, n) => (
                 <button
@@ -199,8 +199,8 @@ export default function Tracking() {
                   onClick={() => updateToday({ backPain: n })}
                   className={`rounded-2xl py-2.5 text-sm font-bold transition ${
                     today.backPain === n
-                      ? "bg-lilac text-space"
-                      : "bg-white/5 text-soft"
+                      ? "bg-moss text-paper"
+                      : "bg-ink/5 text-ink-soft"
                   }`}
                 >
                   {label}
@@ -209,7 +209,7 @@ export default function Tracking() {
             </div>
           </div>
           <div className="space-y-2">
-            <p className="flex items-center gap-1.5 text-xs text-soft">
+            <p className="flex items-center gap-1.5 text-xs text-ink-soft">
               <Shirt className="h-3.5 w-3.5" aria-hidden />
               איך מרגישים בגדי היעד היום?
             </p>
@@ -221,8 +221,8 @@ export default function Tracking() {
                   onClick={() => updateToday({ fit: id })}
                   className={`rounded-2xl py-2.5 transition ${
                     today.fit === id
-                      ? "bg-mint/20 text-mint ring-1 ring-mint"
-                      : "bg-white/5 text-soft"
+                      ? "bg-bluebell/20 text-bluebell ring-1 ring-bluebell"
+                      : "bg-ink/5 text-ink-soft"
                   }`}
                 >
                   {label}
@@ -246,14 +246,14 @@ export default function Tracking() {
       >
         <div className="space-y-3">
           <JourneyToEastWeightTracker />
-          <p className="text-xs font-bold text-moon">מגמה חודשית</p>
+          <p className="text-xs font-bold text-ink">מגמה חודשית</p>
           <TrendChart weighIns={weighIns} />
           {wait > 0 ? (
-            <p className="rounded-2xl bg-white/5 p-3 text-xs text-soft">
+            <p className="rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
               השקילה הבאה בעוד {wait} ימים 🌙 הגוף משתנה לאט — וזה בסדר גמור.
             </p>
           ) : (
-            <p className="flex items-center gap-1 rounded-2xl bg-mint/10 p-3 text-xs text-mint">
+            <p className="flex items-center gap-1 rounded-2xl bg-bluebell/10 p-3 text-xs text-bluebell">
               מוכנה לשקילה השבועית: ״עדכון משקל״ למעלה ·{" "}
               <CoinAmount amount={`+${WEIGH_REWARD}`} />
             </p>
@@ -268,17 +268,17 @@ export default function Tracking() {
         icon={Sparkles}
       >
         {!hasInsights ? (
-          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-white/15 bg-white/[0.03] p-4">
-            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-lilac" aria-hidden />
+          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
+            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
             <div className="space-y-1">
-              <p className="text-sm font-semibold text-moon">
+              <p className="text-sm font-semibold text-ink">
                 התובנות נבנות מהמעקב היומי
               </p>
-              <p className="text-xs text-muted">
+              <p className="text-xs text-ink-muted">
                 אחרי 3 ימים עם אימון ו־3 ימים בלי, תראי כאן אם אימון וארוחת ערב
                 מוקדמת משנים את כאבי הגב והאנרגיה שלך.
               </p>
-              <p className="text-xs text-soft">
+              <p className="text-xs text-ink-soft">
                 {trackedDays === 0
                   ? "התחילי בסימון אנרגיה וכאבי גב למעלה."
                   : `עד עכשיו: ${trackedDays} ימי מעקב.`}
@@ -287,11 +287,11 @@ export default function Tracking() {
           </div>
         ) : (
         <div className="space-y-2">
-          <p className="text-xs text-muted">
+          <p className="text-xs text-ink-muted">
             ממוצע בימים עם / בלי (מופיע אחרי 3 ימים בכל קבוצה)
           </p>
-          <table className="w-full text-xs text-moon">
-            <thead className="text-muted">
+          <table className="w-full text-xs text-ink">
+            <thead className="text-ink-muted">
               <tr>
                 <th className="py-1 text-right font-medium"></th>
                 <th className="py-1 font-medium">כאב (0-3)</th>

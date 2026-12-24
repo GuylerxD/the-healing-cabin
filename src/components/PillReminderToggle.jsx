@@ -115,7 +115,7 @@ export default function PillReminderToggle({ onNotificationSent }) {
 
   if (!supported) {
     return (
-      <div className="glass p-4 text-xs text-muted">
+      <div className="glass p-4 text-xs text-ink-muted">
         התראות Web Push אינן נתמכות במכשיר זה או בדפדפן הנוכחי.
       </div>
     );
@@ -127,7 +127,7 @@ export default function PillReminderToggle({ onNotificationSent }) {
         <div className="flex items-center gap-3">
           <div
             className={`flex h-9 w-9 items-center justify-center rounded-2xl transition ${
-              enabled ? "bg-mint/20 text-mint" : "bg-white/10 text-muted"
+              enabled ? "bg-bluebell/20 text-bluebell" : "bg-ink/10 text-ink-muted"
             }`}
           >
             {enabled ? (
@@ -137,10 +137,10 @@ export default function PillReminderToggle({ onNotificationSent }) {
             )}
           </div>
           <div>
-            <h3 className="font-bold text-moon text-base">
+            <h3 className="font-bold text-ink text-base">
               תזכורת יומית לגלולת זואלי
             </h3>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-ink-muted">
               התראת Push מקומית מדויקת (Zoely Reminder)
             </p>
           </div>
@@ -153,11 +153,11 @@ export default function PillReminderToggle({ onNotificationSent }) {
           aria-checked={enabled}
           onClick={handleToggle}
           className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-            enabled ? "bg-mint" : "bg-white/20"
+            enabled ? "bg-bluebell" : "bg-ink/20"
           }`}
         >
           <span
-            className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-space shadow-md ring-0 transition duration-200 ease-in-out ${
+            className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-paper shadow-md ring-0 transition duration-200 ease-in-out ${
               enabled ? "-translate-x-5" : "translate-x-0"
             }`}
           />
@@ -165,15 +165,15 @@ export default function PillReminderToggle({ onNotificationSent }) {
       </div>
 
       {/* Time Picker & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs">
-        <label className="flex items-center gap-2 text-soft">
-          <Clock className="h-4 w-4 text-mint" />
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink/10 pt-3 text-xs">
+        <label className="flex items-center gap-2 text-ink-soft">
+          <Clock className="h-4 w-4 text-bluebell" />
           <span>שעת תזכורת קבועה:</span>
           <input
             type="time"
             value={reminderTime}
             onChange={handleTimeChange}
-            className="rounded-xl border border-white/15 bg-white/10 px-2.5 py-1 text-moon text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-lilac"
+            className="rounded-xl border border-ink/15 bg-ink/10 px-2.5 py-1 text-ink text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-moss"
           />
         </label>
 
@@ -181,7 +181,7 @@ export default function PillReminderToggle({ onNotificationSent }) {
           <button
             type="button"
             onClick={triggerInAppPillReminder}
-            className="flex items-center gap-1.5 rounded-xl border border-mint/40 bg-mint/15 px-3 py-1.5 text-xs font-medium text-mint hover:bg-mint/25 transition active:scale-95"
+            className="flex items-center gap-1.5 rounded-xl border border-bluebell/40 bg-bluebell/15 px-3 py-1.5 text-xs font-medium text-bluebell hover:bg-bluebell/25 transition active:scale-95"
           >
             <Pill className="h-3.5 w-3.5" />
             <span>תזכורת באפליקציה</span>
@@ -189,7 +189,7 @@ export default function PillReminderToggle({ onNotificationSent }) {
           <button
             type="button"
             onClick={handleTestNow}
-            className="flex items-center gap-1.5 rounded-xl border border-lilac/40 bg-lilac/15 px-3 py-1.5 text-xs font-medium text-lilac hover:bg-lilac/25 transition active:scale-95"
+            className="flex items-center gap-1.5 rounded-xl border border-moss/40 bg-moss/15 px-3 py-1.5 text-xs font-medium text-moss hover:bg-moss/25 transition active:scale-95"
           >
             <Sparkles className="h-3.5 w-3.5" />
             <span>התראת Push</span>
@@ -199,14 +199,14 @@ export default function PillReminderToggle({ onNotificationSent }) {
 
       {/* Status banner */}
       {statusMessage && (
-        <div className="flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2 text-xs text-mint/90">
-          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-mint" />
+        <div className="flex items-center gap-2 rounded-xl bg-ink/5 px-3 py-2 text-xs text-bluebell/90">
+          <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-bluebell" />
           <span>{statusMessage}</span>
         </div>
       )}
 
       {permission === "denied" && (
-        <div className="flex items-center gap-2 rounded-xl bg-blush/15 p-3 text-xs text-blush border border-blush/30">
+        <div className="flex items-center gap-2 rounded-xl bg-berry/15 p-3 text-xs text-berry border border-berry/30">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>
             ההתראות חסומות בדפדפן. יש לפתוח את הגדרות האתר ולאשר קבלת התראות.

@@ -44,18 +44,18 @@ export default function SaltGuide() {
   return (
     <div className="space-y-3 text-right" dir="rtl">
       {SECTIONS.map(({ icon: Icon, title, text, items }) => (
-        <div key={title} className="space-y-2 rounded-2xl bg-white/5 p-3">
-          <p className="flex items-center gap-2 text-xs font-bold text-moon">
-            <Icon className="h-4 w-4 shrink-0 text-lilac" aria-hidden />
+        <div key={title} className="space-y-2 rounded-2xl bg-ink/5 p-3">
+          <p className="flex items-center gap-2 text-xs font-bold text-ink">
+            <Icon className="h-4 w-4 shrink-0 text-moss" aria-hidden />
             {title}
           </p>
-          <p className="text-xs text-soft">{text}</p>
+          <p className="text-xs text-ink-soft">{text}</p>
           {items && (
             <div className="flex flex-wrap gap-1.5">
               {items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-white/10 bg-white/5 px-2.5 py-0.5 text-2xs text-moon"
+                  className="rounded-full border border-ink/10 bg-ink/5 px-2.5 py-0.5 text-2xs text-ink"
                 >
                   {item}
                 </span>
@@ -65,24 +65,24 @@ export default function SaltGuide() {
         </div>
       ))}
 
-      <p className="flex items-start gap-2 rounded-2xl bg-white/5 p-3 text-xs text-soft">
-        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-lilac" aria-hidden />
+      <p className="flex items-start gap-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
         <span>
-          <strong className="text-moon">חלומי עם פחות מלח: </strong>
+          <strong className="text-ink">חלומי עם פחות מלח: </strong>
           משרים את החלומי החתוכה 10 דקות בקערה עם מים פושרים, ורק אחר כך מייבשים
           ומתבלים. זה שוטף חלק מהמלח החיצוני.
         </span>
       </p>
 
-      <div className="space-y-2 rounded-2xl bg-white/5 p-3 text-xs text-soft">
-        <p className="flex items-center gap-2 font-bold text-moon">
-          <Popcorn className="h-4 w-4 shrink-0 text-lilac" aria-hidden />
+      <div className="space-y-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+        <p className="flex items-center gap-2 font-bold text-ink">
+          <Popcorn className="h-4 w-4 shrink-0 text-moss" aria-hidden />
           כללי הנשנושים והכמויות
         </p>
         <ul className="list-disc space-y-1 pr-4">
           {SNACKS.filter((s) => s.portion).map((s) => (
             <li key={s.id}>
-              <strong className="text-moon">
+              <strong className="text-ink">
                 {s.emoji} {s.label} (עד {s.limit} בשבוע):
               </strong>{" "}
               {s.portion}
@@ -97,7 +97,7 @@ export default function SaltGuide() {
         </ul>
       </div>
 
-      <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/10 p-3 text-xs text-blush">
+      <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
         <Ban className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
         <span>
           <strong>בלי פתרונות קיצון:</strong> לא כדורים משתנים, לא חליטות ״ניקוי

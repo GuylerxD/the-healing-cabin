@@ -8,12 +8,12 @@ function Section({ icon: Icon, title, hint, children }) {
   return (
     <section className="space-y-3">
       <div className="flex items-center gap-2">
-        <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-white/10 text-mint">
+        <div className="flex h-7 w-7 items-center justify-center rounded-xl bg-ink/10 text-bluebell">
           <Icon className="h-4 w-4" />
         </div>
         <div>
-          <h3 className="text-base font-bold text-moon">{title}</h3>
-          {hint && <p className="text-2xs text-muted">{hint}</p>}
+          <h3 className="text-base font-bold text-ink">{title}</h3>
+          {hint && <p className="text-2xs text-ink-muted">{hint}</p>}
         </div>
       </div>
       {children}
@@ -46,7 +46,7 @@ export default function SettingsModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-space/80 backdrop-blur-sm sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-paper/80 backdrop-blur-sm sm:items-center sm:p-4"
       dir="rtl"
       onClick={onClose}
     >
@@ -55,21 +55,21 @@ export default function SettingsModal({ isOpen, onClose }) {
         aria-modal="true"
         aria-labelledby="settings-title"
         onClick={(e) => e.stopPropagation()}
-        className="relative flex max-h-[90dvh] w-full max-w-md flex-col rounded-t-3xl border border-white/15 bg-space-light text-right shadow-2xl sm:rounded-3xl"
+        className="relative flex max-h-[90dvh] w-full max-w-md flex-col rounded-t-3xl border border-ink/15 bg-surface text-right shadow-2xl sm:rounded-3xl"
       >
-        <header className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+        <header className="flex items-center justify-between border-b border-ink/10 px-5 py-4">
           <h2
             id="settings-title"
-            className="flex items-center gap-2 text-lg font-bold text-moon"
+            className="flex items-center gap-2 text-lg font-bold text-ink"
           >
-            <Settings className="h-5 w-5 text-lilac" />
+            <Settings className="h-5 w-5 text-moss" />
             <span>הגדרות</span>
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="סגירת ההגדרות"
-            className="rounded-full bg-white/10 p-1.5 text-muted transition hover:bg-white/20"
+            className="rounded-full bg-ink/10 p-1.5 text-ink-muted transition hover:bg-ink/20"
           >
             <X className="h-4 w-4" />
           </button>
@@ -116,9 +116,9 @@ export default function SettingsModal({ isOpen, onClose }) {
                   setGoalSaved(false);
                 }}
                 placeholder="למשל: טיול חלומות 🌸"
-                className="min-w-0 flex-1 rounded-2xl bg-white/10 px-4 py-2 text-sm text-moon placeholder:text-muted"
+                className="min-w-0 flex-1 rounded-2xl bg-ink/10 px-4 py-2 text-sm text-ink placeholder:text-ink-muted"
               />
-              <button className="flex items-center gap-1 rounded-2xl bg-lilac px-4 py-2 text-sm font-bold text-space">
+              <button className="flex items-center gap-1 rounded-2xl bg-moss px-4 py-2 text-sm font-bold text-paper">
                 {goalSaved && <Check className="h-4 w-4" />}
                 {goalSaved ? "נשמר" : "שמירה"}
               </button>

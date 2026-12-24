@@ -154,15 +154,15 @@ export default function Cabin() {
                 onClick={() => buy(item)}
                 className={`flex flex-col items-center gap-1 rounded-2xl p-3 text-xs transition active:scale-95 ${
                   has
-                    ? "bg-mint/15 text-mint"
-                    : "bg-white/5 text-moon disabled:opacity-40"
+                    ? "bg-bluebell/15 text-bluebell"
+                    : "bg-ink/5 text-ink disabled:opacity-40"
                 }`}
               >
                 <span className="text-2xl" aria-hidden>
                   {item.emoji}
                 </span>
                 <span className="font-bold">{item.name}</span>
-                <span className="text-muted">
+                <span className="text-ink-muted">
                   {item.pet === "mochi" ? "למוצ׳י" : "לצ׳ארלי"} •{" "}
                   {has ? "שלך" : `${item.price} מטבעות`}
                 </span>

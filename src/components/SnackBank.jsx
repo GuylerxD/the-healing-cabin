@@ -58,7 +58,7 @@ function Dots({ count, limit }) {
         <span
           key={i}
           className={`h-1.5 w-1.5 rounded-full ${
-            i >= limit ? "bg-blush" : i < count ? "bg-lilac" : "bg-white/15"
+            i >= limit ? "bg-berry" : i < count ? "bg-moss" : "bg-ink/15"
           }`}
         />
       ))}
@@ -92,8 +92,8 @@ export default function SnackBank() {
       {/* Tonight's snack + weekly counts */}
       <div className="space-y-2">
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold text-moon">מה מנשנשים הערב?</span>
-          <span className="text-muted">השבוע: {stats.logged} ערבים מתועדים</span>
+          <span className="font-bold text-ink">מה מנשנשים הערב?</span>
+          <span className="text-ink-muted">השבוע: {stats.logged} ערבים מתועדים</span>
         </div>
         <div className="grid grid-cols-2 gap-2">
           {SNACKS.map((s) => {
@@ -110,8 +110,8 @@ export default function SnackBank() {
                   s.id === "none" ? "col-span-2" : ""
                 } ${
                   selected
-                    ? "border-lilac bg-lilac/25 text-moon ring-2 ring-lilac shadow-lg shadow-lilac/20"
-                    : "border-white/10 bg-white/5 text-soft hover:bg-white/10"
+                    ? "border-moss bg-moss/25 text-ink ring-2 ring-moss shadow-lg shadow-moss/20"
+                    : "border-ink/10 bg-ink/5 text-ink-soft hover:bg-ink/10"
                 }`}
               >
                 <span className="block text-xs font-bold">
@@ -120,14 +120,14 @@ export default function SnackBank() {
                 {s.limit != null ? (
                   <>
                     <span
-                      className={`block text-2xs ${over ? "font-bold text-blush" : "text-muted"}`}
+                      className={`block text-2xs ${over ? "font-bold text-berry" : "text-ink-muted"}`}
                     >
                       {count}/{s.limit} השבוע
                     </span>
                     <Dots count={count} limit={s.limit} />
                   </>
                 ) : (
-                  <span className="block text-2xs text-muted">
+                  <span className="block text-2xs text-ink-muted">
                     {count} ערבים השבוע
                   </span>
                 )}
@@ -138,21 +138,21 @@ export default function SnackBank() {
       </div>
 
       {chosen?.portion && (
-        <p className="rounded-2xl bg-white/5 p-3 text-xs text-soft">
-          <strong className="text-moon">הכמות הערב: </strong>
+        <p className="rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+          <strong className="text-ink">הכמות הערב: </strong>
           {chosen.portion}
         </p>
       )}
 
       {chosen && chosen.limit != null && stats.counts[chosen.id] > chosen.limit && (
-        <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/10 p-3 text-xs text-blush">
+        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           עברת השבוע את המכסה של {chosen.label}. אפשר לבחור הערב סוג אחר מהתוכנית.
         </p>
       )}
 
       {isClash(today) && (
-        <p className="flex items-start gap-2 rounded-2xl border border-blush/40 bg-blush/10 p-3 text-xs text-blush">
+        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           היום כבר היה מונסטר. בערבי מונסטר עדיף במבה קלאסית, דובונים או נשנוש
           ביתי, ולא {chosen.label}.
@@ -174,22 +174,22 @@ export default function SnackBank() {
                 }
                 className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-3 py-2.5 text-right transition ${
                   done
-                    ? "border-mint/50 bg-mint/15 text-mint"
-                    : "border-white/10 bg-white/5 text-moon hover:bg-white/[0.08]"
+                    ? "border-bluebell/50 bg-bluebell/15 text-bluebell"
+                    : "border-ink/10 bg-ink/5 text-ink hover:bg-ink/[0.08]"
                 }`}
               >
                 <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4 shrink-0 text-lilac" aria-hidden />
+                  <Icon className="h-4 w-4 shrink-0 text-moss" aria-hidden />
                   <span>
                     <span className="block text-xs font-bold">
                       {label} · <CoinAmount amount={`+${coins}`} />
                     </span>
-                    <span className="block text-2xs text-soft">{hint}</span>
+                    <span className="block text-2xs text-ink-soft">{hint}</span>
                   </span>
                 </span>
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
-                    done ? "border-mint bg-mint text-space" : "border-white/20 bg-white/5"
+                    done ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
                   }`}
                   aria-hidden
                 >
@@ -202,12 +202,12 @@ export default function SnackBank() {
       )}
 
       {/* Weekly bonus */}
-      <div className="space-y-2 rounded-2xl border border-white/10 bg-white/5 p-3 text-2xs">
-        <p className="flex items-center gap-1.5 font-bold text-moon">
-          <Gift className="h-3.5 w-3.5 text-lilac" aria-hidden />
+      <div className="space-y-2 rounded-2xl border border-ink/10 bg-ink/5 p-3 text-2xs">
+        <p className="flex items-center gap-1.5 font-bold text-ink">
+          <Gift className="h-3.5 w-3.5 text-moss" aria-hidden />
           בונוס שבוע בתוכנית: <CoinAmount amount={`+${SNACK_WEEK_BONUS}`} /> במוצ״ש
         </p>
-        <ul className="space-y-0.5 text-soft">
+        <ul className="space-y-0.5 text-ink-soft">
           <li>{stats.over.length === 0 ? "✓" : "✗"} כל סוג בתוך המכסה שלו</li>
           <li>
             {stats.monster <= MONSTER_LIMIT ? "✓" : "✗"} עד {MONSTER_LIMIT} פחיות
@@ -223,26 +223,26 @@ export default function SnackBank() {
           <button
             type="button"
             onClick={claim}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-mint/40 bg-mint/15 px-3 py-1.5 text-xs font-bold text-mint transition hover:bg-mint/25 active:scale-95"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-bluebell/40 bg-bluebell/15 px-3 py-1.5 text-xs font-bold text-bluebell transition hover:bg-bluebell/25 active:scale-95"
           >
             <Gift className="h-3.5 w-3.5" aria-hidden />
             איסוף <CoinAmount amount={`+${SNACK_WEEK_BONUS}`} />
           </button>
         )}
         {!canClaim && snackBonusClaimedWeek !== wk && (
-          <p className="text-muted">
+          <p className="text-ink-muted">
             אם שכחת לאסוף במוצ״ש, הבונוס יתווסף אוטומטית בתחילת השבוע הבא.
           </p>
         )}
         {claimed > 0 && (
-          <p className="flex items-center gap-1.5 font-bold text-mint">
+          <p className="flex items-center gap-1.5 font-bold text-bluebell">
             <Coins className="h-4 w-4" aria-hidden />
             הבונוס נאסף לחדר של מוצ׳י וצ׳ארלי! 🎉
           </p>
         )}
       </div>
 
-      <p className="text-2xs text-muted">
+      <p className="text-2xs text-ink-muted">
         הכללים והכמויות המלאים נמצאים בכרטיס ״מדריכים״ בתחתית הטאב.
       </p>
     </div>
