@@ -43,29 +43,31 @@ const SECTIONS = [
 export default function SaltGuide() {
   return (
     <div className="space-y-3 text-right" dir="rtl">
-      {SECTIONS.map(({ icon: Icon, title, text, items }) => (
-        <div key={title} className="space-y-2 rounded-2xl bg-ink/5 p-3">
-          <p className="flex items-center gap-2 text-xs font-bold text-ink">
-            <Icon className="h-4 w-4 shrink-0 text-moss" aria-hidden />
-            {title}
-          </p>
-          <p className="text-xs text-ink-soft">{text}</p>
-          {items && (
-            <div className="flex flex-wrap gap-1.5">
-              {items.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-full border border-ink/10 bg-ink/5 px-2.5 py-0.5 text-2xs text-ink"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      ))}
+      <div className="divide-y divide-ink/15">
+        {SECTIONS.map(({ icon: Icon, title, text, items }) => (
+          <div key={title} className="space-y-2 py-3 first:pt-0">
+            <p className="flex items-center gap-2 text-xs font-bold text-ink">
+              <Icon className="h-4 w-4 shrink-0 text-moss" aria-hidden />
+              {title}
+            </p>
+            <p className="text-xs text-ink-soft">{text}</p>
+            {items && (
+              <div className="flex flex-wrap gap-1.5">
+                {items.map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 text-2xs text-ink"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
 
-      <p className="flex items-start gap-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+      <p className="flex items-start gap-2 border-t border-ink/15 pt-3 text-xs text-ink-soft">
         <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
         <span>
           <strong className="text-ink">חלומי עם פחות מלח: </strong>
@@ -74,7 +76,7 @@ export default function SaltGuide() {
         </span>
       </p>
 
-      <div className="space-y-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+      <div className="space-y-2 border-t border-ink/15 pt-3 text-xs text-ink-soft">
         <p className="flex items-center gap-2 font-bold text-ink">
           <Popcorn className="h-4 w-4 shrink-0 text-moss" aria-hidden />
           כללי הנשנושים והכמויות
@@ -97,7 +99,7 @@ export default function SaltGuide() {
         </ul>
       </div>
 
-      <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
+      <p className="flex items-start gap-2 rounded-xl border border-berry/30 bg-berry/10 p-3 text-xs text-berry">
         <Ban className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
         <span>
           <strong>בלי פתרונות קיצון:</strong> לא כדורים משתנים, לא חליטות ״ניקוי

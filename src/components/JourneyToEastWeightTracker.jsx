@@ -118,20 +118,15 @@ export default function JourneyToEastWeightTracker() {
 
   return (
     <div className="space-y-3 text-right" dir="rtl">
-      {/* Main Glassmorphism Card */}
-      <section className="glass relative overflow-hidden p-4 space-y-3 border-bluebell/30 shadow-xl">
-        {/* Glow ambient background effect */}
-        <div className="absolute -top-12 -left-12 h-32 w-32 rounded-full bg-moss/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-12 -right-12 h-32 w-32 rounded-full bg-bluebell/20 blur-3xl pointer-events-none" />
-
+      <section className="space-y-3">
         {/* Header */}
-        <div className="relative flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-moss/15 text-moss border border-ink/10 shadow-sm">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-ink/15 bg-moss/10 text-moss">
               <Plane className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="font-bold text-ink text-base flex items-center gap-1.5">
+              <h2 className="flex items-center gap-1.5 font-display text-base font-bold text-ink">
                 <span>המסע למזרח 2027: מפת ירידה במשקל</span>
                 <Sparkles className="h-4 w-4 text-moss" />
               </h2>
@@ -145,9 +140,9 @@ export default function JourneyToEastWeightTracker() {
           <button
             type="button"
             onClick={handleOpenModal}
-            className="flex items-center gap-1.5 rounded-2xl bg-ink/10 hover:bg-ink/15 border border-ink/15 px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95 shadow-sm"
+            className="btn shrink-0 text-xs"
           >
-            <Scale className="h-3.5 w-3.5 text-bluebell" />
+            <Scale className="h-4 w-4" />
             <span>עדכון משקל</span>
           </button>
         </div>
@@ -156,7 +151,7 @@ export default function JourneyToEastWeightTracker() {
           <button
             type="button"
             onClick={handleOpenModal}
-            className="relative flex w-full items-start gap-3 rounded-2xl border border-dashed border-moss/40 bg-moss/10 p-4 text-right transition hover:bg-moss/15"
+            className="flex min-h-11 w-full items-start gap-3 rounded-xl border border-dashed border-moss/40 bg-moss/10 p-4 text-right transition hover:bg-moss/15"
           >
             <Scale className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
             <span className="space-y-1">
@@ -171,28 +166,28 @@ export default function JourneyToEastWeightTracker() {
         )}
 
         {/* Current Weight & Stats Banner */}
-        <div className="grid grid-cols-3 gap-2 text-center text-xs">
-          <div className="rounded-2xl bg-ink/5 border border-ink/5 p-3">
-            <span className="text-2xs text-ink-muted block">
+        <div className="grid grid-cols-3 gap-2 border-y border-ink/15 py-3 text-center text-xs">
+          <div>
+            <span className="block text-2xs text-ink-muted">
               משקל התחלתי
             </span>
-            <span className="font-bold text-ink text-sm">
+            <span className="text-sm font-bold tabular-nums text-ink">
               {startWeight} ק״ג
             </span>
           </div>
-          <div className="rounded-2xl bg-bluebell/10 border border-bluebell/30 p-3 scale-105 shadow-sm">
-            <span className="text-2xs text-bluebell block font-semibold">
+          <div>
+            <span className="block text-2xs font-semibold text-bluebell">
               משקל נוכחי
             </span>
-            <span className="font-extrabold text-bluebell text-base">
+            <span className="text-base font-extrabold tabular-nums text-bluebell">
               {currentWeight} ק״ג
             </span>
           </div>
-          <div className="rounded-2xl bg-ink/5 border border-ink/5 p-3">
-            <span className="text-2xs text-ink-muted block">
+          <div>
+            <span className="block text-2xs text-ink-muted">
               יעד סופי ביפן
             </span>
-            <span className="font-bold text-ink text-sm">
+            <span className="text-sm font-bold tabular-nums text-ink">
               {goalWeight} ק״ג
             </span>
           </div>
@@ -200,12 +195,13 @@ export default function JourneyToEastWeightTracker() {
 
         {/* Visual Progress Bar (Level Select Bar) */}
         <div className="space-y-1.5 pt-1">
-          <div className="flex items-center justify-between text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-1 text-xs">
             <span className="font-semibold text-ink-soft">
-              התקדמות במסע: ירדת <strong>{lostKg.toFixed(1)}</strong> מתוך{" "}
-              {totalJourneyKg} ק״ג ({progressPct}%)
+              התקדמות במסע: ירדת <strong className="tabular-nums">{lostKg.toFixed(1)}</strong> מתוך{" "}
+              <span className="tabular-nums">{totalJourneyKg}</span> ק״ג (
+              <span dir="ltr" className="tabular-nums">{progressPct}%</span>)
             </span>
-            <span className="text-bluebell font-bold">
+            <span className="font-bold text-bluebell">
               {remainingKg <= 0
                 ? "הגעת ליעד הסופי! 👑"
                 : `עוד ${remainingKg.toFixed(1)} ק״ג ליעד 🌸`}
@@ -213,7 +209,7 @@ export default function JourneyToEastWeightTracker() {
           </div>
 
           <div
-            className="h-3.5 overflow-hidden rounded-full bg-ink/10 p-0.5 border border-ink/10"
+            className="h-3.5 overflow-hidden rounded-full border border-ink/15 bg-ink/10 p-0.5"
             role="progressbar"
             aria-valuenow={progressPct}
             aria-valuemin={0}
@@ -227,13 +223,13 @@ export default function JourneyToEastWeightTracker() {
         </div>
 
         {/* Gamified Milestones (Level Select Nodes Map) */}
-        <div className="space-y-3 pt-2">
-          <div className="flex items-center justify-between text-xs text-ink-muted px-1 font-semibold">
+        <div className="space-y-2 pt-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-ink-muted">
             <span>תחנות המסע לאורך הדרך (Milestones):</span>
             <span>מוצ׳י & צ׳ארלי בדרך למזרח 🐾</span>
           </div>
 
-          <div className="relative space-y-3 before:absolute before:top-4 before:bottom-4 before:right-5 before:w-0.5 before:bg-ink/10">
+          <div className="relative divide-y divide-ink/15 before:absolute before:top-4 before:bottom-4 before:right-5 before:w-0.5 before:bg-ink/15">
             {WEIGHT_MILESTONES.map((milestone) => {
               const isUnlocked = currentWeight <= milestone.kgThreshold;
               const Icon = milestone.icon;
@@ -241,18 +237,14 @@ export default function JourneyToEastWeightTracker() {
               return (
                 <div
                   key={milestone.id}
-                  className={`relative flex items-start gap-4 rounded-2xl border p-4 transition-all ${
-                    isUnlocked
-                      ? "bg-ink/10 border-bluebell/50 shadow-md shadow-bluebell/10"
-                      : "bg-ink/[0.03] border-ink/5 opacity-75"
-                  }`}
+                  className="relative flex items-start gap-3 py-3 first:pt-1"
                 >
                   {/* Node Circle */}
                   <div
-                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border transition-transform ${
+                    className={`relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border ${
                       isUnlocked
-                        ? "bg-moss text-paper border-moss shadow-md scale-105"
-                        : "bg-paper border-ink/15 text-ink-muted/70"
+                        ? "border-moss bg-moss text-surface"
+                        : "border-ink/20 bg-surface text-ink-muted"
                     }`}
                   >
                     <Icon className="h-5 w-5" />
@@ -260,37 +252,41 @@ export default function JourneyToEastWeightTracker() {
 
                   {/* Node Content */}
                   <div className="flex-1 space-y-1">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-1.5">
-                        <span className="font-bold text-ink text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span
+                          className={`text-xs font-bold ${
+                            isUnlocked ? "text-ink" : "text-ink-soft"
+                          }`}
+                        >
                           {milestone.title}
                         </span>
                         <span
-                          className={`rounded-full px-2 py-0.5 text-2xs font-bold border ${milestone.bgBadge}`}
+                          className={`rounded-full border px-2 py-0.5 text-2xs font-bold tabular-nums ${milestone.bgBadge}`}
                         >
                           {milestone.kgThreshold} ק״ג
                         </span>
                       </div>
-                      <span className="text-2xs text-ink-muted font-mono">
+                      <span className="shrink-0 font-mono text-2xs text-ink-muted">
                         <CoinAmount amount={`+${milestone.coinsReward}`} />
                       </span>
                     </div>
 
-                    <p className="text-2xs text-ink-soft leading-snug">
+                    <p className="text-2xs leading-snug text-ink-soft">
                       {milestone.desc}
                     </p>
 
-                    <div className="flex items-center gap-2 pt-1 text-2xs">
+                    <div className="flex items-center gap-2 pt-0.5 text-2xs">
                       <span className="text-ink-muted">
                         📍 {milestone.city}
                       </span>
                       {isUnlocked ? (
-                        <span className="flex items-center gap-1 text-bluebell font-bold mr-auto">
+                        <span className="mr-auto flex items-center gap-1 font-bold text-bluebell">
                           <CheckCircle2 className="h-3 w-3" />
                           <span>נפתח בהצלחה!</span>
                         </span>
                       ) : (
-                        <span className="text-ink-muted/70 mr-auto font-medium">
+                        <span className="mr-auto font-medium tabular-nums text-ink-muted">
                           עוד{" "}
                           {(currentWeight - milestone.kgThreshold).toFixed(1)}{" "}
                           ק״ג לפתיחה
@@ -308,21 +304,22 @@ export default function JourneyToEastWeightTracker() {
       {/* Weekly Weight Input Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper/80 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4"
           dir="rtl"
         >
-          <div className="relative w-full max-w-sm rounded-3xl border border-ink/15 bg-surface p-5 shadow-2xl space-y-4 text-right">
+          <div className="relative w-full max-w-sm space-y-4 rounded-2xl border border-ink/15 bg-surface p-5 text-right">
             {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-ink/10 pb-3">
+            <div className="flex items-center justify-between border-b border-ink/15 pb-3">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="rounded-full bg-ink/10 p-1.5 text-ink-muted hover:bg-ink/20 transition"
+                aria-label="סגירה"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
               <div className="text-right">
-                <h3 className="font-bold text-base text-ink flex items-center gap-1.5">
+                <h3 className="flex items-center gap-1.5 font-display text-base font-bold text-ink">
                   <Scale className="h-4 w-4 text-bluebell" />
                   <span>עדכון משקל שבועי</span>
                 </h3>
@@ -335,7 +332,7 @@ export default function JourneyToEastWeightTracker() {
             {/* Modal Form */}
             <form onSubmit={handleSaveWeight} className="space-y-4">
               <div>
-                <label className="block text-xs text-ink-soft mb-1.5 font-semibold">
+                <label className="mb-1.5 block text-xs font-semibold text-ink-soft">
                   הכניסי את המשקל הנוכחי שלך (בק״ג):
                 </label>
                 <div className="relative">
@@ -348,13 +345,13 @@ export default function JourneyToEastWeightTracker() {
                     value={inputWeight}
                     onChange={(e) => setInputWeight(e.target.value)}
                     placeholder="למשל: 95.5"
-                    className="w-full rounded-2xl bg-ink/5 border border-ink/20 p-3 text-center text-lg font-bold text-ink focus:outline-none focus:border-moss transition"
+                    className="min-h-11 w-full rounded-xl border border-ink/20 bg-paper p-3 text-center text-lg font-bold tabular-nums text-ink"
                   />
-                  <span className="absolute left-4 top-3.5 text-xs text-ink-muted/70 font-bold">
+                  <span className="absolute left-4 top-3.5 text-xs font-bold text-ink-muted">
                     ק״ג
                   </span>
                 </div>
-                <p className="text-2xs text-ink-muted mt-1 text-center">
+                <p className="mt-1 text-center text-2xs text-ink-muted">
                   משקל התחלתי: {startWeight} ק״ג | יעד סופי: {goalWeight} ק״ג
                 </p>
               </div>
@@ -364,13 +361,13 @@ export default function JourneyToEastWeightTracker() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="flex-1 rounded-2xl bg-ink/10 py-2.5 text-xs font-semibold text-ink-soft hover:bg-ink/15 transition"
+                  className="btn btn-light flex-1"
                 >
                   ביטול
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 flex items-center justify-center gap-1.5 rounded-2xl bg-moss py-2.5 text-xs font-bold text-paper shadow-md shadow-moss/20 hover:bg-moss/90 transition active:scale-95"
+                  className="btn flex-1"
                 >
                   <Sparkles className="h-4 w-4" />
                   <span>עדכון ושמירה</span>
@@ -384,42 +381,42 @@ export default function JourneyToEastWeightTracker() {
       {/* Celebratory Milestone Unlocked Modal (Confetti / Mochi & Charlie pop-up) */}
       {celebrationMilestone && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-paper/85 backdrop-blur-md animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4"
           dir="rtl"
         >
-          <div className="relative w-full max-w-sm rounded-3xl border border-moss/50 bg-surface p-6 shadow-2xl text-center space-y-4">
+          <div className="relative w-full max-w-sm space-y-4 rounded-2xl border border-ink/15 bg-surface p-6 text-center">
             {/* Cute celebration header */}
-            <div className="flex justify-center -mt-2">
-              <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-moss shadow-lg shadow-moss/30 animate-bounce">
-                <PartyPopper className="h-8 w-8 text-paper" />
+            <div className="flex justify-center">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-moss text-surface">
+                <PartyPopper className="h-8 w-8" />
               </div>
             </div>
 
             <div>
-              <span className="text-2xs font-bold text-bluebell tracking-wider uppercase block mb-1">
+              <span className="mb-1 block text-2xs font-bold tracking-wider text-bluebell uppercase">
                 🎉 תחנה חדשה נפתחה במסע! 🎉
               </span>
-              <h3 className="font-extrabold text-lg text-ink">
+              <h3 className="font-display text-lg font-extrabold text-ink">
                 {celebrationMilestone.title}
               </h3>
-              <p className="text-xs text-ink-soft mt-1">
+              <p className="mt-1 text-xs text-ink-soft">
                 {celebrationMilestone.desc}
               </p>
             </div>
 
             {/* Pets Mochi & Charlie celebrating */}
-            <div className="rounded-2xl bg-ink/5 border border-ink/10 p-4 flex items-center justify-around">
+            <div className="flex items-center justify-around border-y border-ink/15 py-3">
               <div className="flex flex-col items-center">
-                <span className="text-4xl animate-pulse">🐶</span>
-                <span className="text-2xs font-bold text-ink mt-1">
+                <span className="text-4xl">🐶</span>
+                <span className="mt-1 text-2xs font-bold text-ink">
                   מוצ׳י
                 </span>
                 <span className="text-2xs text-bluebell">רוקדת משמחה!</span>
               </div>
               <div className="text-xl">🌸 ✈️ 🌸</div>
               <div className="flex flex-col items-center">
-                <span className="text-4xl animate-pulse">🐈‍⬛</span>
-                <span className="text-2xs font-bold text-ink mt-1">
+                <span className="text-4xl">🐈‍⬛</span>
+                <span className="mt-1 text-2xs font-bold text-ink">
                   צ׳ארלי
                 </span>
                 <span className="text-2xs text-moss">אורז מזוודה!</span>
@@ -427,7 +424,7 @@ export default function JourneyToEastWeightTracker() {
             </div>
 
             {/* Coins Reward */}
-            <div className="flex items-center justify-center gap-2 rounded-2xl bg-bluebell/15 border border-bluebell/40 py-2.5 px-4 text-bluebell font-bold text-sm">
+            <div className="flex items-center justify-center gap-2 rounded-xl border border-bluebell/30 bg-bluebell/10 px-4 py-2.5 text-sm font-bold text-bluebell">
               <Coins className="h-5 w-5" />
               <span>
                 הרווחת +{celebrationMilestone.coinsReward} מטבעות לחדר הריפוי!
@@ -437,7 +434,7 @@ export default function JourneyToEastWeightTracker() {
             <button
               type="button"
               onClick={() => setCelebrationMilestone(null)}
-              className="w-full rounded-2xl bg-moss py-3 text-xs font-bold text-paper shadow-lg shadow-moss/25 transition active:scale-95"
+              className="btn w-full"
             >
               איזה כיף, ממשיכים במסע! ✨
             </button>

@@ -44,12 +44,12 @@ export default function WaterTracker() {
           const fill = Math.min(1, Math.max(0, (ml - i * BOTTLE_ML) / BOTTLE_ML));
           return (
             <div key={label} className="flex flex-col items-center gap-1">
-              <div className="relative h-20 w-12 overflow-hidden rounded-b-2xl rounded-t-xl border border-bluebell/40 bg-ink/5">
+              <div className="relative h-20 w-12 overflow-hidden rounded-b-2xl rounded-t-xl border border-bluebell/40 bg-surface">
                 <div
-                  className="absolute inset-x-0 bottom-0 bg-bluebell/50 transition-all duration-500"
+                  className="absolute inset-x-0 bottom-0 bg-bluebell/25 transition-all duration-500"
                   style={{ height: `${fill * 100}%` }}
                 />
-                <span className="absolute inset-0 flex items-center justify-center text-2xs font-bold text-ink">
+                <span dir="ltr" className="absolute inset-0 flex items-center justify-center text-2xs font-bold tabular-nums text-ink">
                   {Math.round(fill * 100)}%
                 </span>
               </div>
@@ -61,8 +61,12 @@ export default function WaterTracker() {
       </div>
 
       <p className="text-center text-xs text-ink-soft">
-        <strong className="text-ink">{liters(ml)} ל׳</strong> מתוך {liters(WATER_GOAL_ML)} ל׳
-        (יעד 2–2.5 ל׳)
+        <strong className="tabular-nums text-ink">{liters(ml)} ל׳</strong> מתוך{" "}
+        <span className="tabular-nums">{liters(WATER_GOAL_ML)}</span> ל׳ (יעד{" "}
+        <span dir="ltr" className="tabular-nums">
+          2–2.5
+        </span>{" "}
+        ל׳)
       </p>
 
       {/* Quick adds */}
@@ -72,10 +76,10 @@ export default function WaterTracker() {
             key={amount}
             type="button"
             onClick={() => add(amount)}
-            className="rounded-2xl bg-ink/5 px-1 py-2 text-xs font-bold text-ink transition hover:bg-ink/10 active:scale-95"
+            className="btn btn-light flex-col gap-0.5 px-2 py-2 text-xs"
           >
             + {label}
-            <span className="block text-2xs font-normal text-ink-muted">{hint}</span>
+            <span className="block font-sans text-2xs font-normal text-ink-muted">{hint}</span>
           </button>
         ))}
       </div>
@@ -83,7 +87,7 @@ export default function WaterTracker() {
         <button
           type="button"
           onClick={undo}
-          className="flex items-center gap-1 text-2xs text-ink-muted hover:text-ink"
+          className="inline-flex min-h-11 items-center gap-1 text-2xs text-ink-muted hover:text-ink"
         >
           <Undo2 className="h-3 w-3" aria-hidden />
           ביטול {log[log.length - 1]} מ״ל אחרון
@@ -99,13 +103,13 @@ export default function WaterTracker() {
           <CoinAmount amount={`+${WATER_REWARD}`} />
         </p>
       ) : hint === "late" ? (
-        <p className="flex items-start gap-2 rounded-2xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
+        <p className="flex items-start gap-2 rounded-xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
           <Moon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           כבר ערב: לא כדאי להשלים עכשיו כמות גדולה לפני השינה. מחר מתחילים
           מבקבוק הבוקר.
         </p>
       ) : hint?.behind ? (
-        <p className="flex items-start gap-2 rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+        <p className="flex items-start gap-2 border-t border-ink/15 pt-3 text-xs text-ink-soft">
           <Clock className="mt-0.5 h-4 w-4 shrink-0 text-bluebell" aria-hidden />
           לפי השעה כדאי לסיים עכשיו את {hint.behind}.
         </p>

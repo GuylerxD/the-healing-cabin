@@ -109,51 +109,51 @@ export default function InAppPillReminder() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/40 p-4 sm:items-center"
       dir="rtl"
     >
-      <div className="relative w-full max-w-sm rounded-3xl border border-berry/40 bg-surface/95 p-6 shadow-2xl backdrop-blur-xl text-right space-y-4">
+      <div className="relative w-full max-w-sm space-y-4 rounded-2xl border border-ink/15 bg-surface p-6 text-right">
         {/* Dismiss Button */}
         <button
           onClick={() => setIsOpen(false)}
-          className="absolute top-4 left-4 p-1.5 rounded-full bg-ink/10 text-ink-muted hover:text-ink transition"
+          className="absolute top-3 left-3 inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink"
           aria-label="סגור תזכורת"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Icon & Title */}
-        <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-moss text-paper shadow-lg shadow-moss/30">
+        <div className="flex items-center gap-3 pl-12">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-moss text-surface">
             <Pill className="h-6 w-6" />
           </div>
           <div>
-            <span className="text-2xs font-bold text-berry tracking-wider uppercase">
+            <span className="text-2xs font-bold tracking-wider text-berry uppercase">
               תזכורת פנימית מהאפליקציה
             </span>
-            <h3 className="text-base font-bold text-ink">
+            <h3 className="font-display text-base font-bold text-ink">
               זמן לגלולת זואלי (Zoely) 💊
             </h3>
           </div>
         </div>
 
         {/* Content */}
-        <p className="text-xs text-ink-soft leading-relaxed">
+        <p className="text-xs leading-relaxed text-ink-soft">
           זהו הזמן הקבוע שלך לנטילת הגלולה היומית לשמירה על רצף מדויק ואיזון
           הורמונלי מיטבי.
         </p>
 
         {celebration ? (
-          <div className="flex items-center justify-center gap-2 rounded-2xl bg-bluebell/20 p-4 text-sm font-bold text-bluebell border border-bluebell/40 animate-pulse">
+          <div className="flex items-center justify-center gap-2 rounded-xl border border-bluebell/30 bg-bluebell/10 p-4 text-sm font-bold text-bluebell">
             <Sparkles className="h-5 w-5" />
             <span>נפלא! נטילת זואלי נרשמה (+{PILL_REWARD} מטבעות ריפוי ✨)</span>
           </div>
         ) : (
-          <div className="space-y-3 pt-2">
+          <div className="space-y-2.5 pt-2">
             <button
               type="button"
               onClick={handleMarkAsTaken}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-moss p-4 text-sm font-bold text-paper shadow-lg shadow-moss/25 transition active:scale-95"
+              className="btn w-full py-3.5 text-sm"
             >
               <CheckCircle2 className="h-5 w-5" />
               <span>לקחתי עכשיו · <CoinAmount amount={`+${PILL_REWARD}`} /></span>
@@ -162,7 +162,7 @@ export default function InAppPillReminder() {
             <button
               type="button"
               onClick={handleSnooze}
-              className="flex w-full items-center justify-center gap-2 rounded-2xl border border-ink/15 bg-ink/10 p-3 text-xs font-semibold text-ink-soft hover:bg-ink/15 transition"
+              className="btn btn-light w-full"
             >
               <Clock className="h-4 w-4 text-moss" />
               <span>הזכר לי בעוד 10 דקות</span>

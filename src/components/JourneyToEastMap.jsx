@@ -74,14 +74,14 @@ export default function JourneyToEastMap() {
   };
 
   return (
-    <section className="glass space-y-3 p-4 text-right" dir="rtl">
-      <div className="flex items-center justify-between">
+    <section className="space-y-3 text-right" dir="rtl">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-bluebell/20 text-bluebell">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-bluebell/15 text-bluebell">
             <Compass className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="font-bold text-ink text-base">
+            <h3 className="font-display text-base font-bold text-ink">
               המסע למזרח: בדרך לקוריאה ויפן
             </h3>
             <p className="text-xs text-ink-muted">
@@ -89,14 +89,14 @@ export default function JourneyToEastMap() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 rounded-full bg-bluebell/15 px-3 py-1 text-xs font-bold text-bluebell">
+        <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-bluebell/15 px-3 py-1 text-xs font-bold tabular-nums text-bluebell">
           <Footprints className="h-3.5 w-3.5" />
           <span>{totalKm} ק״מ</span>
         </div>
       </div>
 
       {/* Progress & Current Position Info */}
-      <div className="rounded-2xl bg-ink/5 p-4 space-y-2 border border-ink/10 text-xs">
+      <div className="space-y-2 border-t border-ink/15 pt-3 text-xs">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5 text-ink font-semibold">
             <MapPin className="h-4 w-4 text-berry" />
@@ -152,12 +152,12 @@ export default function JourneyToEastMap() {
                       ? "text-berry font-bold"
                       : isVisited
                         ? "text-bluebell"
-                        : "text-ink-muted/60"
+                        : "text-ink-muted"
                   }`}
                 >
                   {wp.name.split(" ")[0]}
                 </span>
-                <span className="text-2xs text-ink-muted/70">{wp.km} ק״מ</span>
+                <span className="text-2xs tabular-nums text-ink-muted">{wp.km} ק״מ</span>
               </div>
             );
           })}
@@ -167,7 +167,7 @@ export default function JourneyToEastMap() {
       {/* Daily steps from the phone's step counter (Mi Fitness etc.) */}
       <form
         onSubmit={saveTodaySteps}
-        className="space-y-2 border-t border-ink/10 pt-3 text-xs"
+        className="space-y-2 border-t border-ink/15 pt-3 text-xs"
       >
         <label htmlFor="today-steps" className="block text-ink-soft">
           כמה צעדים עשית היום? (המספר מאפליקציית הצעדים בטלפון)
@@ -187,17 +187,17 @@ export default function JourneyToEastMap() {
                 ? `היום: ${todaySteps.toLocaleString("he-IL")}`
                 : "למשל 6500"
             }
-            className="min-w-0 flex-1 rounded-xl border border-ink/10 bg-ink/5 px-3 py-1.5 text-ink placeholder:text-ink-muted/70 focus:border-moss focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-ink/20 bg-surface px-3 py-2 text-ink placeholder:text-ink-muted"
           />
           <button
             type="submit"
             disabled={stepsInput === ""}
-            className="flex items-center gap-1 rounded-xl bg-bluebell/80 px-3 py-1.5 font-bold text-paper transition active:scale-95 disabled:opacity-40"
+            className="btn"
           >
             {savedFlash ? (
-              <Check className="h-3.5 w-3.5" />
+              <Check className="h-4 w-4" />
             ) : (
-              <Footprints className="h-3.5 w-3.5" />
+              <Footprints className="h-4 w-4" />
             )}
             <span>{todaySteps != null ? "עדכון" : "שמירה"}</span>
           </button>
@@ -212,23 +212,23 @@ export default function JourneyToEastMap() {
       </form>
 
       {/* Quick Walk Log action */}
-      <div className="flex items-center justify-between border-t border-ink/10 pt-3 text-xs">
-        <span className="text-ink-soft">השלמת אימון הליכה עכשיו?</span>
-        <div className="flex gap-2">
+      <div className="space-y-2 border-t border-ink/15 pt-3 text-xs">
+        <span className="block text-ink-soft">השלמת אימון הליכה עכשיו?</span>
+        <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={() => addWalkMinutes(15)}
-            className="flex items-center gap-1 rounded-xl bg-ink/10 px-2.5 py-1.5 text-ink text-xs hover:bg-ink/20 transition active:scale-95"
+            className="btn btn-light text-xs"
           >
-            <Sparkles className="h-3 w-3 text-bluebell" />
+            <Sparkles className="h-3.5 w-3.5 text-bluebell" />
             <span>+15 דק' (+1.2 ק״מ)</span>
           </button>
           <button
             type="button"
             onClick={() => addWalkMinutes(25)}
-            className="flex items-center gap-1 rounded-xl bg-moss px-2.5 py-1.5 text-paper text-xs font-bold transition active:scale-95"
+            className="btn text-xs"
           >
-            <Navigation className="h-3 w-3" />
+            <Navigation className="h-3.5 w-3.5" />
             <span>+25 דק' קיי-פופ (+2 ק״מ)</span>
           </button>
         </div>

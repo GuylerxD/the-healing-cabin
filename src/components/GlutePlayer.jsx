@@ -77,7 +77,7 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
   // Portal: the card's backdrop-filter would otherwise trap position:fixed inside it
   return createPortal(
     <div
-      className="fixed inset-0 z-50 overflow-y-auto bg-paper text-right"
+      className="fixed inset-0 z-50 overflow-y-auto bg-surface text-right"
       dir="rtl"
       role="dialog"
       aria-modal="true"
@@ -95,7 +95,7 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
             type="button"
             onClick={close}
             aria-label="סגירת האימון"
-            className="rounded-2xl border border-ink/15 bg-ink/10 p-2.5 text-ink transition active:scale-95"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-ink/15 bg-paper text-ink"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
@@ -150,7 +150,7 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
             <button
               type="button"
               onClick={() => goTo(step - 1)}
-              className="flex items-center justify-center gap-1 rounded-2xl border border-ink/15 bg-ink/5 px-4 py-3 text-sm font-semibold text-ink transition active:scale-95"
+              className="btn btn-light"
             >
               <ChevronRight className="h-4 w-4" aria-hidden />
               הקודם
@@ -160,11 +160,11 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
             <button
               type="button"
               onClick={() => goTo(step + 1)}
-              className={`flex flex-1 items-center justify-center gap-1 rounded-2xl py-3 text-sm font-bold transition active:scale-95 ${
+              className={
                 current.kind === "exercise"
-                  ? "border border-ink/15 bg-ink/5 text-ink-soft"
-                  : "bg-moss text-paper"
-              }`}
+                  ? "btn btn-light flex-1"
+                  : "btn flex-1"
+              }
             >
               {current.kind === "exercise" ? "דלגי לתרגיל הבא" : "הבא"}
               <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -173,7 +173,7 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
             <button
               type="button"
               onClick={onFinish}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-bluebell py-3 text-sm font-bold text-paper transition active:scale-95"
+              className="btn flex-1"
             >
               <Check className="h-4 w-4" aria-hidden />
               סיימתי את האימון · <CoinAmount amount={`+${reward}`} />
@@ -189,11 +189,11 @@ export default function GlutePlayer({ variant, stage, hasBand, reward, onFinish,
 function ListStep({ heading, note, items }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-xl font-extrabold text-ink">{heading}</h2>
+      <h2 className="font-display text-xl font-extrabold text-ink">{heading}</h2>
       <p className="text-xs text-bluebell">{note}</p>
-      <ul className="space-y-2">
+      <ul className="divide-y divide-ink/15">
         {items.map((it) => (
-          <li key={it.name} className="rounded-2xl border border-ink/10 bg-ink/5 p-3">
+          <li key={it.name} className="py-3 first:pt-0">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-base font-bold text-ink">{it.name}</span>
               <span className="shrink-0 text-xs font-semibold text-moss">{it.amount}</span>
@@ -238,16 +238,16 @@ function ExerciseStep({
       </div>
 
       <div className="flex flex-wrap gap-1.5 text-xs font-semibold">
-        <span className="rounded-full bg-moss/15 px-2.5 py-1 text-moss">{e.sets} סטים</span>
-        <span className="rounded-full bg-moss/15 px-2.5 py-1 text-moss">
+        <span className="rounded-full bg-moss/10 px-2.5 py-1 text-moss">{e.sets} סטים</span>
+        <span className="rounded-full bg-moss/10 px-2.5 py-1 text-moss">
           {isHoldOnly ? `החזקה ${e.hold} שנ׳` : `${e.reps} חזרות${e.perSide ? " לכל צד" : ""}`}
         </span>
         {e.hold && !isHoldOnly && (
-          <span className="rounded-full bg-moss/15 px-2.5 py-1 text-moss">
+          <span className="rounded-full bg-moss/10 px-2.5 py-1 text-moss">
             החזקה {e.hold} שנ׳ בכל חזרה
           </span>
         )}
-        <span className="rounded-full bg-ink/10 px-2.5 py-1 text-ink-soft">מנוחה {e.rest} שנ׳</span>
+        <span className="rounded-full border border-ink/15 bg-paper px-2.5 py-1 text-ink-soft">מנוחה {e.rest} שנ׳</span>
       </div>
 
       {/* Set dots */}
@@ -268,18 +268,18 @@ function ExerciseStep({
       </div>
 
       {resting ? (
-        <div className="space-y-3 rounded-3xl border border-bluebell/40 bg-bluebell/10 p-5 text-center">
+        <div className="space-y-3 rounded-2xl border border-bluebell/30 bg-bluebell/10 p-5 text-center">
           <p className="flex items-center justify-center gap-1.5 text-sm font-bold text-bluebell">
             <Timer className="h-4 w-4" aria-hidden />
             מנוחה — נושמות לאט
           </p>
-          <p className="font-mono text-5xl font-extrabold text-ink" aria-live="polite">
+          <p dir="ltr" className="font-mono text-5xl font-extrabold tabular-nums text-ink" aria-live="polite">
             {formatClock((restEnd - now) / 1000)}
           </p>
           <button
             type="button"
             onClick={onSkipRest}
-            className="rounded-2xl border border-ink/15 bg-ink/5 px-4 py-2 text-sm font-semibold text-ink transition active:scale-95"
+            className="btn btn-light"
           >
             דלגי על המנוחה
           </button>
@@ -292,23 +292,23 @@ function ExerciseStep({
                 type="button"
                 onClick={onHold}
                 disabled={holding || repsDone}
-                className={`mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 transition active:scale-95 ${
+                className={`mx-auto flex h-36 w-36 flex-col items-center justify-center rounded-full border-4 transition ${
                   holding
-                    ? "border-moss bg-moss/20 text-ink"
+                    ? "border-moss bg-moss/15 text-ink"
                     : repsDone
-                      ? "border-bluebell/50 bg-bluebell/10 text-bluebell"
-                      : "border-moss/60 bg-ink/5 text-ink"
+                      ? "border-bluebell bg-bluebell/10 text-bluebell"
+                      : "border-moss bg-paper text-ink"
                 }`}
               >
                 {holding ? (
-                  <span className="font-mono text-5xl font-extrabold" aria-live="polite">
+                  <span className="font-mono text-5xl font-extrabold tabular-nums" aria-live="polite">
                     {Math.max(0, Math.ceil((holdEnd - now) / 1000))}
                   </span>
                 ) : repsDone ? (
                   <Check className="h-12 w-12" aria-hidden />
                 ) : (
                   <>
-                    <span className="text-lg font-bold">החזקה</span>
+                    <span className="font-display text-lg font-bold">החזקה</span>
                     <span className="text-sm text-ink-soft">{e.hold} שניות</span>
                   </>
                 )}
@@ -325,11 +325,11 @@ function ExerciseStep({
           <button
             type="button"
             onClick={onSetDone}
-            className={`w-full rounded-2xl py-4 text-base font-extrabold transition active:scale-95 ${
+            className={
               !countReps || repsDone
-                ? "bg-moss text-paper shadow-lg shadow-moss/20"
-                : "border border-ink/15 bg-ink/5 text-ink"
-            }`}
+                ? "btn w-full py-3.5 text-base"
+                : "btn btn-light w-full py-3.5 text-base"
+            }
           >
             {set < e.sets ? "סיימתי סט — למנוחה" : "סיימתי את התרגיל"}
           </button>
@@ -340,7 +340,7 @@ function ExerciseStep({
         href={`https://www.youtube.com/results?search_query=${encodeURIComponent(e.youtubeQuery)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center gap-1.5 text-xs font-semibold text-moss underline-offset-2 hover:underline"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 text-xs font-semibold text-moss underline-offset-2 hover:underline"
       >
         <PlayCircle className="h-4 w-4" aria-hidden />
         איך עושים? סרטון ביוטיוב

@@ -29,7 +29,7 @@ function TrendChart({ weighIns }) {
   if (weighIns.length < 2) {
     const first = weighIns.length === 0;
     return (
-      <div className="relative flex h-32 flex-col items-start justify-end gap-1 overflow-hidden rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
+      <div className="relative flex h-32 flex-col items-start justify-end gap-1 overflow-hidden rounded-2xl border border-dashed border-ink/15 bg-surface p-4">
         <svg
           viewBox="0 0 300 100"
           preserveAspectRatio="none"
@@ -96,10 +96,14 @@ function Insight({ label, days, predicate }) {
     <tr className="border-t border-ink/10">
       <td className="py-2">{label}</td>
       <td className="py-2 text-center">
-        {fmt(pain.yes)} / {fmt(pain.no)}
+        <span dir="ltr" className="tabular-nums">
+          {fmt(pain.yes)} / {fmt(pain.no)}
+        </span>
       </td>
       <td className="py-2 text-center">
-        {fmt(energy.yes)} / {fmt(energy.no)}
+        <span dir="ltr" className="tabular-nums">
+          {fmt(energy.yes)} / {fmt(energy.no)}
+        </span>
       </td>
     </tr>
   );
@@ -123,7 +127,7 @@ export default function Tracking() {
   ).length;
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1">
       {/* 1. צ׳ק-אין בוקר: גלולה, חומציות ונפיחות */}
       <MorningCheckIn />
 
@@ -159,11 +163,7 @@ export default function Tracking() {
                   key={n}
                   aria-pressed={today.energy === n}
                   onClick={() => updateToday({ energy: n })}
-                  className={`flex-1 rounded-2xl py-2.5 font-bold transition ${
-                    today.energy === n
-                      ? "bg-moss text-paper"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice flex-1 tabular-nums"
                 >
                   {n}
                 </button>
@@ -172,17 +172,13 @@ export default function Tracking() {
           </div>
           <div className="space-y-2">
             <p className="text-xs text-ink-soft">מצב נפשי ורגשי היום 🧘‍♀️</p>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {MOOD.map((label, n) => (
                 <button
                   key={label}
                   aria-pressed={today.mood === n}
                   onClick={() => updateToday({ mood: n })}
-                  className={`rounded-2xl py-2.5 text-xs font-bold transition ${
-                    today.mood === n
-                      ? "bg-moss text-paper"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice"
                 >
                   {label}
                 </button>
@@ -191,17 +187,13 @@ export default function Tracking() {
           </div>
           <div className="space-y-2">
             <p className="text-xs text-ink-soft">כאבי גב היום 🦴</p>
-            <div className="grid grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {PAIN.map((label, n) => (
                 <button
                   key={label}
                   aria-pressed={today.backPain === n}
                   onClick={() => updateToday({ backPain: n })}
-                  className={`rounded-2xl py-2.5 text-sm font-bold transition ${
-                    today.backPain === n
-                      ? "bg-moss text-paper"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice"
                 >
                   {label}
                 </button>
@@ -213,17 +205,13 @@ export default function Tracking() {
               <Shirt className="h-3.5 w-3.5" aria-hidden />
               איך מרגישים בגדי היעד היום?
             </p>
-            <div className="grid grid-cols-3 gap-2 text-sm font-bold">
+            <div className="grid grid-cols-3 gap-2">
               {FIT.map(([id, label]) => (
                 <button
                   key={id}
                   aria-pressed={today.fit === id}
                   onClick={() => updateToday({ fit: id })}
-                  className={`rounded-2xl py-2.5 transition ${
-                    today.fit === id
-                      ? "bg-bluebell/20 text-bluebell ring-1 ring-bluebell"
-                      : "bg-ink/5 text-ink-soft"
-                  }`}
+                  className="choice"
                 >
                   {label}
                 </button>
@@ -249,11 +237,11 @@ export default function Tracking() {
           <p className="text-xs font-bold text-ink">מגמה חודשית</p>
           <TrendChart weighIns={weighIns} />
           {wait > 0 ? (
-            <p className="rounded-2xl bg-ink/5 p-3 text-xs text-ink-soft">
+            <p className="border-t border-ink/15 pt-3 text-xs text-ink-soft">
               השקילה הבאה בעוד {wait} ימים 🌙 הגוף משתנה לאט — וזה בסדר גמור.
             </p>
           ) : (
-            <p className="flex items-center gap-1 rounded-2xl bg-bluebell/10 p-3 text-xs text-bluebell">
+            <p className="flex items-center gap-1 rounded-xl border border-bluebell/30 bg-bluebell/10 p-3 text-xs text-bluebell">
               מוכנה לשקילה השבועית: ״עדכון משקל״ למעלה ·{" "}
               <CoinAmount amount={`+${WEIGH_REWARD}`} />
             </p>
@@ -268,7 +256,7 @@ export default function Tracking() {
         icon={Sparkles}
       >
         {!hasInsights ? (
-          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
+          <div className="flex items-start gap-3 rounded-xl border border-dashed border-ink/15 bg-surface p-4">
             <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
             <div className="space-y-1">
               <p className="text-sm font-semibold text-ink">
@@ -294,8 +282,12 @@ export default function Tracking() {
             <thead className="text-ink-muted">
               <tr>
                 <th className="py-1 text-right font-medium"></th>
-                <th className="py-1 font-medium">כאב (0-3)</th>
-                <th className="py-1 font-medium">אנרגיה (1-5)</th>
+                <th className="py-1 font-medium">
+                  כאב (<span dir="ltr" className="tabular-nums">0-3</span>)
+                </th>
+                <th className="py-1 font-medium">
+                  אנרגיה (<span dir="ltr" className="tabular-nums">1-5</span>)
+                </th>
               </tr>
             </thead>
             <tbody>

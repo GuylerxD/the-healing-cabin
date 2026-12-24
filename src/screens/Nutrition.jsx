@@ -81,7 +81,7 @@ export default function Nutrition() {
   };
 
   return (
-    <div className="space-y-2 text-right" dir="rtl">
+    <div className="space-y-1 text-right" dir="rtl">
       {/* 1. Nutrition Dashboard: Calories & Protein Progress Bars */}
       <CollapsibleCard
         id="nutrition-protein-bar"
@@ -98,7 +98,14 @@ export default function Nutrition() {
                 <span>מד קלוריות יומי</span>
               </span>
               <span className="text-ink-soft">
-                <strong>{calories}</strong> / {calorieGoal} קק״ל (יעד 1600-1700)
+                <span dir="ltr" className="tabular-nums">
+                  <strong>{calories}</strong> / {calorieGoal}
+                </span>{" "}
+                קק״ל (יעד{" "}
+                <span dir="ltr" className="tabular-nums">
+                  1600-1700
+                </span>
+                )
               </span>
             </div>
             <div
@@ -127,7 +134,14 @@ export default function Nutrition() {
                 <span>מד חלבון יומי</span>
               </span>
               <span className="text-ink-soft">
-                <strong>{protein}</strong> / {proteinGoal} גרם (יעד 100-120ג׳)
+                <span dir="ltr" className="tabular-nums">
+                  <strong>{protein}</strong> / {proteinGoal}
+                </span>{" "}
+                גרם (יעד{" "}
+                <span dir="ltr" className="tabular-nums">
+                  100-120
+                </span>
+                ג׳)
               </span>
             </div>
             <div
@@ -150,7 +164,7 @@ export default function Nutrition() {
           </div>
 
           {/* Quick protein buttons */}
-          <div className="border-t border-ink/10 pt-2.5">
+          <div className="border-t border-ink/15 pt-2.5">
             <div className="flex items-center justify-between mb-1.5">
               <span className="text-2xs text-ink-muted">
                 הוספה מהירה של חלבון:
@@ -159,7 +173,7 @@ export default function Nutrition() {
                 <button
                   type="button"
                   onClick={handleUndoQuickProtein}
-                  className="flex items-center gap-1 text-2xs text-ink-muted hover:text-ink"
+                  className="inline-flex min-h-11 items-center gap-1 text-2xs text-ink-muted hover:text-ink"
                 >
                   <Undo2 className="h-3 w-3" />
                   <span>
@@ -168,16 +182,16 @@ export default function Nutrition() {
                 </button>
               )}
             </div>
-            <div className="flex gap-2">
+            <div className="grid grid-cols-2 gap-2">
               {PROTEIN_ADDS.map(({ label, grams }) => (
                 <button
                   key={label}
                   type="button"
                   onClick={() => handleQuickProtein(grams)}
-                  className="flex-1 rounded-2xl bg-ink/5 py-2 text-xs text-ink transition active:scale-95 hover:bg-ink/10"
+                  className="btn btn-light flex-col gap-0.5 py-2 text-xs"
                 >
                   {label}
-                  <span className="block text-2xs text-ink-muted">
+                  <span className="block font-sans text-2xs font-normal text-ink-muted">
                     +{grams}ג׳
                   </span>
                 </button>
@@ -195,7 +209,7 @@ export default function Nutrition() {
         icon={Droplets}
       >
         <WaterTracker />
-        <div className="space-y-3 border-t border-ink/10 pt-3">
+        <div className="space-y-3 border-t border-ink/15 pt-3">
           <p className="flex items-center gap-2 text-sm font-bold text-ink">
             <Zap className="h-4 w-4 text-moss" aria-hidden />
             משקאות אנרגיה: מונסטר
@@ -233,19 +247,21 @@ export default function Nutrition() {
                 type="button"
                 aria-pressed={done}
                 onClick={() => updateToday({ [field]: !done }, done ? -coins : coins)}
-                className={`flex w-full items-center justify-between gap-3 rounded-2xl px-4 py-3 text-right text-xs transition ${
-                  done ? "bg-bluebell/15 text-bluebell border border-bluebell/40" : "bg-ink/5 text-ink-soft"
-                }`}
+                className="choice flex w-full items-center justify-between gap-3 px-4 py-3 text-right"
               >
                 <span>
                   {label}
-                  <span className="block text-2xs opacity-70">
+                  <span
+                    className={`block text-2xs font-normal ${
+                      done ? "text-surface" : "text-ink-muted"
+                    }`}
+                  >
                     {hint} • <CoinAmount amount={`+${coins}`} />
                   </span>
                 </span>
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border ${
-                    done ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
+                    done ? "border-surface bg-surface text-moss" : "border-ink/25 bg-paper"
                   }`}
                   aria-hidden
                 >

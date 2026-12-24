@@ -153,18 +153,14 @@ export default function SelfCareRoutine() {
   return (
     <div className="space-y-3 text-right text-xs" dir="rtl">
       {/* Period tabs */}
-      <div className="flex gap-1.5 rounded-2xl border border-ink/10 bg-ink/5 p-1">
+      <div className="grid grid-cols-3 gap-2">
         {PERIODS.map((p) => (
           <button
             key={p.id}
             type="button"
             onClick={() => setPeriodId(p.id)}
             aria-pressed={p.id === periodId}
-            className={`flex-1 rounded-xl py-1.5 font-bold transition ${
-              p.id === periodId
-                ? "bg-berry text-paper shadow-md"
-                : "text-ink-muted hover:bg-ink/5"
-            }`}
+            className="choice"
           >
             {p.label}
           </button>
@@ -173,9 +169,9 @@ export default function SelfCareRoutine() {
 
       {/* Progress */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className="text-ink-soft">
-            <strong className="text-ink">
+            <strong dir="ltr" className="tabular-nums text-ink">
               {doneCount} / {list.length}
             </strong>{" "}
             בוצעו • {period.resetNote}
@@ -183,11 +179,9 @@ export default function SelfCareRoutine() {
           <button
             type="button"
             onClick={() => (editing ? finishEditing() : setEditing(true))}
-            className={`flex items-center gap-1 rounded-xl px-2.5 py-1 font-bold transition active:scale-95 ${
-              editing ? "bg-moss text-paper" : "bg-ink/10 text-ink-soft hover:bg-ink/15"
-            }`}
+            className={editing ? "btn" : "btn btn-light"}
           >
-            {editing ? <Check className="h-3.5 w-3.5" /> : <Pencil className="h-3.5 w-3.5" />}
+            {editing ? <Check className="h-4 w-4" /> : <Pencil className="h-4 w-4" />}
             <span>{editing ? "סיום" : "עריכה"}</span>
           </button>
         </div>
@@ -208,7 +202,7 @@ export default function SelfCareRoutine() {
       {/* Tasks */}
       <div className="space-y-1.5">
         {list.length === 0 && (
-          <div className="flex items-start gap-3 rounded-2xl border border-dashed border-ink/15 bg-ink/[0.03] p-4">
+          <div className="flex items-start gap-3 rounded-xl border border-dashed border-ink/15 bg-surface p-4">
             <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
             <div className="space-y-1">
               <p className="text-sm font-semibold text-ink">הרשימה ריקה</p>
@@ -228,15 +222,15 @@ export default function SelfCareRoutine() {
                 maxLength={60}
                 onChange={(e) => renameTask(task.id, e.target.value)}
                 aria-label="שם המשימה"
-                className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-ink/5 px-3 py-2 text-ink focus:border-moss focus:outline-none"
+                className="min-h-11 min-w-0 flex-1 rounded-xl border border-ink/20 bg-surface px-3 py-2 text-ink"
               />
               <button
                 type="button"
                 onClick={() => deleteTask(task.id)}
                 aria-label={`מחיקת ${task.title}`}
-                className="rounded-xl border border-berry/30 bg-berry/10 p-2 text-berry transition hover:bg-berry/20 active:scale-95"
+                className="btn bg-berry px-3"
               >
-                <Trash2 className="h-3.5 w-3.5" />
+                <Trash2 className="h-4 w-4" />
               </button>
             </div>
           ) : (
@@ -245,20 +239,18 @@ export default function SelfCareRoutine() {
               type="button"
               onClick={() => toggleTask(task.id)}
               aria-pressed={isDone}
-              className={`flex w-full items-center justify-between gap-2 rounded-2xl border px-4 py-2.5 text-right transition active:scale-[0.99] ${
-                isDone
-                  ? "border-bluebell/50 bg-bluebell/15 text-bluebell"
-                  : "border-ink/10 bg-ink/5 text-ink hover:bg-ink/[0.08]"
-              }`}
+              className="choice flex w-full items-center justify-between gap-2 px-4 py-2.5 text-right"
             >
-              <span className={`font-semibold ${isDone ? "line-through decoration-bluebell/50" : ""}`}>
+              <span className={`font-semibold ${isDone ? "line-through decoration-surface/70" : ""}`}>
                 {task.title}
               </span>
               <span className="flex shrink-0 items-center gap-2">
-                <span className="text-2xs text-ink-muted"><CoinAmount amount={`+${period.reward}`} /></span>
+                <span className={`text-2xs ${isDone ? "text-surface" : "text-ink-muted"}`}>
+                  <CoinAmount amount={`+${period.reward}`} />
+                </span>
                 <span
                   className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
-                    isDone ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
+                    isDone ? "border-surface bg-surface text-moss" : "border-ink/25 bg-paper"
                   }`}
                 >
                   {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -276,21 +268,21 @@ export default function SelfCareRoutine() {
             maxLength={60}
             onChange={(e) => setDraft(e.target.value)}
             placeholder={`משימה ${period.label}ת חדשה...`}
-            className="min-w-0 flex-1 rounded-xl border border-ink/15 bg-ink/5 px-3 py-2 text-ink placeholder:text-ink-muted/70 focus:border-moss focus:outline-none"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-ink/20 bg-surface px-3 py-2 text-ink placeholder:text-ink-muted"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="flex items-center gap-1 rounded-xl bg-moss px-3 py-2 font-bold text-paper transition active:scale-95 disabled:opacity-40"
+            className="btn"
           >
-            <Plus className="h-3.5 w-3.5" />
+            <Plus className="h-4 w-4" />
             <span>הוספה</span>
           </button>
         </form>
       )}
 
       {bonusMsg ? (
-        <div className="flex items-center gap-1.5 rounded-xl border border-bluebell/40 bg-bluebell/15 p-2 font-bold text-bluebell animate-fade-in">
+        <div className="flex items-center gap-1.5 rounded-xl border border-bluebell/30 bg-bluebell/10 p-2.5 font-bold text-bluebell">
           <Sparkles className="h-4 w-4" />
           <span>{bonusMsg}</span>
         </div>

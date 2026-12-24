@@ -83,7 +83,7 @@ export default function BackupSection() {
         <button
           type="button"
           onClick={handleDownload}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl bg-moss px-3 py-2 font-bold text-paper transition active:scale-95"
+          className="btn flex-1"
         >
           <Download className="h-4 w-4" />
           <span>הורדת גיבוי</span>
@@ -91,7 +91,7 @@ export default function BackupSection() {
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-2xl border border-ink/15 bg-ink/5 px-3 py-2 font-semibold text-ink transition hover:bg-ink/10 active:scale-95"
+          className="btn btn-light flex-1"
         >
           <Upload className="h-4 w-4 text-moss" />
           <span>שחזור מקובץ</span>
@@ -110,7 +110,7 @@ export default function BackupSection() {
         <div
           role="alertdialog"
           aria-label="אישור שחזור"
-          className="space-y-2 rounded-2xl border border-berry/40 bg-berry/10 p-3"
+          className="space-y-2 rounded-xl border border-berry/30 bg-berry/10 p-3"
         >
           <p className="flex items-start gap-1.5 font-bold text-berry">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -127,14 +127,14 @@ export default function BackupSection() {
             <button
               type="button"
               onClick={confirmRestore}
-              className="flex-1 rounded-xl bg-berry py-2 font-bold text-paper active:scale-95"
+              className="btn flex-1 bg-berry"
             >
               כן, לשחזר
             </button>
             <button
               type="button"
               onClick={() => setPending(null)}
-              className="flex-1 rounded-xl bg-ink/10 py-2 font-semibold text-ink active:scale-95"
+              className="btn btn-light flex-1"
             >
               ביטול
             </button>

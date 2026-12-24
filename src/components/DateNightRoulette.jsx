@@ -110,30 +110,30 @@ export default function DateNightRoulette() {
 
       {/* Selected Date Card Display */}
       <div
-        className={`relative overflow-hidden rounded-3xl border p-4 transition-all duration-300 space-y-3 ${
+        className={`relative overflow-hidden rounded-2xl border p-4 space-y-3 ${
           isSpinning
-            ? "border-berry/60 bg-berry/10 scale-95 blur-[0.5px]"
-            : "border-bluebell/50 bg-ink/5 shadow-xl"
+            ? "border-berry/50 bg-berry/10"
+            : "border-ink/15 bg-surface"
         }`}
       >
         <div className="flex items-start justify-between">
-          <span className="rounded-full bg-ink/10 px-2.5 py-0.5 text-2xs font-bold text-bluebell">
+          <span className="rounded-full bg-bluebell/10 px-2.5 py-0.5 text-2xs font-bold text-bluebell">
             {selectedDate.category}
           </span>
           <span className="text-xl">✨</span>
         </div>
 
         <div className="space-y-1">
-          <h3 className="font-extrabold text-ink text-base">
+          <h3 className="font-display text-base font-extrabold text-ink">
             {selectedDate.title}
           </h3>
-          <p className="text-xs text-ink-soft leading-relaxed">
+          <p className="text-xs leading-relaxed text-ink-soft">
             {selectedDate.desc}
           </p>
         </div>
 
         {/* Picky Eater & Spine-Safe Tags */}
-        <div className="space-y-1.5 pt-1 border-t border-ink/10 text-xs">
+        <div className="space-y-1.5 border-t border-ink/15 pt-2 text-xs">
           <div className="flex items-center gap-1.5 text-honey">
             <UtensilsCrossed className="h-3.5 w-3.5 shrink-0" />
             <span className="text-2xs">
@@ -155,11 +155,7 @@ export default function DateNightRoulette() {
         type="button"
         disabled={isSpinning}
         onClick={handleSpinRoulette}
-        className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold transition-all active:scale-95 shadow-lg ${
-          isSpinning
-            ? "bg-berry text-paper shadow-berry/30 animate-pulse"
-            : "bg-moss text-paper shadow-moss/30 hover:opacity-95"
-        }`}
+        className="btn w-full"
       >
         <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} />
         <span>

@@ -40,12 +40,12 @@ export default function MonsterTracker() {
                 <span
                   key={i}
                   className={`relative h-7 w-4 overflow-hidden rounded-md border ${
-                    i >= MONSTER_LIMIT ? "border-berry" : "border-ink/20"
-                  } bg-ink/5`}
+                    i >= MONSTER_LIMIT ? "border-berry" : "border-ink/25"
+                  } bg-surface`}
                 >
                   <span
                     className={`absolute inset-x-0 bottom-0 ${
-                      i >= MONSTER_LIMIT ? "bg-berry" : "bg-lime-400/70"
+                      i >= MONSTER_LIMIT ? "bg-berry" : "bg-moss"
                     }`}
                     style={{ height: `${fill * 100}%` }}
                   />
@@ -65,21 +65,23 @@ export default function MonsterTracker() {
               type="button"
               aria-pressed={today.monster === size}
               onClick={() => set(size)}
-              className={`rounded-2xl py-2.5 text-xs font-bold transition active:scale-95 ${
-                today.monster === size
-                  ? "bg-moss text-paper shadow-lg shadow-moss/30"
-                  : "bg-ink/5 text-ink-soft hover:bg-ink/10"
-              }`}
+              className="choice flex-col gap-0.5 py-2.5"
             >
               {label}
-              <span className="block text-2xs font-normal opacity-80">{hint}</span>
+              <span
+                className={`block text-2xs font-normal ${
+                  today.monster === size ? "text-surface" : "text-ink-muted"
+                }`}
+              >
+                {hint}
+              </span>
             </button>
           ))}
         </div>
       </div>
 
       {monster > MONSTER_LIMIT && (
-        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
+        <p className="flex items-start gap-2 rounded-xl border border-berry/30 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           עברת השבוע את {MONSTER_LIMIT} הפחיות. בפעם הבאה אפשר לנסות סודה קרה עם
           לימון ונענע.
@@ -87,7 +89,7 @@ export default function MonsterTracker() {
       )}
 
       {late && (
-        <p className="flex items-start gap-2 rounded-2xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
+        <p className="flex items-start gap-2 rounded-xl border border-moss/30 bg-moss/10 p-3 text-xs text-moss">
           <Moon className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           קפאין אחרי הצהריים פוגע בשינה ומעלה קורטיזול. בפעם הבאה עדיף לשתות עד
           השעה {LATE_HOUR}:00.
@@ -95,7 +97,7 @@ export default function MonsterTracker() {
       )}
 
       {isClash(today) && (
-        <p className="flex items-start gap-2 rounded-2xl border border-berry/40 bg-berry/10 p-3 text-xs text-berry">
+        <p className="flex items-start gap-2 rounded-xl border border-berry/30 bg-berry/10 p-3 text-xs text-berry">
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           הערב סומן גם {SNACK_BY_ID[today.snack].label}. בערבי מונסטר עדיף במבה
           קלאסית, דובונים או נשנוש ביתי.

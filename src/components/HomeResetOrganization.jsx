@@ -287,8 +287,11 @@ export default function HomeResetOrganization() {
           </div>
         </div>
 
-        <span className="rounded-full bg-moss/15 border border-moss/30 px-2.5 py-0.5 text-2xs font-bold text-moss">
-          {completedCount} / {visibleTasks.length} בוצעו
+        <span className="rounded-full border border-moss/30 bg-moss/10 px-2.5 py-0.5 text-2xs font-bold text-moss">
+          <span dir="ltr" className="tabular-nums">
+            {completedCount} / {visibleTasks.length}
+          </span>{" "}
+          בוצעו
         </span>
       </div>
 
@@ -297,10 +300,10 @@ export default function HomeResetOrganization() {
         type="button"
         onClick={handleSpinFlowerRoulette}
         disabled={isSpinning}
-        className="w-full flex items-center justify-center gap-2 rounded-2xl border border-moss/35 bg-moss/15 px-4 py-2.5 text-xs font-bold text-ink shadow-sm transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70"
+        className="btn w-full"
       >
         <Flower2
-          className={`h-4 w-4 text-berry ${isSpinning ? "animate-spin" : ""}`}
+          className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`}
         />
         <span>
           {isSpinning
@@ -310,7 +313,7 @@ export default function HomeResetOrganization() {
       </button>
 
       {/* Checklist items (3 daily tasks) */}
-      <div className="space-y-2">
+      <div className="divide-y divide-ink/15">
         {visibleTasks.map((task) => {
           const isDone = !!homeResetTasks[task.id];
           const Icon = task.icon;
@@ -318,35 +321,37 @@ export default function HomeResetOrganization() {
           return (
             <div
               key={task.id}
-              className={`flex items-start justify-between gap-2 rounded-2xl border p-4 transition-all ${
-                isDone
-                  ? "bg-bluebell/15 border-bluebell/50 text-bluebell"
-                  : "bg-ink/5 border-ink/10 text-ink hover:bg-ink/[0.08]"
-              }`}
+              className="flex items-center justify-between gap-2 py-3 first:pt-0"
             >
               <button
                 type="button"
                 onClick={() => handleToggleTask(task.id)}
-                className="flex flex-1 items-start gap-3 text-right active:scale-[0.99]"
+                className="flex min-h-11 flex-1 items-start gap-3 text-right"
               >
                 <div
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border mt-0.5 transition ${
+                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border transition ${
                     isDone
-                      ? "bg-bluebell text-paper border-bluebell shadow-md shadow-bluebell/20"
-                      : "bg-ink/10 border-ink/15 " + task.color
+                      ? "border-moss bg-moss text-surface"
+                      : "border-ink/15 bg-surface " + task.color
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <span className="font-bold text-xs block">{task.title}</span>
-                  <p className="text-2xs text-ink-soft mt-0.5 leading-snug">
+                  <span
+                    className={`block text-xs font-bold ${
+                      isDone ? "text-moss" : "text-ink"
+                    }`}
+                  >
+                    {task.title}
+                  </span>
+                  <p className="mt-0.5 text-2xs leading-snug text-ink-soft">
                     {task.desc}
                   </p>
                 </div>
               </button>
 
-              <div className="flex items-center gap-2 shrink-0 mt-1">
+              <div className="flex shrink-0 items-center gap-1">
                 {!isDone && (
                   <button
                     type="button"
@@ -354,22 +359,26 @@ export default function HomeResetOrganization() {
                     disabled={isSpinning}
                     title="החלף משימה זו"
                     aria-label={`החלף את ${task.title}`}
-                    className="flex h-6 w-6 items-center justify-center rounded-lg border border-berry/30 bg-berry/10 text-berry hover:bg-berry/20 transition active:scale-95"
+                    className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-ink/15 bg-surface text-berry transition hover:bg-berry/10"
                   >
-                    <Flower2 className="h-3.5 w-3.5" />
+                    <Flower2 className="h-4 w-4" />
                   </button>
                 )}
                 <button
                   type="button"
                   onClick={() => handleToggleTask(task.id)}
                   aria-label={isDone ? "בטל סימון" : "סמן כבוצע"}
-                  className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
-                    isDone
-                      ? "bg-bluebell text-paper border-bluebell"
-                      : "border-ink/20 bg-ink/5"
-                  }`}
+                  className="inline-flex min-h-11 min-w-11 items-center justify-center"
                 >
-                  {isDone && <Check className="h-3.5 w-3.5 stroke-[3]" />}
+                  <span
+                    className={`flex h-6 w-6 items-center justify-center rounded-lg border ${
+                      isDone
+                        ? "border-moss bg-moss text-surface"
+                        : "border-ink/25 bg-surface"
+                    }`}
+                  >
+                    {isDone && <Check className="h-4 w-4 stroke-[3]" />}
+                  </span>
                 </button>
               </div>
             </div>
@@ -378,8 +387,8 @@ export default function HomeResetOrganization() {
       </div>
 
       {/* Rewards Status & Unlocked Furniture */}
-      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 space-y-3 text-xs">
-        <div className="flex items-center justify-between text-ink font-semibold">
+      <div className="space-y-2 border-t border-ink/15 pt-3 text-xs">
+        <div className="flex items-center justify-between font-semibold text-ink">
           <div className="flex items-center gap-1.5 text-ink-soft">
             <Gift className="h-4 w-4 text-moss" />
             <span>פרס חדר הריפוי הוירטואלי:</span>
@@ -394,7 +403,7 @@ export default function HomeResetOrganization() {
         </p>
 
         {isAllCompleted && (
-          <div className="flex items-center justify-between rounded-xl bg-bluebell/15 border border-bluebell/40 p-2 text-bluebell font-bold text-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-bluebell/30 bg-bluebell/10 px-3 py-1 text-2xs font-bold text-bluebell">
             <span className="flex items-center gap-1">
               <CheckCircle2 className="h-4 w-4" />
               <span>כל משימות הבית הושלמו לשבוע זה! ✨ <CoinAmount amount="+15" /></span>
@@ -402,7 +411,7 @@ export default function HomeResetOrganization() {
             <button
               type="button"
               onClick={handleResetChecklist}
-              className="text-2xs text-ink-muted hover:underline"
+              className="inline-flex min-h-11 items-center px-1 text-2xs font-semibold text-ink-soft hover:underline"
             >
               איפוס לשבוע הבא
             </button>
@@ -412,7 +421,7 @@ export default function HomeResetOrganization() {
 
       {/* Celebration Banner if unlocked furniture */}
       {justUnlocked && (
-        <div className="rounded-2xl border border-bluebell/40 bg-bluebell/15 p-4 text-xs text-bluebell text-center space-y-1 animate-fade-in shadow-lg">
+        <div className="space-y-1 rounded-xl border border-bluebell/30 bg-bluebell/10 p-4 text-center text-xs text-bluebell">
           <span className="font-extrabold text-sm block">
             🎉 רהיט חדש נפתח לחדר הריפוי: {justUnlocked.name}!
           </span>

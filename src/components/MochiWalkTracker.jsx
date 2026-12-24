@@ -93,9 +93,9 @@ export default function MochiWalkTracker() {
   return (
     <div className="space-y-4 text-right" dir="rtl">
       {/* Upper Status & Treats Balance */}
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="text-3xl animate-bounce">🐶</span>
+          <span className="text-3xl">🐶</span>
           <div>
             <h4 className="font-bold text-sm text-ink">
               טיולי שטח עם מוצ׳י בחיפה
@@ -106,7 +106,7 @@ export default function MochiWalkTracker() {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-2xl bg-honey/20 border border-honey/30 px-3 py-1.5 text-xs font-bold text-honey shadow-sm">
+        <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-honey/30 bg-honey/15 px-3 py-1 text-xs font-bold text-honey">
           <Bone className="h-4 w-4" />
           <span>{dogTreats} חטיפי כלבים</span>
         </div>
@@ -123,18 +123,23 @@ export default function MochiWalkTracker() {
               key={loc.id}
               type="button"
               disabled={isWalking}
+              aria-pressed={selectedLocation === loc.id}
               onClick={() => setSelectedLocation(loc.id)}
-              className={`rounded-2xl p-3 text-right border transition active:scale-95 text-xs ${
-                selectedLocation === loc.id
-                  ? "bg-bluebell/20 border-bluebell text-bluebell font-bold shadow-md shadow-bluebell/20"
-                  : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
-              }`}
+              className="choice flex-col items-start justify-start p-3 text-right"
             >
               <div className="flex items-center gap-1.5">
-                <MapPin className="h-3.5 w-3.5 text-berry shrink-0" />
+                <MapPin
+                  className={`h-3.5 w-3.5 shrink-0 ${
+                    selectedLocation === loc.id ? "text-surface" : "text-berry"
+                  }`}
+                />
                 <span className="font-bold truncate">{loc.name}</span>
               </div>
-              <span className="text-2xs text-ink-muted block mt-1 opacity-80 leading-tight">
+              <span
+                className={`mt-1 block text-2xs font-normal leading-tight ${
+                  selectedLocation === loc.id ? "text-surface" : "text-ink-muted"
+                }`}
+              >
                 {loc.desc}
               </span>
             </button>
@@ -143,13 +148,13 @@ export default function MochiWalkTracker() {
       </div>
 
       {/* Active Walk Timer & Controls */}
-      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 text-center space-y-3">
+      <div className="space-y-3 border-t border-ink/15 pt-3 text-center">
         {isWalking ? (
           <div className="space-y-1">
-            <span className="text-2xs text-bluebell font-semibold animate-pulse block">
+            <span className="block text-2xs font-semibold text-bluebell">
               🐾 מוצ׳י ואת בטיול כעת...
             </span>
-            <div className="text-3xl font-mono font-extrabold text-ink tracking-wider">
+            <div dir="ltr" className="font-mono text-3xl font-extrabold tracking-wider tabular-nums text-ink">
               {formatTimer(walkSeconds)}
             </div>
             <span className="text-2xs text-ink-muted">
@@ -172,11 +177,7 @@ export default function MochiWalkTracker() {
         <button
           type="button"
           onClick={handleToggleWalk}
-          className={`w-full flex items-center justify-center gap-2 rounded-2xl py-3 text-xs font-bold transition active:scale-95 shadow-lg ${
-            isWalking
-              ? "bg-berry text-paper shadow-berry/25 hover:bg-berry/90"
-              : "bg-moss text-paper shadow-moss/25 hover:bg-moss/90"
-          }`}
+          className={isWalking ? "btn w-full bg-berry" : "btn w-full"}
         >
           {isWalking ? (
             <>
@@ -193,28 +194,25 @@ export default function MochiWalkTracker() {
       </div>
 
       {/* Post-walk Health Checklist for Mochi */}
-      <div className="rounded-2xl border border-ink/10 bg-ink/5 p-4 space-y-2">
-        <span className="text-xs font-bold text-ink block">
+      <div className="space-y-2 border-t border-ink/15 pt-3">
+        <span className="block text-xs font-bold text-ink">
           שגרת בריאות לאחר הטיול:
         </span>
         <button
           type="button"
+          aria-pressed={probioticChecked}
           onClick={() => setProbioticChecked(!probioticChecked)}
-          className={`w-full flex items-center justify-between rounded-xl p-3 text-xs transition border ${
-            probioticChecked
-              ? "bg-bluebell/15 border-bluebell text-bluebell"
-              : "bg-ink/5 border-ink/10 text-ink-soft hover:bg-ink/10"
-          }`}
+          className="choice flex w-full items-center justify-between gap-2 p-3 text-right"
         >
           <div className="flex items-center gap-2">
             <span className="text-base">💊🐟</span>
             <span>נתתי למוצ׳י פרוביוטיקה ושמן סלמון (+בונוס חטיף כלבים)</span>
           </div>
           <div
-            className={`flex h-5 w-5 items-center justify-center rounded-lg border ${
+            className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-lg border ${
               probioticChecked
-                ? "bg-bluebell text-paper border-bluebell"
-                : "border-ink/20 bg-ink/5"
+                ? "border-surface bg-surface text-moss"
+                : "border-ink/25 bg-paper"
             }`}
           >
             {probioticChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
@@ -224,7 +222,7 @@ export default function MochiWalkTracker() {
 
       {/* Feedback Alert */}
       {walkSuccessMessage && (
-        <div className="rounded-2xl border border-bluebell/40 bg-bluebell/15 p-3 text-xs text-bluebell font-bold text-center animate-fade-in flex items-center justify-center gap-1.5">
+        <div className="flex items-center justify-center gap-1.5 rounded-xl border border-bluebell/30 bg-bluebell/10 p-3 text-center text-xs font-bold text-bluebell">
           <Sparkles className="h-4 w-4" />
           <span>{walkSuccessMessage}</span>
         </div>

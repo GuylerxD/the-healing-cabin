@@ -81,11 +81,11 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
     <div className="space-y-3">
       {/* Haven Bubble: Low Mood Support (שפוף 🌧️) */}
       {showMoodHaven && (
-        <section className="space-y-3 rounded-3xl border border-moss/50 bg-surface p-5 shadow-2xl backdrop-blur-xl">
+        <section className="space-y-3 rounded-2xl border border-ink/15 bg-surface p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Sparkles className="h-5 w-5 text-berry animate-pulse" />
-              <h3 className="text-base font-bold text-berry">
+              <Sparkles className="h-5 w-5 text-berry" />
+              <h3 className="font-display text-base font-bold text-berry">
                 בקתת הרוגע והנפש שלך 💜
               </h3>
             </div>
@@ -97,7 +97,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
           </p>
 
           {/* Sub tabs inside Mood Bubble */}
-          <div className="flex gap-1.5 rounded-2xl bg-ink/5 p-1 border border-ink/10">
+          <div className="grid grid-cols-3 gap-2">
             {[
               { id: "diffuser", label: "מכשיר אדים 🌿" },
               { id: "audio", label: "מוזיקה מרגיעה 🎧" },
@@ -105,12 +105,10 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
             ].map((tab) => (
               <button
                 key={tab.id}
+                type="button"
+                aria-pressed={moodTab === tab.id}
                 onClick={() => setMoodTab(tab.id)}
-                className={`flex-1 rounded-xl py-1.5 text-xs font-bold transition ${
-                  moodTab === tab.id
-                    ? "bg-moss text-paper shadow-md"
-                    : "text-ink-muted hover:text-ink"
-                }`}
+                className="choice px-2 text-2xs"
               >
                 {tab.label}
               </button>
@@ -119,12 +117,12 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
           {/* View 1: Diffuser & Essential Oils */}
           {moodTab === "diffuser" && (
-            <div className="space-y-2 rounded-2xl bg-ink/5 p-4 border border-ink/10">
-              <div className="flex items-center gap-2 font-bold text-xs text-bluebell">
+            <div className="space-y-2 border-t border-ink/15 pt-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-bluebell">
                 <Flame className="h-4 w-4" />
                 <span>הדלקת מכשיר אדים ושמנים אתריים מומלצים:</span>
               </div>
-              <ul className="space-y-1.5 text-xs text-ink pr-1">
+              <ul className="space-y-1.5 pr-1 text-xs text-ink">
                 <li className="flex items-start gap-1.5">
                   <span>🌸</span>
                   <span>
@@ -151,9 +149,9 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                 <button
                   disabled={today.diffuserOn}
                   onClick={() => updateToday({ diffuserOn: true }, 2)}
-                  className="flex items-center gap-1.5 rounded-xl bg-moss px-3 py-1.5 text-xs font-bold text-paper disabled:opacity-50 transition active:scale-95"
+                  className="btn text-xs"
                 >
-                  <Check className="h-3.5 w-3.5" />
+                  <Check className="h-4 w-4" />
                   {today.diffuserOn
                     ? "הדלקתי אדים (+2 מטבעות)"
                     : "הדלקתי את המכשיר (+2 מטבעות)"}
@@ -164,8 +162,8 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
           {/* View 2: Audio & Calming Sounds */}
           {moodTab === "audio" && (
-            <div className="space-y-2 rounded-2xl bg-ink/5 p-4 border border-ink/10">
-              <div className="flex items-center gap-2 font-bold text-xs text-berry">
+            <div className="space-y-2 border-t border-ink/15 pt-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-berry">
                 <Headphones className="h-4 w-4" />
                 <span>מוזיקה וצלילים להורדת עומס רגשי:</span>
               </div>
@@ -174,19 +172,19 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                   href="https://www.youtube.com/results?search_query=cozy+lofi+rain+cabin+chill"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl bg-ink/10 px-3 py-2 text-xs text-ink hover:bg-ink/15 transition"
+                  className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>☕ מוזיקת Lo-Fi בבקתה חמימה וגשם</span>
-                  <Play className="h-3.5 w-3.5 text-berry" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-berry" />
                 </a>
                 <a
                   href="https://www.youtube.com/results?search_query=528hz+release+anxiety+healing+frequency"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl bg-ink/10 px-3 py-2 text-xs text-ink hover:bg-ink/15 transition"
+                  className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>✨ תדר 528Hz לשחרור מתח והרגעת הגוף</span>
-                  <Play className="h-3.5 w-3.5 text-bluebell" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-bluebell" />
                 </a>
               </div>
             </div>
@@ -194,8 +192,8 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
           {/* View 3: Mindfulness & Guided Imagery */}
           {moodTab === "mindfulness" && (
-            <div className="space-y-2 rounded-2xl bg-ink/5 p-4 border border-ink/10">
-              <div className="flex items-center gap-2 font-bold text-xs text-moss">
+            <div className="space-y-2 border-t border-ink/15 pt-3">
+              <div className="flex items-center gap-2 text-xs font-bold text-moss">
                 <Volume2 className="h-4 w-4" />
                 <span>דמיון מודרך וקרקוע מהיר:</span>
               </div>
@@ -204,19 +202,19 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                   href="https://www.youtube.com/results?search_query=%D7%93%D7%9E%D7%99%D7%95%D7%9F+%D7%9E%D7%95%D7%93%D7%A8%D7%9A+%D7%9C%D7%94%D7%A8%D7%92%D7%A2%D7%94+%D7%A7%D7%A6%D7%A8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl bg-ink/10 px-3 py-2 text-xs text-ink hover:bg-ink/15 transition"
+                  className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>🌸 דמיון מודרך קצר להרפיית מתח</span>
-                  <Play className="h-3.5 w-3.5 text-moss" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-moss" />
                 </a>
                 <a
                   href="https://www.youtube.com/results?search_query=%D7%9E%D7%99%D7%99%D7%A0%D7%93%D7%A4%D7%55%D7%9C%D7%A0%D7%A1+%D7%9C%D7%A9%D7%97%D7%A8%D7%95%D7%A8+%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%AA"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl bg-ink/10 px-3 py-2 text-xs text-ink hover:bg-ink/15 transition"
+                  className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>🍃 תרגול מיינדפולנס ושחרור מחשבות מעיקות</span>
-                  <Play className="h-3.5 w-3.5 text-bluebell" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-bluebell" />
                 </a>
               </div>
             </div>
@@ -226,11 +224,11 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
       {/* Bubble 1: PCOS Bloating & Insulin Sensitivity (Only on tracking tab) */}
       {showBloat && (
-        <section className="space-y-2 rounded-3xl border border-berry/40 bg-berry/10 p-4 backdrop-blur-md">
+        <section className="space-y-2 rounded-2xl border border-berry/30 bg-surface p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Coffee className="h-5 w-5 text-berry" />
-              <h3 className="text-base font-bold text-berry">
+              <h3 className="font-display text-base font-bold text-berry">
                 הקלה על נפיחות ועומס ל-PCOS 🍵
               </h3>
             </div>
@@ -251,7 +249,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
               onClick={() => {
                 updateToday({ teaLogged: true }, 2);
               }}
-              className="flex items-center gap-1.5 rounded-xl bg-moss px-3 py-1.5 text-xs font-bold text-paper disabled:opacity-50 transition active:scale-95"
+              className="btn text-xs"
             >
               {today.teaLogged
                 ? "נשתתה חליטה (+2 מטבעות)"
@@ -263,10 +261,10 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
       {/* Bubble 2: Low Energy Permission to Rest (Only on tracking tab) */}
       {showLowEnergy && (
-        <section className="space-y-2 rounded-3xl border border-moss/50 bg-moss/15 p-4 backdrop-blur-md">
+        <section className="space-y-2 rounded-2xl border border-moss/30 bg-surface p-4">
           <div className="flex items-center gap-2">
-            <BatteryCharging className="h-5 w-5 text-moss animate-pulse" />
-            <h3 className="text-base font-bold text-moss">
+            <BatteryCharging className="h-5 w-5 text-moss" />
+            <h3 className="font-display text-base font-bold text-moss">
               היתר רשמי להוריד הילוך 🛋️
             </h3>
           </div>
@@ -277,7 +275,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
           <div className="flex justify-end pt-1">
             <button
               onClick={() => onNavigateTab("cabin")}
-              className="rounded-xl bg-moss px-3 py-1.5 text-xs font-bold text-paper transition active:scale-95"
+              className="btn text-xs"
             >
               מעבר להתאוששות פעילה בחדר 🐾
             </button>
@@ -287,22 +285,22 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
       {/* Bubble 3: Asthma & 4-7-8 Breathing Circle */}
       {showAsthma && (
-        <section className="space-y-3 rounded-3xl border border-bluebell/40 bg-bluebell/10 p-4 backdrop-blur-md">
-          <div className="flex items-center justify-between">
+        <section className="space-y-3 rounded-2xl border border-bluebell/30 bg-surface p-4">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <Wind className="h-5 w-5 text-bluebell" />
-              <h3 className="text-base font-bold text-bluebell">
+              <h3 className="font-display text-base font-bold text-bluebell">
                 פריקת סטרס נשימתי ואסתמה 🫁
               </h3>
             </div>
             <button
               onClick={() => setBreathingActive(!breathingActive)}
-              className="flex items-center gap-1 rounded-xl bg-moss px-2.5 py-1 text-xs font-bold text-paper"
+              className={breathingActive ? "btn bg-berry text-xs" : "btn text-xs"}
             >
               {breathingActive ? (
-                <Square className="h-3 w-3" />
+                <Square className="h-3.5 w-3.5" />
               ) : (
-                <Play className="h-3 w-3" />
+                <Play className="h-3.5 w-3.5" />
               )}
               {breathingActive ? "סיום" : "נשימת 4-7-8"}
             </button>
@@ -312,9 +310,9 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
             עומס בנשיפת שפתיים צרות.
           </p>
           {breathingActive && (
-            <div className="space-y-1 rounded-2xl border border-ink/10 bg-ink/10 p-3 text-center">
+            <div className="space-y-1 border-t border-ink/15 pt-3 text-center">
               <div className="text-xs font-bold text-bluebell">{breathPhase}</div>
-              <div className="font-mono text-2xl font-bold text-ink">
+              <div className="font-mono text-2xl font-bold tabular-nums text-ink">
                 {breathCount}
               </div>
             </div>
@@ -324,11 +322,11 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
 
       {/* Bubble 4: Glucose / PCOS Walk & Balance (Only on Nutrition) */}
       {showGlucose && (
-        <section className="space-y-2 rounded-3xl border border-ink/15 bg-ink/5 p-4 backdrop-blur-md">
+        <section className="space-y-2 rounded-2xl border border-ink/15 bg-surface p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Footprints className="h-5 w-5 text-bluebell" />
-              <h3 className="text-base font-bold text-bluebell">
+              <h3 className="font-display text-base font-bold text-bluebell">
                 איזון סוכר ל-PCOS אחרי ארוחה 🥗
               </h3>
             </div>
@@ -346,9 +344,9 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
               onClick={() => {
                 updateToday({ pcosWalk: true }, 2);
               }}
-              className="flex items-center gap-1.5 rounded-xl bg-ink/10 px-3 py-1.5 text-xs font-bold text-ink hover:bg-ink/20 disabled:opacity-50 transition"
+              className="btn btn-light text-xs"
             >
-              <Check className="h-3.5 w-3.5 text-bluebell" />
+              <Check className="h-4 w-4 text-bluebell" />
               {today.pcosWalk
                 ? "הליכה קלה סומנה (+2 מטבעות)"
                 : "עשיתי סיבוב קל (+2 מטבעות)"}

@@ -12,16 +12,14 @@ function Item({ id, label, doneLabel, prep }) {
       onClick={() =>
         setCabin((s) => ({ ...s, doctorPrep: { ...s.doctorPrep, [id]: !done } }))
       }
-      className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2 text-right text-xs transition ${
-        done ? "bg-bluebell/10 text-bluebell" : "bg-ink/5 text-ink hover:bg-ink/10"
-      }`}
+      className="choice flex w-full items-center justify-between gap-2 px-3 py-2 text-right"
     >
-      <span className={done ? "line-through decoration-bluebell/50" : ""}>{label}</span>
+      <span className={done ? "line-through decoration-surface/70" : ""}>{label}</span>
       <span className="flex shrink-0 items-center gap-1.5 text-2xs">
         {done && doneLabel}
         <span
           className={`flex h-5 w-5 items-center justify-center rounded-md border ${
-            done ? "border-bluebell bg-bluebell text-paper" : "border-ink/20 bg-ink/5"
+            done ? "border-surface bg-surface text-moss" : "border-ink/25 bg-paper"
           }`}
           aria-hidden
         >
@@ -98,28 +96,26 @@ export default function DoctorPrep() {
           value={doctorNotes}
           onChange={(e) => setCabin((s) => ({ ...s, doctorNotes: e.target.value }))}
           placeholder="תשובות, תוצאות, המלצות..."
-          className="w-full resize-y rounded-2xl bg-ink/10 px-3 py-2 text-xs text-ink placeholder:text-ink-muted"
+          className="w-full resize-y rounded-xl border border-ink/20 bg-surface px-3 py-2 text-xs text-ink placeholder:text-ink-muted"
         />
       </label>
 
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <button
           type="button"
           onClick={share}
-          className="flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-moss/20 px-3 py-2 text-xs font-bold text-moss transition hover:bg-moss/30 active:scale-95"
+          className="btn flex-1"
         >
-          <Share2 className="h-3.5 w-3.5" aria-hidden />
+          <Share2 className="h-4 w-4" aria-hidden />
           שיתוף מה שנשאר
         </button>
         <button
           type="button"
           onClick={reset}
           disabled={prepDoneCount(prep) === 0}
-          className={`flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition active:scale-95 disabled:opacity-40 ${
-            confirmReset ? "bg-berry/20 text-berry" : "bg-ink/5 text-ink-soft hover:bg-ink/10"
-          }`}
+          className={confirmReset ? "btn bg-berry" : "btn btn-light"}
         >
-          <RotateCcw className="h-3.5 w-3.5" aria-hidden />
+          <RotateCcw className="h-4 w-4" aria-hidden />
           {confirmReset ? "לחצי שוב לאיפוס" : "איפוס לפגישה הבאה"}
         </button>
       </div>
