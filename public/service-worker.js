@@ -2,7 +2,7 @@
 // My Recipes shares this origin (guylerxd.github.io) and the Cache Storage with us,
 // so only caches with our own prefix may be cleaned up.
 const CACHE_PREFIX = "healing-cabin-";
-const CACHE_NAME = `${CACHE_PREFIX}v7`;
+const CACHE_NAME = `${CACHE_PREFIX}v8`;
 const APP_URL = "/the-healing-cabin/";
 const SNOOZE_MS = 10 * 60 * 1000;
 const DEFAULT_PILL_TITLE = "תזכורת גלולת זואלי 💊";

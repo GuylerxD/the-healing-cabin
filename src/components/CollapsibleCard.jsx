@@ -32,7 +32,7 @@ export default function CollapsibleCard({
   return (
     <section
       id={id}
-      className="scroll-mt-16 border-b border-ink/15 text-right"
+      className="scroll-mt-16 border-b border-line text-right"
       dir="rtl"
     >
       <button
@@ -46,7 +46,7 @@ export default function CollapsibleCard({
             <Icon className="mt-0.5 h-5 w-5 shrink-0 text-moss" aria-hidden />
           )}
           <div className="min-w-0">
-            <h2 className="font-display text-base font-bold leading-snug text-ink">
+            <h2 className="font-display text-base leading-snug text-ink">
               {title}
             </h2>
             {badge && (

@@ -125,15 +125,17 @@ export default function MochiWalkTracker() {
               disabled={isWalking}
               aria-pressed={selectedLocation === loc.id}
               onClick={() => setSelectedLocation(loc.id)}
-              className="choice flex-col items-start justify-start p-3 text-right"
+              className="choice min-w-0 flex-col items-start justify-start p-3 text-right"
             >
-              <div className="flex items-center gap-1.5">
+              <div className="flex w-full min-w-0 items-start gap-1.5">
                 <MapPin
-                  className={`h-3.5 w-3.5 shrink-0 ${
+                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
                     selectedLocation === loc.id ? "text-surface" : "text-berry"
                   }`}
                 />
-                <span className="font-bold truncate">{loc.name}</span>
+                <span className="min-w-0 flex-1 break-words font-bold leading-snug">
+                  {loc.name}
+                </span>
               </div>
               <span
                 className={`mt-1 block text-2xs font-normal leading-tight ${

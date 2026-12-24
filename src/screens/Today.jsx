@@ -84,7 +84,7 @@ function BottleIcon({ filled }) {
   );
 }
 
-export default function Today({ onNavigate, now = new Date() }) {
+export default function Today({ onNavigate, now }) {
   const cabin = useCabin();
   const today = useToday();
   const tk = todayKey();
@@ -159,21 +159,21 @@ export default function Today({ onNavigate, now = new Date() }) {
 
   return (
     <div className="space-y-4 text-right" dir="rtl">
-      {/* Edge-to-edge watercolor scene melting into the paper */}
-      <div className="-mx-3 -mt-3 overflow-hidden">
+      {/* Framed 16:9 scene */}
+      <div className="pic-frame overflow-hidden">
         <img
-          src={`${import.meta.env.BASE_URL}art/forest-scene.jpg`}
-          alt="ציור בצבעי מים של מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד, מטיילת לבדה בשביל יער מואר"
+          src={`${import.meta.env.BASE_URL}art/scene.jpg`}
+          alt="מוצ׳י וצ׳ארלי יחד"
           width={1200}
           height={675}
-          className="forest-scene-mask block h-[190px] w-full object-cover object-[center_60%]"
+          className="block aspect-video w-full rounded-[15px] object-cover"
         />
       </div>
 
       {/* The single next step */}
       <section
         aria-labelledby="today-next-step"
-        className="space-y-2 border-b border-ink/15 pb-4"
+        className="space-y-2 border-b border-line pb-4"
       >
         {nextStep ? (
           <>
@@ -182,7 +182,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             </span>
             <h2
               id="today-next-step"
-              className="font-display text-2xl font-bold leading-tight text-ink"
+              className="font-display text-2xl leading-tight text-ink"
             >
               {nextStep.title}
             </h2>
@@ -202,7 +202,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             <div>
               <h2
                 id="today-next-step"
-                className="font-display text-2xl font-bold leading-tight text-ink"
+                className="font-display text-2xl leading-tight text-ink"
               >
                 סיימת להיום
               </h2>
@@ -219,7 +219,7 @@ export default function Today({ onNavigate, now = new Date() }) {
       <SmartBubbles onNavigateTab={onNavigate} activeTab="today" />
 
       {/* Live journal rows */}
-      <div className="divide-y divide-ink/15">
+      <div className="divide-y divide-line">
         {/* Water row with 3 bottles and one-tap add */}
         <section className="space-y-2.5 py-3.5" aria-labelledby="today-water">
           <button
@@ -229,7 +229,7 @@ export default function Today({ onNavigate, now = new Date() }) {
           >
             <h3
               id="today-water"
-              className="inline-flex items-center gap-2 font-display text-base font-bold text-ink"
+              className="inline-flex items-center gap-2 font-display text-base text-ink"
             >
               <span>מים</span>
               {waterDone && <DoneSprig />}
@@ -276,7 +276,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             className="flex min-h-11 w-full items-center justify-between gap-3 py-1.5 text-right"
           >
             <div className="min-w-0">
-              <h3 className="font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base text-ink">
                 אימון היום
               </h3>
               <p className="text-xs text-ink-muted">
@@ -308,7 +308,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             className="flex min-h-11 w-full items-center justify-between gap-3 py-1.5 text-right"
           >
             <div className="min-w-0">
-              <h3 className="font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base text-ink">
                 הליכה עם מוצ׳י
               </h3>
               <p className="text-xs text-ink-muted">
@@ -335,7 +335,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             onClick={() => onNavigate("nutrition", "nutrition-reflux")}
             className="flex min-h-11 w-full items-center justify-between gap-3 py-1.5 text-right"
           >
-            <h3 className="font-display text-base font-bold text-ink">
+            <h3 className="font-display text-base text-ink">
               שגרת ערב
             </h3>
             <span className="inline-flex items-center gap-2 text-xs text-ink-muted">
@@ -358,7 +358,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             onClick={() => onNavigate("nutrition", "nutrition-protein-bar")}
             className="flex min-h-11 w-full items-center justify-between gap-3 py-1.5 text-right"
           >
-            <h3 className="font-display text-base font-bold text-ink">חלבון</h3>
+            <h3 className="font-display text-base text-ink">חלבון</h3>
             <span className="inline-flex items-center gap-2 text-xs text-ink-muted">
               <span dir="ltr" className="tabular-nums">
                 {protein}/{proteinGoal}
@@ -381,7 +381,7 @@ export default function Today({ onNavigate, now = new Date() }) {
             className="w-full space-y-3 text-right"
           >
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-display text-base font-bold text-ink">
+              <h3 className="font-display text-base text-ink">
                 המסע למזרח
               </h3>
               <span className="inline-flex items-center gap-1 text-xs text-ink-muted">

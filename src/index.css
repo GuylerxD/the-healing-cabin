@@ -2,20 +2,27 @@
 
 @theme {
   --font-sans: "Assistant", system-ui, sans-serif;
-  /* Rounded display face: greeting, screen titles, pet names, button labels */
-  --font-display: "Fredoka", "Assistant", sans-serif;
+  /* Rounded display face (weight 400 only; no synthetic bold) */
+  --font-display: "Varela Round", "Assistant", sans-serif;
 
-  /* Forest journal palette. Every text colour passes AA on paper and on surface. */
-  --color-paper: #eef3f0;
+  /* Soft anime afternoon palette. Every text colour passes >= 4.5:1 on paper and surface. */
+  --color-paper: #fdf6f0;
   --color-surface: #ffffff;
-  --color-ink: #1b2a24;
-  --color-ink-soft: #33443c;
-  --color-ink-muted: #4b5e56;
-  --color-moss: #2d6a4f; /* primary: actions, selection */
-  --color-bluebell: #45589c; /* second accent: water, done, information */
-  --color-berry: #9e2a52; /* small accent, health emphasis */
-  --color-honey: #7a5200; /* coins, warnings */
-  --color-alert: #a3262a;
+  --color-ink: #2d2640;
+  --color-ink-soft: #4a4063;
+  --color-ink-muted: #62587a;
+  --color-moss: #5a5299; /* primary: calm periwinkle-indigo */
+  --color-bluebell: #3d6b99; /* second accent: afternoon sky blue */
+  --color-berry: #b03a65; /* sakura-rose accent, health emphasis */
+  --color-honey: #8c5812; /* coins, warnings */
+  --color-alert: #b02a37;
+
+  /* Repeated pastel UI tones */
+  --color-header: #fbf0e8;
+  --color-line: #dfd3ec;
+  --color-soft: #f3edf7;
+  --color-btn-edge: #3c346b;
+  --color-btn-light-edge: #5b5080;
 
   /* Type scale: captions 12px, body 14px and up */
   --text-2xs: 0.75rem;
@@ -28,42 +35,67 @@
 
 /* Kept for panels that need a sheet of their own; most content sits directly on the paper. */
 @utility glass {
-  @apply rounded-2xl border border-ink/15 bg-surface;
+  @apply rounded-[20px] border-[1.5px] border-line bg-surface;
 }
 
-/* Sticker buttons: a dark outline and a solid lower edge that is pressed in.
+/* Calm pastel picture frame for 16:9 scene and 4:3 pet portraits */
+@utility pic-frame {
+  @apply rounded-[20px] border-2 border-line bg-surface p-1;
+}
+
+/* Rounded pastel buttons with a raised lower edge.
    btn = the main action of a block. btn-light = quick adds, pet care, secondary actions.
    choice = quiet toggles in health forms (scales, chips): outline only, no raised edge. */
 @utility btn {
-  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-ink bg-moss px-4 py-2 font-display text-sm font-semibold text-surface;
-  box-shadow: 0 3px 0 var(--color-ink);
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border-2 border-btn-edge bg-moss px-4 py-2 font-display text-sm font-normal text-surface;
+  font-synthesis: none;
+  box-shadow: 0 3px 0 var(--color-btn-edge);
   transition: transform 90ms ease-out, box-shadow 90ms ease-out;
   &:active:not(:disabled) {
     transform: translateY(3px);
-    box-shadow: 0 0 0 var(--color-ink);
+    box-shadow: 0 0 0 var(--color-btn-edge);
   }
   &:disabled {
-    @apply border-ink/30 bg-paper text-ink-muted;
+    @apply border-line bg-soft text-ink-muted;
     box-shadow: none;
   }
 }
 @utility btn-light {
-  @apply bg-surface text-ink;
+  @apply border-btn-light-edge bg-surface text-ink;
+  box-shadow: 0 3px 0 var(--color-btn-light-edge);
+  &:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 0 0 var(--color-btn-light-edge);
+  }
 }
 @utility choice {
-  @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl border-2 border-ink/25 bg-surface px-3 py-2 text-xs font-semibold text-ink-soft transition-colors;
+  @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 border-line bg-surface px-3 py-2 text-xs font-semibold text-ink-soft transition-colors;
   &[aria-pressed="true"] {
-    @apply border-ink bg-moss text-surface;
+    @apply border-btn-edge bg-moss text-surface;
   }
+}
+
+.font-display {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+[role="progressbar"] {
+  border: 1px solid var(--color-line);
+  background-color: var(--color-soft);
+}
+
+[role="tablist"] [role="tab"] {
+  border-radius: 14px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }
 
@@ -74,6 +106,7 @@
 html,
 body {
   @apply bg-paper text-ink font-sans antialiased;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -106,36 +139,4 @@ body {
 
 .animate-heart-float {
   animation: heart-float 1.15s ease-out forwards;
-}
-
-.forest-scene-mask {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 14%,
-    black 68%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    black 14%,
-    black 68%,
-    transparent 100%
-  );
-}
-
-.forest-pet-mask {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 72%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    black 0%,
-    black 72%,
-    transparent 100%
-  );
 }

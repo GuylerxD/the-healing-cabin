@@ -8,8 +8,8 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "he",
-  "background_color": "#eef3f0",
-  "theme_color": "#eef3f0",
+  "background_color": "#fdf6f0",
+  "theme_color": "#fdf6f0",
   "gcm_sender_id": "103953800507",
   "icons": [
     {

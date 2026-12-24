@@ -124,10 +124,10 @@ export default function App() {
         onClose={() => setSettingsOpen(false)}
       />
 
-      <header className="sticky top-0 z-20 border-b border-ink/15 bg-paper pt-[env(safe-area-inset-top)]">
+      <header className="sticky top-0 z-20 border-b-[1.5px] border-line bg-header pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex max-w-md items-center justify-between gap-2 px-4 py-2.5">
           <div className="min-w-0">
-            <h1 className="font-display text-2xl font-bold leading-tight text-ink">
+            <h1 className="font-display text-2xl leading-tight text-ink">
               {isToday ? greetingForHour(now.getHours()) : currentTab.label}
             </h1>
             {isToday && (
@@ -140,7 +140,7 @@ export default function App() {
 
           <div className="flex shrink-0 items-center gap-1.5">
             <div
-              className="flex min-h-11 items-center gap-1.5 rounded-full border border-ink/15 bg-surface px-3 py-1"
+              className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1"
               aria-label={`${coins} מטבעות`}
             >
               <Coins className="h-4 w-4 text-honey" aria-hidden />
@@ -164,7 +164,7 @@ export default function App() {
               <Settings className="h-5 w-5 text-moss" aria-hidden />
               {backupDue && (
                 <span
-                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-alert ring-2 ring-paper"
+                  className="absolute right-2 top-2 h-2 w-2 rounded-full bg-alert ring-2 ring-header"
                   aria-hidden
                 />
               )}
@@ -210,7 +210,7 @@ export default function App() {
 
       <nav
         aria-label="ניווט ראשי"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink/15 bg-surface pb-[env(safe-area-inset-bottom)]"
+        className="fixed inset-x-0 bottom-0 z-30 border-t-[1.5px] border-line bg-surface pb-[env(safe-area-inset-bottom)]"
       >
         <div className="mx-auto grid max-w-md grid-cols-6 gap-0.5 px-1 py-1">
           {TABS.map(({ id, label, icon: Icon }) => {
@@ -226,8 +226,8 @@ export default function App() {
                     ? `${label}, מוצ׳י וצ׳ארלי צריכים טיפול`
                     : undefined
                 }
-                className={`relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 transition-colors ${
-                  isActive ? "bg-moss/15 text-moss" : "text-ink-muted"
+                className={`relative flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-[14px] px-0.5 py-1 transition-colors ${
+                  isActive ? "bg-soft text-moss" : "text-ink-muted"
                 }`}
               >
                 {id === "cabin" && petsNeedCare && (

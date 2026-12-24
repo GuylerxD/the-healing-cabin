@@ -33,7 +33,7 @@ const MILESTONE_DISPLAY = [
     icon: Plane,
     color: "from-bluebell to-bluebell",
     textColor: "text-bluebell",
-    bgBadge: "bg-bluebell/20 border-bluebell/40 text-bluebell",
+    bgBadge: "bg-surface border-bluebell/40 text-bluebell",
   },
   {
     id: "m80",
@@ -44,7 +44,7 @@ const MILESTONE_DISPLAY = [
     icon: MapPin,
     color: "from-berry to-berry",
     textColor: "text-berry",
-    bgBadge: "bg-berry/20 border-berry/40 text-berry",
+    bgBadge: "bg-surface border-berry/40 text-berry",
   },
   {
     id: "m70",
@@ -55,7 +55,7 @@ const MILESTONE_DISPLAY = [
     icon: Train,
     color: "from-moss to-bluebell",
     textColor: "text-moss",
-    bgBadge: "bg-moss/20 border-moss/40 text-moss",
+    bgBadge: "bg-surface border-moss/40 text-moss",
   },
   {
     id: "m60",
@@ -66,7 +66,7 @@ const MILESTONE_DISPLAY = [
     icon: Crown,
     color: "from-bluebell via-moss to-bluebell",
     textColor: "text-bluebell",
-    bgBadge: "bg-bluebell/20 border-bluebell/40 text-bluebell",
+    bgBadge: "bg-surface border-bluebell/40 text-bluebell",
   },
 ];
 
@@ -126,7 +126,7 @@ export default function JourneyToEastWeightTracker() {
               <Plane className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="flex items-center gap-1.5 font-display text-base font-bold text-ink">
+              <h2 className="flex items-center gap-1.5 font-display text-base text-ink">
                 <span>המסע למזרח 2027: מפת ירידה במשקל</span>
                 <Sparkles className="h-4 w-4 text-moss" />
               </h2>
@@ -209,7 +209,7 @@ export default function JourneyToEastWeightTracker() {
           </div>
 
           <div
-            className="h-3.5 overflow-hidden rounded-full border border-ink/15 bg-ink/10 p-0.5"
+            className="h-3.5 overflow-hidden rounded-full border border-line bg-soft p-0.5"
             role="progressbar"
             aria-valuenow={progressPct}
             aria-valuemin={0}
@@ -319,7 +319,7 @@ export default function JourneyToEastWeightTracker() {
                 <X className="h-4 w-4" />
               </button>
               <div className="text-right">
-                <h3 className="flex items-center gap-1.5 font-display text-base font-bold text-ink">
+                <h3 className="flex items-center gap-1.5 font-display text-base text-ink">
                   <Scale className="h-4 w-4 text-bluebell" />
                   <span>עדכון משקל שבועי</span>
                 </h3>
@@ -396,7 +396,7 @@ export default function JourneyToEastWeightTracker() {
               <span className="mb-1 block text-2xs font-bold tracking-wider text-bluebell uppercase">
                 🎉 תחנה חדשה נפתחה במסע! 🎉
               </span>
-              <h3 className="font-display text-lg font-extrabold text-ink">
+              <h3 className="font-display text-lg text-ink">
                 {celebrationMilestone.title}
               </h3>
               <p className="mt-1 text-xs text-ink-soft">

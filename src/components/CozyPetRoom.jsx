@@ -14,19 +14,19 @@ import {
 } from "../lib/pets";
 import CoinAmount from "./CoinAmount";
 
-// Four light daylight-friendly tints for the watercolor portraits
+// Four very subtle ambient tints (<= 10% opacity so fur stays clear)
 const LIGHTING_MODES = [
-  { id: "cozy", name: "אור חמים", tintClass: "bg-amber-200/20" },
-  { id: "sunset", name: "שקיעה רכה", tintClass: "bg-rose-200/20" },
-  { id: "lofi", name: "אור ערביים", tintClass: "bg-indigo-200/20" },
-  { id: "night", name: "לילה שקט", tintClass: "bg-slate-300/25" },
+  { id: "cozy", name: "אור חמים", tintClass: "bg-amber-200/10" },
+  { id: "sunset", name: "שקיעה רכה", tintClass: "bg-rose-200/10" },
+  { id: "lofi", name: "אור ערביים", tintClass: "bg-indigo-200/10" },
+  { id: "night", name: "לילה שקט", tintClass: "bg-slate-300/10" },
 ];
 
 const PETS = {
   mochi: {
     name: "מוצ׳י",
-    image: "art/forest-mochi.jpg",
-    alt: "ציור בצבעי מים של מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד",
+    image: "art/mochi.jpg",
+    alt: "מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד",
     petAria: "ליטוף למוצ׳י",
     awayText:
       "מוצ׳י יצאה לטיול ארוך. טיול אמיתי איתה בחוץ יחזיר אותה הביתה בחינם.",
@@ -49,8 +49,8 @@ const PETS = {
   },
   charlie: {
     name: "צ׳ארלי",
-    image: "art/forest-charlie.jpg",
-    alt: "ציור בצבעי מים של צ׳ארלי, חתול שחור גדול",
+    image: "art/charlie.jpg",
+    alt: "צ׳ארלי, חתול שחור גדול",
     petAria: "ליטוף לצ׳ארלי",
     awayText: "צ׳ארלי יצא לטיול ארוך.",
     statusLabels: { sad: "עצוב", sick: "חולה", sleepy: "נח" },
@@ -96,7 +96,7 @@ function StatMeter({ petName, stat, value }) {
         </span>
       </div>
       <div
-        className="h-2 overflow-hidden rounded-full bg-moss/15"
+        className="h-2.5 overflow-hidden rounded-full border border-line bg-soft"
         role="progressbar"
         aria-label={`${petName} ${label}`}
         aria-valuenow={v}
@@ -222,31 +222,31 @@ export default function CozyPetRoom({
       <section
         key={petId}
         aria-labelledby={`pet-heading-${petId}`}
-        className="space-y-3 border-b border-ink/15 pb-5 last:border-b-0 last:pb-1"
+        className="space-y-3 border-b border-line pb-5 last:border-b-0 last:pb-1"
       >
         {/* Portrait or empty dashed frame when away */}
         {isAway ? (
-          <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-ink/25 bg-paper px-4 py-6 text-center">
-            <p className="font-display text-base font-bold text-ink">
+          <div className="flex min-h-[160px] flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-line bg-paper px-4 py-6 text-center">
+            <p className="font-display text-base text-ink">
               {def.name}
             </p>
             <p className="text-xs text-ink-soft">{def.awayText}</p>
           </div>
         ) : (
-          <div className="relative overflow-hidden rounded-2xl">
+          <div className="pic-frame relative">
             <button
               type="button"
               onClick={() => doAction(petId, "pet")}
               aria-label={def.petAria}
-              className="relative block w-full overflow-hidden bg-paper text-center"
+              className="relative block w-full overflow-hidden rounded-[15px] bg-paper text-center"
             >
               <img
                 src={`${import.meta.env.BASE_URL}${def.image}`}
                 alt={def.alt}
                 width={800}
-                height={500}
+                height={600}
                 loading="lazy"
-                className={`forest-pet-mask block h-[200px] w-full object-cover object-center ${
+                className={`block aspect-[4/3] w-full object-cover object-center ${
                   isSoftened ? "opacity-75 saturate-50" : ""
                 }`}
               />
@@ -301,7 +301,7 @@ export default function CozyPetRoom({
         <div className="flex items-baseline justify-between gap-2">
           <h3
             id={`pet-heading-${petId}`}
-            className="font-display text-xl font-bold text-ink"
+            className="font-display text-xl text-ink"
           >
             {def.name}
           </h3>
@@ -477,7 +477,7 @@ export default function CozyPetRoom({
       <div
         role="tablist"
         aria-label="אפשרויות החדר"
-        className="grid grid-cols-3 gap-1.5 border-b border-ink/15 pb-3"
+        className="grid grid-cols-3 gap-1.5 border-b border-line pb-3"
       >
         {[
           ["interact", "טיפול"],
@@ -492,10 +492,10 @@ export default function CozyPetRoom({
               role="tab"
               aria-selected={selected}
               onClick={() => setActiveTab(id)}
-              className={`min-h-11 rounded-xl font-display text-sm font-semibold transition-colors ${
+              className={`min-h-11 rounded-[14px] font-display text-sm transition-colors ${
                 selected
                   ? "bg-moss text-surface"
-                  : "border border-ink/15 bg-surface text-ink-soft hover:bg-ink/5"
+                  : "border border-line bg-surface text-ink-soft hover:bg-soft"
               }`}
             >
               {label}
@@ -522,7 +522,7 @@ export default function CozyPetRoom({
       {activeTab === "nap" && (
         <div className="space-y-3 py-1">
           <div className="flex items-center justify-between gap-2">
-            <h3 className="flex items-center gap-2 font-display text-base font-bold text-ink">
+            <h3 className="flex items-center gap-2 font-display text-base text-ink">
               <Moon className="h-4 w-4 text-moss" aria-hidden />
               <span>שנת צהריים משותפת</span>
             </h3>
@@ -566,7 +566,7 @@ export default function CozyPetRoom({
       {activeTab === "decor" && (
         <div className="space-y-4 py-1">
           <div className="space-y-2">
-            <h3 className="font-display text-base font-bold text-ink">
+            <h3 className="font-display text-base text-ink">
               תאורת אווירה
             </h3>
             <div className="grid grid-cols-2 gap-2">
@@ -588,8 +588,8 @@ export default function CozyPetRoom({
             </div>
           </div>
 
-          <div className="space-y-2 border-t border-ink/15 pt-3">
-            <h3 className="font-display text-base font-bold text-ink">
+          <div className="space-y-2 border-t border-line pt-3">
+            <h3 className="font-display text-base text-ink">
               רהיטים בחדר
             </h3>
             <div className="grid grid-cols-2 gap-2">
