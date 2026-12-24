@@ -89,7 +89,7 @@ export default function JourneyToEastMap() {
             </p>
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 rounded-full bg-bluebell/15 px-3 py-1 text-xs font-bold tabular-nums text-bluebell">
+        <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-bluebell/30 bg-surface px-3 py-1 text-xs font-bold tabular-nums text-bluebell">
           <Footprints className="h-3.5 w-3.5" />
           <span>{totalKm} ק״מ</span>
         </div>

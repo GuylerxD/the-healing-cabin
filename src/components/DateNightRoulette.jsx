@@ -103,7 +103,7 @@ export default function DateNightRoulette() {
           </div>
         </div>
 
-        <span className="rounded-full bg-berry/15 border border-berry/30 px-2.5 py-0.5 text-2xs font-bold text-berry">
+        <span className="rounded-full border border-berry/30 bg-surface px-2.5 py-0.5 text-2xs font-bold text-berry">
           5 רעיונות מושלמים
         </span>
       </div>
