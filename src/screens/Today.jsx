@@ -162,8 +162,8 @@ export default function Today({ onNavigate, now }) {
       {/* Framed 16:9 scene */}
       <div className="pic-frame overflow-hidden">
         <img
-          src={`${import.meta.env.BASE_URL}art/scene.jpg`}
-          alt="מוצ׳י וצ׳ארלי יחד"
+          src={`${import.meta.env.BASE_URL}art/scene-cuddle.jpg`}
+          alt="מוצ׳י וצ׳ארלי מתכרבלים יחד על כרית"
           width={1200}
           height={675}
           className="block aspect-video w-full rounded-[15px] object-cover"
