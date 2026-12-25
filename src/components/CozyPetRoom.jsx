@@ -3,6 +3,7 @@ import { Heart, Moon, Sun, Lightbulb, Search, Stethoscope } from "lucide-react";
 import { useCabin, setCabin, petAction } from "../store";
 import { RECOVERY_DAILY_CAP } from "../lib/recovery";
 import {
+  PET_IDS,
   STATS,
   STAT_LABELS,
   LOW_THRESHOLD,
@@ -12,7 +13,9 @@ import {
   initialPets,
   moodLabel,
 } from "../lib/pets";
+import { PET_SPRITES } from "../lib/petSprites";
 import CoinAmount from "./CoinAmount";
+import PetSprite from "./PetSprite";
 
 // Four very subtle ambient tints (<= 10% opacity so fur stays clear)
 const LIGHTING_MODES = [
@@ -25,7 +28,6 @@ const LIGHTING_MODES = [
 const PETS = {
   mochi: {
     name: "מוצ׳י",
-    image: "art/mochi.jpg",
     alt: "מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד",
     petAria: "ליטוף למוצ׳י",
     awayText:
@@ -49,7 +51,6 @@ const PETS = {
   },
   charlie: {
     name: "צ׳ארלי",
-    image: "art/charlie.jpg",
     alt: "צ׳ארלי, חתול שחור גדול",
     petAria: "ליטוף לצ׳ארלי",
     awayText: "צ׳ארלי יצא לטיול ארוך.",
@@ -70,6 +71,10 @@ const PETS = {
     bathLabel: "סירוק",
   },
 };
+
+const SLEEPING_PET_IDS = PET_IDS.filter((id) =>
+  Boolean(PET_SPRITES[id]?.sprites?.sleep),
+);
 
 const DECOR_ITEMS = [
   { id: "rug", label: "שטיח חמים", alwaysAvailable: true },
@@ -131,10 +136,12 @@ export default function CozyPetRoom({
   const pets = cabin.pets ?? initialPets(cabin.petHappiness);
 
   const [reaction, setReaction] = useState({});
+  const [activeAnim, setActiveAnim] = useState({});
   const [notice, setNotice] = useState(null);
   const [activeTab, setActiveTab] = useState("interact"); // 'interact' | 'nap' | 'decor'
   const [heartBursts, setHeartBursts] = useState([]);
   const burstIdRef = useRef(0);
+  const playIdRef = useRef(0);
   const reactionTimers = useRef({});
   const noticeTimerRef = useRef(null);
 
@@ -166,6 +173,12 @@ export default function CozyPetRoom({
     }, 1300);
   };
 
+  const handleAnimDone = (petId, animId) => {
+    setActiveAnim((prev) =>
+      prev[petId]?.id === animId ? { ...prev, [petId]: null } : prev,
+    );
+  };
+
   const doAction = (petId, action) => {
     const r = petAction(petId, action);
     if (!r.ok) {
@@ -176,6 +189,19 @@ export default function CozyPetRoom({
     }
     setNotice(null);
     spawnHearts(petId);
+
+    const sprite = PET_SPRITES[petId]?.sprites?.[action];
+    let reactionMs = 2200;
+    if (sprite) {
+      playIdRef.current += 1;
+      const id = playIdRef.current;
+      setActiveAnim((prev) => ({ ...prev, [petId]: { key: action, id } }));
+      const animMs = sprite.steps.reduce((sum, [, ms]) => sum + ms, 0);
+      reactionMs = Math.max(2200, animMs);
+    } else {
+      setActiveAnim((prev) => ({ ...prev, [petId]: null }));
+    }
+
     setReaction((prev) => ({
       ...prev,
       [petId]: PETS[petId].reactions[action],
@@ -183,7 +209,7 @@ export default function CozyPetRoom({
     clearTimeout(reactionTimers.current[petId]);
     reactionTimers.current[petId] = setTimeout(
       () => setReaction((prev) => ({ ...prev, [petId]: null })),
-      2200,
+      reactionMs,
     );
   };
 
@@ -215,6 +241,14 @@ export default function CozyPetRoom({
     const isAway = pet.status === "away";
     const isSoftened = pet.status === "sad" || pet.status === "sick";
     const sleepy = !isAway && (resting || pet.energy < LOW_THRESHOLD);
+    const canSleep =
+      resting &&
+      !isAway &&
+      !isSoftened &&
+      Boolean(PET_SPRITES[petId]?.sprites?.sleep);
+    const anim = activeAnim[petId];
+    const spriteKey = anim ? anim.key : canSleep ? "sleep" : null;
+    const spriteLoop = !anim && canSleep;
     const displayMood = isAway ? "בטיול ארוך" : moodLabel(petId, pet);
     const ownedAccessories = def.accessories.filter(([id]) => owned.includes(id));
 
@@ -240,15 +274,16 @@ export default function CozyPetRoom({
               aria-label={def.petAria}
               className="relative block w-full overflow-hidden rounded-[15px] bg-paper text-center"
             >
-              <img
-                src={`${import.meta.env.BASE_URL}${def.image}`}
+              <PetSprite
+                petId={petId}
+                spriteKey={spriteKey}
+                playId={anim?.id ?? 0}
+                loop={spriteLoop}
                 alt={def.alt}
-                width={800}
-                height={600}
-                loading="lazy"
-                className={`block aspect-[4/3] w-full object-cover object-center ${
-                  isSoftened ? "opacity-75 saturate-50" : ""
-                }`}
+                className={isSoftened ? "opacity-75 saturate-50" : ""}
+                onDone={
+                  anim ? () => handleAnimDone(petId, anim.id) : undefined
+                }
               />
 
               {/* Subtle daylight tint from selected room lighting */}
@@ -282,36 +317,35 @@ export default function CozyPetRoom({
                     aria-hidden="true"
                   />
                 ))}
-
-              {/* Reaction bubble on this pet's own picture */}
-              {reaction[petId] && (
-                <span
-                  role="status"
-                  aria-live="polite"
-                  className="pointer-events-none absolute inset-x-4 bottom-3 z-20 rounded-xl border border-moss bg-surface px-3 py-1.5 text-xs font-semibold text-ink"
-                >
-                  {reaction[petId]}
-                </span>
-              )}
             </button>
           </div>
         )}
 
-        {/* Name & mood header */}
+        {/* Name & mood/reaction header */}
         <div className="flex items-baseline justify-between gap-2">
           <h3
             id={`pet-heading-${petId}`}
-            className="font-display text-xl text-ink"
+            className="shrink-0 font-display text-xl text-ink"
           >
             {def.name}
           </h3>
-          <span
-            className={`text-xs font-semibold ${
-              pet.status === "ok" ? "text-ink-muted" : "text-berry"
-            }`}
-          >
-            {displayMood}
-          </span>
+          {reaction[petId] ? (
+            <span
+              role="status"
+              aria-live="polite"
+              className="min-w-0 truncate text-xs font-semibold text-moss"
+            >
+              {reaction[petId]}
+            </span>
+          ) : (
+            <span
+              className={`min-w-0 truncate text-xs font-semibold ${
+                pet.status === "ok" ? "text-ink-muted" : "text-berry"
+              }`}
+            >
+              {displayMood}
+            </span>
+          )}
         </div>
 
         {/* Owned accessories */}
@@ -539,6 +573,29 @@ export default function CozyPetRoom({
             בזמן מנוחה האנרגיה של מוצ׳י ושל צ׳ארלי מתמלאת. כל 5 דקות מנוחה
             צוברות מטבע לחדר, גם כשהמסך כבוי.
           </p>
+
+          {resting && SLEEPING_PET_IDS.length > 0 && (
+            <div
+              className={
+                SLEEPING_PET_IDS.length > 1
+                  ? "grid grid-cols-2 gap-2.5"
+                  : "mx-auto w-full max-w-[260px]"
+              }
+            >
+              {SLEEPING_PET_IDS.map((petId) => (
+                <div key={petId} className="pic-frame">
+                  <div className="overflow-hidden rounded-[15px]">
+                    <PetSprite
+                      petId={petId}
+                      spriteKey="sleep"
+                      loop
+                      alt={PETS[petId].alt}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           <button
             type="button"
