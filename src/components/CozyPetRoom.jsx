@@ -72,9 +72,15 @@ const PETS = {
   },
 };
 
-const SLEEPING_PET_IDS = PET_IDS.filter((id) =>
-  Boolean(PET_SPRITES[id]?.sprites?.sleep),
-);
+function canPetSleep(petId, pet, resting) {
+  return (
+    resting &&
+    pet.status !== "away" &&
+    pet.status !== "sad" &&
+    pet.status !== "sick" &&
+    Boolean(PET_SPRITES[petId]?.sprites?.sleep)
+  );
+}
 
 const DECOR_ITEMS = [
   { id: "rug", label: "שטיח חמים", alwaysAvailable: true },
@@ -235,17 +241,17 @@ export default function CozyPetRoom({
     ...(owned.includes("charlie-bed") ? ["כרית ענקית לצ׳ארלי"] : []),
   ];
 
+  const sleepingPetIds = PET_IDS.filter((id) =>
+    canPetSleep(id, pets[id], resting),
+  );
+
   const renderPetBlock = (petId) => {
     const def = PETS[petId];
     const pet = pets[petId];
     const isAway = pet.status === "away";
     const isSoftened = pet.status === "sad" || pet.status === "sick";
     const sleepy = !isAway && (resting || pet.energy < LOW_THRESHOLD);
-    const canSleep =
-      resting &&
-      !isAway &&
-      !isSoftened &&
-      Boolean(PET_SPRITES[petId]?.sprites?.sleep);
+    const canSleep = canPetSleep(petId, pet, resting);
     const anim = activeAnim[petId];
     const spriteKey = anim ? anim.key : canSleep ? "sleep" : null;
     const spriteLoop = !anim && canSleep;
@@ -574,15 +580,15 @@ export default function CozyPetRoom({
             צוברות מטבע לחדר, גם כשהמסך כבוי.
           </p>
 
-          {resting && SLEEPING_PET_IDS.length > 0 && (
+          {sleepingPetIds.length > 0 && (
             <div
               className={
-                SLEEPING_PET_IDS.length > 1
+                sleepingPetIds.length > 1
                   ? "grid grid-cols-2 gap-2.5"
                   : "mx-auto w-full max-w-[260px]"
               }
             >
-              {SLEEPING_PET_IDS.map((petId) => (
+              {sleepingPetIds.map((petId) => (
                 <div key={petId} className="pic-frame">
                   <div className="overflow-hidden rounded-[15px]">
                     <PetSprite
