@@ -1,11 +1,20 @@
-import { Home, Heart, Sparkles } from "lucide-react";
+import { BatteryCharging, Home, Heart, Sparkles } from "lucide-react";
 import SelfCareRoutine from "../components/SelfCareRoutine";
+import WeeklyRecharge from "../components/WeeklyRecharge";
 import CollapsibleCard from "../components/CollapsibleCard";
 import HomeResetOrganization from "../components/HomeResetOrganization";
 import DateNightRoulette from "../components/DateNightRoulette";
 import { DATE_IDEAS } from "../data/dateIdeas";
+import { weeklyIdea } from "../lib/weeklyRecharge";
+import { useCabin } from "../store";
 
 export default function Lifestyle() {
+  const cabin = useCabin();
+  const rechargeIdea = weeklyIdea(cabin);
+  const rechargeBadge = cabin.weeklyRecharge?.done
+    ? "בוצע השבוע"
+    : rechargeIdea?.title;
+
   return (
     <div className="space-y-2 text-right" dir="rtl">
       {/* 1. Personal care routine: daily / weekly / monthly */}
@@ -16,6 +25,16 @@ export default function Lifestyle() {
         icon={Sparkles}
       >
         <SelfCareRoutine />
+      </CollapsibleCard>
+
+      {/* 2. Weekly personal recharge */}
+      <CollapsibleCard
+        id="lifestyle-recharge"
+        title="הטענה של השבוע"
+        badge={rechargeBadge}
+        icon={BatteryCharging}
+      >
+        <WeeklyRecharge />
       </CollapsibleCard>
 
       {/* 3. Home Reset & Organization */}

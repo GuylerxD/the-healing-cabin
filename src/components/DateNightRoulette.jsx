@@ -6,8 +6,12 @@ import {
   UtensilsCrossed,
   ShieldCheck,
   Check,
+  MapPin,
+  ExternalLink,
+  ChevronDown,
 } from "lucide-react";
 import { DATE_IDEAS } from "../data/dateIdeas";
+import { DATE_PLACES, placeMapUrl } from "../data/datePlaces";
 import { toggleGoalMark, useToday } from "../store";
 
 const FILTERS = [
@@ -17,6 +21,8 @@ const FILTERS = [
   { id: "fun", label: "בילוי" },
 ];
 
+const PLACE_BY_ID = Object.fromEntries(DATE_PLACES.map((p) => [p.id, p]));
+
 export default function DateNightRoulette() {
   const today = useToday();
   const dateDone = !!today.goalMarks?.["date-night"];
@@ -25,6 +31,7 @@ export default function DateNightRoulette() {
   const [selectedDate, setSelectedDate] = useState(DATE_IDEAS[0]);
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinCount, setSpinCount] = useState(0);
+  const [placesOpen, setPlacesOpen] = useState(false);
   const rouletteTimerRef = useRef(null);
 
   useEffect(() => {
@@ -35,6 +42,10 @@ export default function DateNightRoulette() {
     filter === "all"
       ? DATE_IDEAS
       : DATE_IDEAS.filter((idea) => idea.place === filter);
+
+  const suggestedPlace = selectedDate.placeId
+    ? PLACE_BY_ID[selectedDate.placeId]
+    : null;
 
   const handleFilterChange = (nextFilter) => {
     if (isSpinning) return;
@@ -93,7 +104,7 @@ export default function DateNightRoulette() {
               <Sparkles className="h-3.5 w-3.5 shrink-0 text-berry" aria-hidden />
             </h4>
             <p className="text-2xs text-ink-muted">
-              מוגן גב ומותאם לאכלנים בררנים (שניצל, פיצה, בורגר נקי)
+              מוגן גב, צמחוני בשבילך ופשוט לגיא
             </p>
           </div>
         </div>
@@ -122,6 +133,23 @@ export default function DateNightRoulette() {
         ))}
       </div>
 
+      {/* Spin Button above the result card so it stays steady while the card changes height */}
+      <button
+        type="button"
+        disabled={isSpinning}
+        onClick={handleSpinRoulette}
+        className="btn w-full"
+      >
+        <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} aria-hidden />
+        <span>
+          {isSpinning
+            ? "מסובבת את הרולטה..."
+            : spinCount === 0
+              ? "סובבי את הרולטה לדייט הבא! 🎲"
+              : "סובבי שוב לבחירה אחרת 🎲"}
+        </span>
+      </button>
+
       {/* Selected Date Card Display */}
       <div
         className={`relative overflow-hidden rounded-2xl border p-4 space-y-3 ${
@@ -148,14 +176,51 @@ export default function DateNightRoulette() {
           </p>
         </div>
 
-        {/* Picky Eater & Spine-Safe Tags */}
-        <div className="space-y-1.5 border-t border-ink/15 pt-2 text-xs">
-          <div className="flex items-start gap-1.5 text-honey">
-            <UtensilsCrossed className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span className="text-2xs">
-              <strong>אוכל מותאם:</strong> {selectedDate.foodMatch}
-            </span>
-          </div>
+        {/* Food for both & Spine-Safe Tags */}
+        <div className="space-y-2 border-t border-ink/15 pt-2 text-xs">
+          {selectedDate.foodBoth ? (
+            <div className="flex items-start gap-1.5 text-honey">
+              <UtensilsCrossed className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="text-2xs">
+                <strong>לשניכם:</strong> {selectedDate.foodBoth}
+              </span>
+            </div>
+          ) : (
+            <div className="space-y-1 text-honey">
+              <div className="flex items-start gap-1.5">
+                <UtensilsCrossed className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                <span className="text-2xs">
+                  <strong>בשבילך:</strong> {selectedDate.foodHer}
+                </span>
+              </div>
+              <div className="flex items-start gap-1.5 pr-5">
+                <span className="text-2xs">
+                  <strong>לגיא:</strong> {selectedDate.foodGuy}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {suggestedPlace && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-soft/60 px-3 py-1.5">
+              <div className="flex min-w-0 items-start gap-1.5 text-2xs text-ink-soft">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-moss" aria-hidden />
+                <div className="min-w-0">
+                  <span className="font-bold text-ink">{suggestedPlace.name}</span>
+                  <span className="block text-ink-muted">{suggestedPlace.address}</span>
+                </div>
+              </div>
+              <a
+                href={placeMapUrl(suggestedPlace)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-2 text-2xs font-semibold text-moss hover:underline"
+              >
+                <span>מפה</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              </a>
+            </div>
+          )}
 
           <div className="flex items-start gap-1.5 text-bluebell">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
@@ -165,23 +230,6 @@ export default function DateNightRoulette() {
           </div>
         </div>
       </div>
-
-      {/* Spin Button */}
-      <button
-        type="button"
-        disabled={isSpinning}
-        onClick={handleSpinRoulette}
-        className="btn w-full"
-      >
-        <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} aria-hidden />
-        <span>
-          {isSpinning
-            ? "מסובבת את הרולטה..."
-            : spinCount === 0
-              ? "סובבי את הרולטה לדייט הבא! 🎲"
-              : "סובבי שוב לבחירה אחרת 🎲"}
-        </span>
-      </button>
 
       {/* Date done today toggle */}
       <button
@@ -193,6 +241,61 @@ export default function DateNightRoulette() {
         {dateDone && <Check className="h-4 w-4 shrink-0" aria-hidden />}
         <span>היה לנו דייט היום</span>
       </button>
+
+      {/* Closed disclosure: Haifa places where both can eat */}
+      <div className="border-t border-line pt-2">
+        <button
+          type="button"
+          aria-expanded={placesOpen}
+          onClick={() => setPlacesOpen((o) => !o)}
+          className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-1 text-right text-xs font-semibold text-ink transition-colors hover:bg-ink/[0.03]"
+        >
+          <span>מקומות ששניכם יכולים לאכול בהם</span>
+          <ChevronDown
+            className={`h-4 w-4 shrink-0 text-ink-muted transition-transform duration-200 ${
+              placesOpen ? "rotate-180 text-moss" : ""
+            }`}
+            aria-hidden
+          />
+        </button>
+
+        {placesOpen && (
+          <div className="mt-2 space-y-2">
+            <ul className="divide-y divide-line rounded-2xl border border-line bg-surface">
+              {DATE_PLACES.map((p) => (
+                <li key={p.id} className="space-y-1 p-3">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-ink">{p.name}</p>
+                      <p className="text-2xs text-ink-muted">{p.address}</p>
+                    </div>
+                    <a
+                      href={placeMapUrl(p)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl px-2 text-2xs font-semibold text-moss hover:underline"
+                    >
+                      <span>מפה</span>
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                    </a>
+                  </div>
+                  <div className="space-y-0.5 text-2xs text-ink-soft">
+                    <p>
+                      <strong>בשבילך:</strong> {p.her}
+                    </p>
+                    <p>
+                      <strong>לגיא:</strong> {p.guy}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="text-2xs text-ink-muted">
+              שעות הפתיחה והתפריט משתנים מעת לעת, כדאי לבדוק לפני שיוצאים.
+            </p>
+          </div>
+        )}
+      </div>
     </div>
   );
 }
