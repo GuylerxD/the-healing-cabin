@@ -126,9 +126,10 @@ export const GOALS = [
     area: "life",
     title: "הטענה אישית",
     unit: "ימים",
-    desc: "משהו קטן שממלא אותך: ספר טוב, מוזיקה, מקלחת חמה, משהו יפה לעיניים",
+    desc: "הטענת השבוע או כל דבר קטן שממלא אותך: ספר טוב, מוזיקה, מקלחת חמה",
     ladder: [3, 5, 7, 9, 12],
     manual: true,
+    card: ["lifestyle", "lifestyle-recharge"],
   },
   {
     id: "date-night",

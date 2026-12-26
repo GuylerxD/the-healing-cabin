@@ -13,6 +13,12 @@ import {
   swapGoal,
   toggleMark,
 } from "./lib/monthlyGoals";
+import {
+  completeRecharge,
+  needsRechargeRollover,
+  rolloverRecharge,
+  swapRecharge,
+} from "./lib/weeklyRecharge";
 
 // Single localStorage-backed store. Bump the key version if the shape changes incompatibly.
 const KEY = "healing-cabin-v1";
@@ -24,6 +30,7 @@ const DEFAULTS = {
   worn: null, // accessory ids shown in the picture; null = everything owned (before the wardrobe)
   badges: [], // one-time badges from before the monthly goals; kept, no longer shown
   monthlyGoals: null, // this month's achievements, see lib/monthlyGoals.js
+  weeklyRecharge: null, // this week's personal recharge idea, see lib/weeklyRecharge.js
   walkingMinutes: 65, // total accumulated indoor walking minutes (initial baseline)
   sosMode: false, // low energy / asthma mode
   proteinGoal: 110, // grams/day target (range 100g - 120g)
@@ -222,6 +229,15 @@ export const claimMonthlyGoal = (id) => setCabin((s) => claimGoal(s, id));
 export const swapMonthlyGoal = (id) => setCabin((s) => swapGoal(s, id, todayKey()));
 export const toggleGoalMark = (id) => setCabin((s) => toggleMark(s, id, todayKey()));
 
+// ---- Weekly personal recharge (week starts Sunday), see lib/weeklyRecharge.js ----
+export function rolloverWeeklyRecharge() {
+  const wk = sweetWeekKey();
+  if (needsRechargeRollover(state, wk)) setCabin((s) => rolloverRecharge(s, wk));
+}
+export const swapWeeklyRecharge = () => setCabin(swapRecharge);
+export const completeWeeklyRecharge = () =>
+  setCabin((s) => completeRecharge(s, todayKey()));
+
 export const useCabin = () => useSyncExternalStore(subscribe, () => state);
 
 export const PILL_REWARD = 4;
@@ -283,6 +299,7 @@ export const SECTION_IDS = [
   "nutrition-reflux",
   "nutrition-salt-guide",
   "lifestyle-selfcare",
+  "lifestyle-recharge",
   "lifestyle-home-reset",
   "lifestyle-date-roulette",
   "tracking-morning",

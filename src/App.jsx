@@ -24,6 +24,7 @@ import {
   setTabSectionsCollapsed,
   rolloverSnackBank,
   rolloverMonthlyGoals,
+  rolloverWeeklyRecharge,
   tickPets,
   STORAGE_ERROR_EVENT,
 } from "./store";
@@ -83,6 +84,7 @@ export default function App() {
       setNow(new Date());
       rolloverSnackBank();
       rolloverMonthlyGoals();
+      rolloverWeeklyRecharge();
       tickPets();
       syncEatenMeals();
     };
