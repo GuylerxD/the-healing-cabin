@@ -3,6 +3,9 @@ import { DECOR_ITEMS, LIGHTING_MODES, accessoryImage } from "../lib/wardrobe";
 
 const asset = (file) => `${import.meta.env.BASE_URL}${file}`;
 
+// They share one room now, so the real size difference has to show: Charlie is much bigger
+const PET_SCALE = { mochi: 0.8, charlie: 1 };
+
 const DARK = new Set(["lofi", "night"]);
 
 function Item({ file, x, bottom, w }) {
@@ -69,6 +72,10 @@ export default function PetScene({
       {worn.toy && (
         <Item file={accessoryImage(worn.toy.id)} x={14} bottom={3} w={worn.toy.w} />
       )}
+      <div
+        className="absolute inset-0 origin-[50%_95%]"
+        style={{ transform: `scale(${PET_SCALE[petId]})` }}
+      >
       <PetSprite
         petId={petId}
         spriteKey={spriteKey}
@@ -78,6 +85,7 @@ export default function PetScene({
         onDone={onDone}
         className={petClassName}
       />
+      </div>
       <span
         className="pointer-events-none absolute inset-0 mix-blend-multiply"
         style={{ backgroundColor: light.color, opacity: light.pet }}

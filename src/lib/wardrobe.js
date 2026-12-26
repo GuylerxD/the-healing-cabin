@@ -28,8 +28,8 @@ export const DECOR_ITEMS = [
 
 // Light over the room; the pets get a softer share of it so their faces stay clear
 export const LIGHTING_MODES = [
-  { id: "cozy", name: "אור חמים", color: "#ffd9a0", room: 0.4, pet: 0.1 },
-  { id: "sunset", name: "שקיעה רכה", color: "#ffb9ae", room: 0.4, pet: 0.1 },
+  { id: "cozy", name: "אור חמים", color: "#ffd9a0", room: 0.35, pet: 0.1 },
+  { id: "sunset", name: "שקיעה רכה", color: "#ffb9ae", room: 0.28, pet: 0.1 },
   { id: "lofi", name: "אור ערביים", color: "#b3a4e6", room: 0.6, pet: 0.18 },
   { id: "night", name: "לילה שקט", color: "#5f6aa8", room: 0.75, pet: 0.25 },
 ];
