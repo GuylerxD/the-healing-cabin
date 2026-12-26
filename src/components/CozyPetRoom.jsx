@@ -14,16 +14,9 @@ import {
   moodLabel,
 } from "../lib/pets";
 import { PET_SPRITES } from "../lib/petSprites";
+import { DECOR_ITEMS, LIGHTING_MODES, wornItems } from "../lib/wardrobe";
 import CoinAmount from "./CoinAmount";
-import PetSprite from "./PetSprite";
-
-// Four very subtle ambient tints (<= 10% opacity so fur stays clear)
-const LIGHTING_MODES = [
-  { id: "cozy", name: "אור חמים", tintClass: "bg-amber-200/10" },
-  { id: "sunset", name: "שקיעה רכה", tintClass: "bg-rose-200/10" },
-  { id: "lofi", name: "אור ערביים", tintClass: "bg-indigo-200/10" },
-  { id: "night", name: "לילה שקט", tintClass: "bg-slate-300/10" },
-];
+import PetScene from "./PetScene";
 
 const PETS = {
   mochi: {
@@ -31,14 +24,8 @@ const PETS = {
     alt: "מוצ׳י, צ׳יוואווה קטנה בשחור ולבן עם קולר ורוד",
     petAria: "ליטוף למוצ׳י",
     awayText:
-      "מוצ׳י יצאה לטיול ארוך. טיול אמיתי איתה בחוץ יחזיר אותה הביתה בחינם.",
+      "מוצ׳י יצאה לטיול ארוך. אפשר לחפש אותה ולהחזיר אותה הביתה.",
     statusLabels: { sad: "עצובה", sick: "חולה", sleepy: "נחה" },
-    accessories: [
-      ["mochi-bow", "פפיון ורוד"],
-      ["mochi-scarf", "צעיף חורף"],
-      ["mochi-bone", "צעצוע עצם"],
-      ["mochi-crown", "כתר נסיכה"],
-    ],
     reactions: {
       pet: "מוצ׳י מקשקשת בזנב.",
       feed: "טעים לה מאוד.",
@@ -55,11 +42,6 @@ const PETS = {
     petAria: "ליטוף לצ׳ארלי",
     awayText: "צ׳ארלי יצא לטיול ארוך.",
     statusLabels: { sad: "עצוב", sick: "חולה", sleepy: "נח" },
-    accessories: [
-      ["charlie-bell", "קולר פעמון"],
-      ["charlie-hat", "כובע ג׳נטלמן"],
-      ["charlie-fish", "צעצוע דג"],
-    ],
     reactions: {
       pet: "צ׳ארלי מגרגר בשקט.",
       feed: "טעים לו מאוד.",
@@ -72,22 +54,14 @@ const PETS = {
   },
 };
 
-function canPetSleep(petId, pet, resting) {
+function canPetSleep(pet, resting) {
   return (
     resting &&
     pet.status !== "away" &&
     pet.status !== "sad" &&
-    pet.status !== "sick" &&
-    Boolean(PET_SPRITES[petId]?.sprites?.sleep)
+    pet.status !== "sick"
   );
 }
-
-const DECOR_ITEMS = [
-  { id: "rug", label: "שטיח חמים", alwaysAvailable: true },
-  { id: "plant", label: "עציץ ירוק", alwaysAvailable: true },
-  { id: "salt-lamp", label: "מנורת מלח", unlockId: "salt-lamp" },
-  { id: "tarnaby-lamp", label: "מנורת TÄRNABY", unlockId: "tarnaby-lamp" },
-];
 
 function StatMeter({ petName, stat, value }) {
   const v = Math.round(value);
@@ -133,7 +107,6 @@ export default function CozyPetRoom({
 }) {
   const cabin = useCabin();
   const {
-    owned = [],
     dogTreats = 0,
     unlockedFurniture = [],
     roomLighting = "sunset",
@@ -159,8 +132,11 @@ export default function CozyPetRoom({
     };
   }, []);
 
-  const currentLighting =
-    LIGHTING_MODES.find((l) => l.id === roomLighting) || LIGHTING_MODES[1];
+  const decor = DECOR_ITEMS.filter(
+    (item) =>
+      placedDecor.includes(item.id) &&
+      (item.alwaysAvailable || unlockedFurniture.includes(item.unlockId)),
+  ).map((item) => item.id);
 
   const spawnHearts = (petId) => {
     const newHearts = Array.from({ length: 5 }, () => {
@@ -196,7 +172,7 @@ export default function CozyPetRoom({
     setNotice(null);
     spawnHearts(petId);
 
-    const sprite = PET_SPRITES[petId]?.sprites?.[action];
+    const sprite = PET_SPRITES[petId][action];
     let reactionMs = 2200;
     if (sprite) {
       playIdRef.current += 1;
@@ -231,18 +207,9 @@ export default function CozyPetRoom({
     setCabin((s) => ({ ...s, roomLighting: modeId }));
   };
 
-  // Active furniture shown in the "בחדר" row (including charlie-bed when owned)
-  const activeFurniture = [
-    ...DECOR_ITEMS.filter(
-      (item) =>
-        placedDecor.includes(item.id) &&
-        (item.alwaysAvailable || unlockedFurniture.includes(item.unlockId)),
-    ).map((item) => item.label),
-    ...(owned.includes("charlie-bed") ? ["כרית ענקית לצ׳ארלי"] : []),
-  ];
-
+  const previewPet = pets.mochi.status === "away" ? "charlie" : "mochi";
   const sleepingPetIds = PET_IDS.filter((id) =>
-    canPetSleep(id, pets[id], resting),
+    canPetSleep(pets[id], resting),
   );
 
   const renderPetBlock = (petId) => {
@@ -251,12 +218,10 @@ export default function CozyPetRoom({
     const isAway = pet.status === "away";
     const isSoftened = pet.status === "sad" || pet.status === "sick";
     const sleepy = !isAway && (resting || pet.energy < LOW_THRESHOLD);
-    const canSleep = canPetSleep(petId, pet, resting);
+    const canSleep = canPetSleep(pet, resting);
     const anim = activeAnim[petId];
     const spriteKey = anim ? anim.key : canSleep ? "sleep" : null;
-    const spriteLoop = !anim && canSleep;
     const displayMood = isAway ? "בטיול ארוך" : moodLabel(petId, pet);
-    const ownedAccessories = def.accessories.filter(([id]) => owned.includes(id));
 
     return (
       <section
@@ -280,22 +245,18 @@ export default function CozyPetRoom({
               aria-label={def.petAria}
               className="relative block w-full overflow-hidden rounded-[15px] bg-paper text-center"
             >
-              <PetSprite
+              <PetScene
                 petId={petId}
                 spriteKey={spriteKey}
                 playId={anim?.id ?? 0}
-                loop={spriteLoop}
                 alt={def.alt}
-                className={isSoftened ? "opacity-75 saturate-50" : ""}
+                worn={wornItems(cabin, petId)}
+                decor={decor}
+                lighting={roomLighting}
+                petClassName={isSoftened ? "saturate-50" : ""}
                 onDone={
                   anim ? () => handleAnimDone(petId, anim.id) : undefined
                 }
-              />
-
-              {/* Subtle daylight tint from selected room lighting */}
-              <span
-                className={`pointer-events-none absolute inset-0 ${currentLighting.tintClass}`}
-                aria-hidden="true"
               />
 
               {/* Status or sleepy badge on the picture */}
@@ -353,21 +314,6 @@ export default function CozyPetRoom({
             </span>
           )}
         </div>
-
-        {/* Owned accessories */}
-        {ownedAccessories.length > 0 && (
-          <div className="flex flex-wrap items-center gap-1.5 text-2xs text-ink-soft">
-            <span className="font-semibold text-ink-muted">אביזרים:</span>
-            {ownedAccessories.map(([id, label]) => (
-              <span
-                key={id}
-                className="rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 font-semibold text-ink"
-              >
-                {label}
-              </span>
-            ))}
-          </div>
-        )}
 
         {/* Four meters */}
         {!isAway && (
@@ -496,23 +442,6 @@ export default function CozyPetRoom({
         </div>
       )}
 
-      {/* Room furniture summary row */}
-      <div className="flex flex-wrap items-center gap-1.5 text-2xs text-ink-soft">
-        <span className="font-semibold text-ink-muted">בחדר:</span>
-        {activeFurniture.length > 0 ? (
-          activeFurniture.map((label) => (
-            <span
-              key={label}
-              className="rounded-full border border-ink/15 bg-surface px-2.5 py-0.5 font-semibold text-ink"
-            >
-              {label}
-            </span>
-          ))
-        ) : (
-          <span className="text-ink-muted">אין פריטים מוצבים כרגע</span>
-        )}
-      </div>
-
       {/* Sub-tabs: טיפול, שנ״צ, עיצוב */}
       <div
         role="tablist"
@@ -552,7 +481,7 @@ export default function CozyPetRoom({
           <p className="flex items-start gap-2 text-2xs text-ink-muted">
             <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-moss" aria-hidden />
             <span>
-              טיול אמיתי עם מוצ׳י ומשימות הסירוק ברולטת הבית מטפלים בהם גם כאן.
+              משימות הסירוק ברולטת הבית מטפלות בהם גם כאן.
             </span>
           </p>
         </div>
@@ -591,10 +520,12 @@ export default function CozyPetRoom({
               {sleepingPetIds.map((petId) => (
                 <div key={petId} className="pic-frame">
                   <div className="overflow-hidden rounded-[15px]">
-                    <PetSprite
+                    <PetScene
                       petId={petId}
                       spriteKey="sleep"
-                      loop
+                      worn={wornItems(cabin, petId)}
+                      decor={decor}
+                      lighting={roomLighting}
                       alt={PETS[petId].alt}
                     />
                   </div>
@@ -628,6 +559,18 @@ export default function CozyPetRoom({
       {/* Tab 3: Decor & Lighting */}
       {activeTab === "decor" && (
         <div className="space-y-4 py-1">
+          {/* The room itself, so every change is seen at once */}
+          <div className="pic-frame">
+            <div className="overflow-hidden rounded-[15px]">
+              <PetScene
+                petId={previewPet}
+                worn={wornItems(cabin, previewPet)}
+                decor={decor}
+                lighting={roomLighting}
+                alt={PETS[previewPet].alt}
+              />
+            </div>
+          </div>
           <div className="space-y-2">
             <h3 className="font-display text-base text-ink">
               תאורת אווירה
@@ -642,7 +585,8 @@ export default function CozyPetRoom({
                   className="choice justify-start"
                 >
                   <span
-                    className={`h-4 w-4 shrink-0 rounded-full border border-ink/20 ${mode.tintClass}`}
+                    className="h-4 w-4 shrink-0 rounded-full border border-ink/20"
+                    style={{ backgroundColor: mode.color }}
                     aria-hidden="true"
                   />
                   <span>{mode.name}</span>

@@ -6,6 +6,13 @@ import {
   initialPets,
 } from "./lib/pets";
 import { snackWeekBonus } from "./lib/snackBank";
+import {
+  claimGoal,
+  needsRollover,
+  rolloverGoals,
+  swapGoal,
+  toggleMark,
+} from "./lib/monthlyGoals";
 
 // Single localStorage-backed store. Bump the key version if the shape changes incompatibly.
 const KEY = "healing-cabin-v1";
@@ -14,7 +21,9 @@ const DEFAULTS = {
   days: {}, // { 'YYYY-MM-DD': { acid, qlaira, pillSet, bloat, bloatAreas, edema, snack, monster, protein, ... } } — daily quests reset by date key
   weighIns: [], // [{ date, kg }]
   owned: [], // pet accessory ids
-  badges: [], // earned badge ids
+  worn: null, // accessory ids shown in the picture; null = everything owned (before the wardrobe)
+  badges: [], // one-time badges from before the monthly goals; kept, no longer shown
+  monthlyGoals: null, // this month's achievements, see lib/monthlyGoals.js
   walkingMinutes: 65, // total accumulated indoor walking minutes (initial baseline)
   sosMode: false, // low energy / asthma mode
   proteinGoal: 110, // grams/day target (range 100g - 120g)
@@ -204,6 +213,15 @@ export function claimSnackBonus() {
   });
   return bonus;
 }
+
+// ---- Monthly achievements, see lib/monthlyGoals.js ----
+export function rolloverMonthlyGoals() {
+  if (needsRollover(state, todayKey())) setCabin((s) => rolloverGoals(s, todayKey()));
+}
+export const claimMonthlyGoal = (id) => setCabin((s) => claimGoal(s, id));
+export const swapMonthlyGoal = (id) => setCabin((s) => swapGoal(s, id, todayKey()));
+export const toggleGoalMark = (id) => setCabin((s) => toggleMark(s, id, todayKey()));
+
 export const useCabin = () => useSyncExternalStore(subscribe, () => state);
 
 export const PILL_REWARD = 4;

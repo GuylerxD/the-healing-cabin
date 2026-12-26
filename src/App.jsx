@@ -18,6 +18,7 @@ import {
   useCabin,
   toggleSectionCollapsed,
   rolloverSnackBank,
+  rolloverMonthlyGoals,
   tickPets,
   STORAGE_ERROR_EVENT,
 } from "./store";
@@ -75,6 +76,7 @@ export default function App() {
     const tick = () => {
       setNow(new Date());
       rolloverSnackBank();
+      rolloverMonthlyGoals();
       tickPets();
       syncEatenMeals();
     };

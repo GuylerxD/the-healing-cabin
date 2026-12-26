@@ -1,29 +1,17 @@
 import { useState, useEffect } from "react";
-import { ShoppingBag, Star, PawPrint } from "lucide-react";
+import { Check, ShoppingBag, Star, PawPrint } from "lucide-react";
 import { setCabin, todayKey, useCabin, useToday } from "../store";
 import { recoveryCoins } from "../lib/recovery";
+import {
+  ACCESSORIES,
+  accessoryImage,
+  buyAccessory,
+  toggleWorn,
+  wornItems,
+} from "../lib/wardrobe";
 import AchievementBadges from "../components/AchievementBadges";
 import CollapsibleCard from "../components/CollapsibleCard";
 import CozyPetRoom from "../components/CozyPetRoom";
-
-const SHOP = [
-  { id: "mochi-bow", pet: "mochi", name: "פפיון ורוד", price: 100 },
-  { id: "charlie-bell", pet: "charlie", name: "קולר פעמון", price: 100 },
-  { id: "mochi-scarf", pet: "mochi", name: "צעיף חורף", price: 180 },
-  { id: "charlie-hat", pet: "charlie", name: "כובע ג׳נטלמן", price: 180 },
-  { id: "mochi-bone", pet: "mochi", name: "צעצוע עצם", price: 280 },
-  { id: "charlie-fish", pet: "charlie", name: "צעצוע דג", price: 280 },
-  { id: "mochi-crown", pet: "mochi", name: "כתר נסיכה", price: 450 },
-  { id: "charlie-bed", pet: "charlie", name: "כרית מלוכה ענקית", price: 450 },
-];
-
-function buy(item) {
-  setCabin((s) =>
-    s.coins < item.price || s.owned.includes(item.id)
-      ? s
-      : { ...s, coins: s.coins - item.price, owned: [...s.owned, item.id] },
-  );
-}
 
 function useNow(active) {
   const [now, setNow] = useState(Date.now);
@@ -36,7 +24,11 @@ function useNow(active) {
 }
 
 export default function Cabin() {
-  const { coins, owned, recoveryStart } = useCabin();
+  const cabin = useCabin();
+  const { coins, owned, recoveryStart } = cabin;
+  const wornIds = ["mochi", "charlie"].flatMap((id) =>
+    Object.values(wornItems(cabin, id)).map((a) => a.id),
+  );
   const today = useToday();
   const resting = recoveryStart != null;
   const now = useNow(resting);
@@ -98,44 +90,61 @@ export default function Cabin() {
       <CollapsibleCard
         id="cabin-shop"
         title="חנות אביזרים"
-        badge={`${owned.length}/${SHOP.length} נרכשו`}
+        badge={`${owned.length}/${ACCESSORIES.length} נרכשו, רואים אותם בחדר`}
         icon={ShoppingBag}
       >
-        <div className="grid grid-cols-2 gap-2.5">
-          {SHOP.map((item) => {
-            const has = owned.includes(item.id);
-            const canAfford = coins >= item.price;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                disabled={has || !canAfford}
-                onClick={() => buy(item)}
-                className={
-                  has
-                    ? "flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border border-moss/30 bg-moss/10 px-3 py-2.5 text-center"
-                    : "btn btn-light flex-col gap-0.5 py-2.5"
-                }
-              >
-                <span className="font-display text-sm font-semibold text-ink">
-                  {item.name}
-                </span>
-                <span className="font-sans text-2xs font-normal text-ink-muted">
-                  {item.pet === "mochi" ? "למוצ׳י" : "לצ׳ארלי"} ·{" "}
-                  {has ? (
-                    "שלך"
-                  ) : (
-                    <>
-                      <span dir="ltr" className="tabular-nums">
-                        {item.price}
-                      </span>{" "}
-                      מטבעות
-                    </>
-                  )}
-                </span>
-              </button>
-            );
-          })}
+        <div className="space-y-3">
+          <p className="text-xs text-ink-soft">
+            פריט שקנית נשאר שלך. נגיעה בו מלבישה או מורידה אותו בציור שבחדר.
+          </p>
+          <div className="grid grid-cols-2 gap-2.5">
+            {ACCESSORIES.map((item) => {
+              const has = owned.includes(item.id);
+              const isWorn = wornIds.includes(item.id);
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  disabled={!has && coins < item.price}
+                  aria-pressed={has ? isWorn : undefined}
+                  onClick={() =>
+                    setCabin((s) =>
+                      has ? toggleWorn(s, item.id) : buyAccessory(s, item.id),
+                    )
+                  }
+                  className="btn btn-light flex-col gap-1 px-2 py-2.5"
+                >
+                  <img
+                    src={`${import.meta.env.BASE_URL}${accessoryImage(item.id)}`}
+                    alt=""
+                    draggable={false}
+                    className={`h-16 w-full object-contain ${has ? "" : "opacity-70"}`}
+                  />
+                  <span className="text-sm text-ink">{item.name}</span>
+                  <span className="inline-flex items-center gap-1 font-sans text-2xs text-ink-muted">
+                    {item.pet === "mochi" ? "למוצ׳י" : "לצ׳ארלי"} ·{" "}
+                    {has ? (
+                      isWorn ? (
+                        <span className="inline-flex items-center gap-1 font-bold text-moss">
+                          <Check className="h-3.5 w-3.5" aria-hidden />
+                          בציור
+                        </span>
+                      ) : (
+                        "שלך, לא בשימוש"
+                      )
+                    ) : (
+                      <>
+                        <span dir="ltr" className="tabular-nums">
+                          {item.price}
+                        </span>{" "}
+                        מטבעות
+                      </>
+                    )}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </CollapsibleCard>
     </div>

@@ -1,182 +1,114 @@
 import { useEffect, useRef, useState } from "react";
 import { PET_SPRITES } from "../lib/petSprites";
+import { accessoryImage } from "../lib/wardrobe";
 
-const loadedStrips = new Set();
+const asset = (file) => `${import.meta.env.BASE_URL}${file}`;
 
-function prefersReducedMotion() {
-  return (
-    typeof window !== "undefined" &&
-    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true
-  );
+function useReducedMotion() {
+  const query = "(prefers-reduced-motion: reduce)";
+  const [reduced, setReduced] = useState(() => window.matchMedia(query).matches);
+  useEffect(() => {
+    const media = window.matchMedia(query);
+    const onChange = () => setReduced(media.matches);
+    media.addEventListener("change", onChange);
+    return () => media.removeEventListener("change", onChange);
+  }, []);
+  return reduced;
 }
 
+// Plays one strip like a GIF, with the worn items following the pet in every frame.
+// Without spriteKey the pet sits and lives a little: blinks, wags its tail.
 export default function PetSprite({
   petId,
   spriteKey = null,
   playId = 0,
-  loop = false,
+  worn = {},
   alt,
   className = "",
   onDone,
 }) {
-  const petData = PET_SPRITES[petId];
-  const sprite = spriteKey ? (petData?.sprites?.[spriteKey] ?? null) : null;
-  const idleSrc = petData ? `${import.meta.env.BASE_URL}${petData.idle}` : "";
-  const stripSrc = sprite ? `${import.meta.env.BASE_URL}${sprite.file}` : null;
-  const runKey = sprite
-    ? `${petId}:${spriteKey}:${playId}:${loop ? 1 : 0}`
-    : null;
+  const sprites = PET_SPRITES[petId];
+  const key = spriteKey && sprites[spriteKey] ? spriteKey : "idle";
+  const reduced = useReducedMotion();
 
-  const [playback, setPlayback] = useState({
-    key: null,
-    ready: false,
-    frame: 0,
-  });
-
+  // The strip on screen changes only once the next one is decoded, so nothing flashes
+  const [shown, setShown] = useState({ key: "idle", frame: 0 });
   const onDoneRef = useRef(onDone);
   useEffect(() => {
     onDoneRef.current = onDone;
   }, [onDone]);
 
-  // Preload this pet's available strips on mount
   useEffect(() => {
-    const sprites = PET_SPRITES[petId]?.sprites;
-    if (!sprites) return;
-    const preloaded = Object.values(sprites).map((s) => {
-      const url = `${import.meta.env.BASE_URL}${s.file}`;
-      const img = new Image();
-      img.onload = () => loadedStrips.add(url);
-      img.src = url;
-      return img;
-    });
-    return () => {
-      for (const img of preloaded) {
-        img.onload = null;
-      }
-    };
+    for (const s of Object.values(PET_SPRITES[petId])) new Image().src = asset(s.file);
   }, [petId]);
 
   useEffect(() => {
-    if (!runKey || !sprite || !stripSrc || !sprite.steps.length) return;
-
-    let cancelled = false;
-    let timerId = null;
-    const reduced = prefersReducedMotion();
-
-    const startPlayback = () => {
-      if (cancelled) return;
-
-      if (reduced) {
-        if (loop) return;
-        const totalMs = sprite.steps.reduce((sum, [, ms]) => sum + ms, 0);
-        timerId = setTimeout(() => {
-          if (!cancelled) onDoneRef.current?.();
-        }, totalMs);
+    const sprite = PET_SPRITES[petId][key];
+    let timer = null;
+    let stopped = false;
+    const play = (i) => {
+      if (stopped) return;
+      if (i >= sprite.steps.length) {
+        if (onDoneRef.current) onDoneRef.current();
+        else play(0);
         return;
       }
-
-      const scheduleStep = (stepIndex) => {
-        const [, ms] = sprite.steps[stepIndex];
-        timerId = setTimeout(() => {
-          if (cancelled) return;
-          const nextIndex = stepIndex + 1;
-          if (nextIndex < sprite.steps.length) {
-            setPlayback({
-              key: runKey,
-              ready: true,
-              frame: sprite.steps[nextIndex][0],
-            });
-            scheduleStep(nextIndex);
-          } else if (loop) {
-            setPlayback({
-              key: runKey,
-              ready: true,
-              frame: sprite.steps[0][0],
-            });
-            scheduleStep(0);
-          } else {
-            onDoneRef.current?.();
-          }
-        }, ms);
-      };
-
-      scheduleStep(0);
+      const [frame, ms] = sprite.steps[i];
+      setShown({ key, frame });
+      timer = setTimeout(() => play(i + 1), ms);
     };
-
-    if (loadedStrips.has(stripSrc)) {
-      startPlayback();
-      return () => {
-        cancelled = true;
-        clearTimeout(timerId);
-      };
-    }
-
+    const start = () => {
+      if (stopped) return;
+      if (!reduced) return play(0);
+      setShown({ key, frame: sprite.still });
+      const total = sprite.steps.reduce((sum, [, ms]) => sum + ms, 0);
+      timer = setTimeout(() => onDoneRef.current?.(), total);
+    };
     const img = new Image();
-    img.onload = () => {
-      if (cancelled) return;
-      loadedStrips.add(stripSrc);
-      setPlayback({
-        key: runKey,
-        ready: true,
-        frame: reduced ? sprite.still : sprite.steps[0][0],
-      });
-      startPlayback();
-    };
-    img.onerror = () => {
-      if (cancelled) return;
-      onDoneRef.current?.();
-    };
-    img.src = stripSrc;
-
+    img.src = asset(sprite.file);
+    img.decode().then(start, start);
     return () => {
-      cancelled = true;
-      clearTimeout(timerId);
-      img.onload = null;
-      img.onerror = null;
+      stopped = true;
+      clearTimeout(timer);
     };
-  }, [runKey, sprite, stripSrc, loop]);
+  }, [petId, key, playId, reduced]);
 
-  if (!petData) return null;
-
-  const isSynced = playback.key === runKey;
-  const isReady = Boolean(
-    sprite && stripSrc && (isSynced ? playback.ready : loadedStrips.has(stripSrc)),
-  );
-  const currentFrame = !sprite
-    ? 0
-    : isSynced
-      ? playback.frame
-      : prefersReducedMotion()
-        ? sprite.still
-        : (sprite.steps[0]?.[0] ?? 0);
+  const sprite = sprites[shown.key];
+  const wearing = ["neck", "head"].flatMap((slot) => {
+    const item = worn[slot];
+    const at = sprite.anchors?.[slot]?.[shown.frame];
+    return item && at ? [{ item, at }] : [];
+  });
 
   return (
-    <div
-      dir="ltr"
-      className="relative aspect-[4/3] w-full overflow-hidden bg-paper"
-    >
-      {isReady && sprite ? (
+    <div dir="ltr" className={`absolute inset-0 overflow-hidden ${className}`}>
+      <img
+        src={asset(sprite.file)}
+        alt={alt}
+        draggable={false}
+        style={{
+          width: `${sprite.frames * 100}%`,
+          maxWidth: "none",
+          transform: `translate3d(-${(shown.frame * 100) / sprite.frames}%, 0, 0)`,
+        }}
+        className="pointer-events-none absolute left-0 top-0 block h-full select-none"
+      />
+      {wearing.map(({ item, at: [x, y, deg, scale] }) => (
         <img
-          src={stripSrc}
-          alt={alt}
+          key={item.id}
+          src={asset(accessoryImage(item.id))}
+          alt=""
           draggable={false}
           style={{
-            width: `${sprite.frames * 100}%`,
-            maxWidth: "none",
-            transform: `translate3d(-${(currentFrame * 100) / sprite.frames}%, 0, 0)`,
+            left: `${x}%`,
+            top: `${y + item.dy * scale}%`,
+            width: `${item.w * scale}%`,
+            transformOrigin: `50% ${item.hold}%`,
+            transform: `translate(-50%, -${item.hold}%) rotate(${deg}deg)`,
           }}
-          className={`pointer-events-none absolute left-0 top-0 block h-full select-none ${className}`}
+          className="pointer-events-none absolute block max-w-none select-none"
         />
-      ) : (
-        <img
-          src={idleSrc}
-          alt={alt}
-          width={800}
-          height={600}
-          draggable={false}
-          className={`block h-full w-full object-cover object-center select-none ${className}`}
-        />
-      )}
+      ))}
     </div>
   );
 }
