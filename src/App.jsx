@@ -16,6 +16,7 @@ import { BACKUP_CHANGED_EVENT } from "./components/BackupSection";
 import { isBackupDue } from "./lib/backup";
 import {
   useCabin,
+  setCabin,
   toggleSectionCollapsed,
   rolloverSnackBank,
   rolloverMonthlyGoals,
@@ -99,6 +100,9 @@ export default function App() {
     setActiveTab(tabId);
     if (!cardId) return;
     toggleSectionCollapsed(cardId, false);
+    // Movement has two sub-tabs; open the one that holds the card
+    if (cardId.startsWith("movement-pad")) setCabin((s) => ({ ...s, movementTab: "pad" }));
+    if (cardId === "movement-daily-workout") setCabin((s) => ({ ...s, movementTab: "daily" }));
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;

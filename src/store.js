@@ -163,10 +163,10 @@ export function petAction(petId, action) {
   return result;
 }
 
-export function boostPet(petId, deltas, options) {
+export function boostPet(petId, deltas) {
   const now = Date.now();
   setCabin((s) =>
-    boostPetState({ ...s, pets: withPetsUpToDate(s, now) }, petId, deltas, options),
+    boostPetState({ ...s, pets: withPetsUpToDate(s, now) }, petId, deltas),
   );
 }
 
@@ -296,13 +296,16 @@ export const SECTION_IDS = [
   "cabin-shop",
 ];
 
-export const areAllSectionsCollapsed = (collapsedSections = {}) =>
-  SECTION_IDS.every((id) => collapsedSections[id] !== false); // missing = closed
+// Section ids start with the id of their tab
+const sectionsOf = (tabId) => SECTION_IDS.filter((id) => id.startsWith(`${tabId}-`));
 
-export function setAllSectionsCollapsed(collapsed = true) {
+export const areTabSectionsCollapsed = (collapsedSections = {}, tabId) =>
+  sectionsOf(tabId).every((id) => collapsedSections[id] !== false); // missing = closed
+
+export function setTabSectionsCollapsed(tabId, collapsed) {
   setCabin((s) => {
     const updated = { ...(s.collapsedSections ?? {}) };
-    SECTION_IDS.forEach((k) => {
+    sectionsOf(tabId).forEach((k) => {
       updated[k] = collapsed;
     });
     return {

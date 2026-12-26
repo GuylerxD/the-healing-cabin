@@ -183,13 +183,10 @@ export function applyPetAction(cabin, petId, action, now = Date.now()) {
   };
 }
 
-// Real-life care (a walk with Mochi, brushing in the home roulette) — free boosts.
-export function boostPetState(cabin, petId, deltas, { bringHome = false } = {}) {
-  let pet = cabin.pets[petId];
-  if (pet.status === "away") {
-    if (!bringHome) return cabin;
-    pet = { ...pet, status: "ok", hunger: 50, happiness: 50, energy: 50, clean: 50 };
-  }
+// Real-life care (brushing in the home roulette) — free boosts.
+export function boostPetState(cabin, petId, deltas) {
+  const pet = cabin.pets[petId];
+  if (pet.status === "away") return cabin;
   const cap = statCap(pet);
   const next = { ...pet };
   for (const [s, d] of Object.entries(deltas)) next[s] = clamp(pet[s] + d, cap);

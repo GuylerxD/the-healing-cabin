@@ -7,7 +7,10 @@ import { WATER_MIN_ML, waterMlOf } from "./water";
 // level higher, a goal left under half way comes back one level lower.
 //
 // state.monthlyGoals = {
-//   plan: { month: "YYYY-MM", from: "YYYY-MM-DD", goals: [{ id, level, target, paid }], bonusPaid },
+//   plan: { month: "YYYY-MM", short, bonusPaid, goals: [{ id, level, target, from, adapts, paid }] },
+//     from: the first day that counts. adapts: false when the goal started late (or was swapped
+//     in), so its result does not move the level. short: a first plan in the last days of a
+//     month, a warm-up without bonus or history.
 //   levels: { [goalId]: level }, lastSeen: { [goalId]: "YYYY-MM" },
 //   history: [{ month, done, total }],
 // }
@@ -54,7 +57,7 @@ export const GOALS = [
     title: "אימוני ישבן",
     unit: "אימונים",
     desc: "גם האימון העדין נספר",
-    ladder: [3, 5, 7, 9, 11],
+    ladder: [3, 5, 6, 8, 9],
     count: (d) => yes(d.glute),
     card: ["movement", "movement-pad-glutes"],
   },
@@ -94,7 +97,7 @@ export const GOALS = [
     title: "צ׳ק-אין בוקר מלא",
     unit: "בקרים",
     desc: "גלולה, חומציות ונפיחות, שלושתם באותו יום",
-    ladder: [8, 14, 18, 22, 26],
+    ladder: [8, 13, 17, 20, 24],
     count: (d) => yes(isMorningComplete(d)),
     card: ["tracking", "tracking-morning"],
   },
@@ -105,7 +108,7 @@ export const GOALS = [
     unit: "ימים",
     desc: "ימים עם 3 צעדים או יותר ברשימת הטיפוח היומית",
     ladder: [5, 9, 13, 17, 22],
-    count: (d) => yes((d.selfCareCount ?? 0) >= 3),
+    count: (d) => yes(d.selfCareGood),
     card: ["lifestyle", "lifestyle-selfcare"],
   },
   {
@@ -123,7 +126,7 @@ export const GOALS = [
     area: "life",
     title: "הטענה אישית",
     unit: "ימים",
-    desc: "משהו קטן שממלא אותך: אמבטיה חמה, ספר, מוזיקה, שינה בצהריים",
+    desc: "משהו קטן שממלא אותך: ספר טוב, מוזיקה, מקלחת חמה, משהו יפה לעיניים",
     ladder: [3, 5, 7, 9, 12],
     manual: true,
   },
@@ -200,8 +203,10 @@ function sumDays(def, cabin, from, to) {
   return sum;
 }
 
-export const goalProgress = (cabin, plan, goalId) =>
-  sumDays(GOAL_BY_ID[goalId], cabin, plan.from, `${plan.month}-31`);
+export function goalProgress(cabin, goal) {
+  const def = GOAL_BY_ID[goal.id];
+  return def ? sumDays(def, cabin, goal.from, `${monthOf(goal.from)}-31`) : 0;
+}
 
 // A goal seen before keeps its level. A new one starts just above the last 30 days.
 function startLevel(def, cabin, levels, today) {
@@ -212,13 +217,16 @@ function startLevel(def, cabin, levels, today) {
   return next === -1 ? top : next;
 }
 
-function makeGoal(def, cabin, levels, from, today) {
+// The target shrinks with the days that are left.
+function makeGoal(def, cabin, levels, from, today, adapts) {
   const level = startLevel(def, cabin, levels, today);
-  const share = daysLeftInMonth(from) / daysInMonth(monthOf(from));
+  const share = daysLeftInMonth(today) / daysInMonth(monthOf(today));
   return {
     id: def.id,
     level,
     target: Math.max(1, Math.round(def.ladder[level] * share)),
+    from,
+    adapts,
     paid: false,
   };
 }
@@ -226,17 +234,18 @@ function makeGoal(def, cabin, levels, from, today) {
 // Least recently used goal of each area, never the one just played.
 function makePlan(cabin, mg, today) {
   const month = monthOf(today);
-  // A plan that starts late in the month gets a smaller target and counts from today
-  const from = dayOf(today) <= 7 ? `${month}-01` : today;
+  // Opened in the first week: the whole month counts. Later: counting starts today.
+  const early = dayOf(today) <= 7;
+  const from = early ? `${month}-01` : today;
   const last = new Set((mg.plan?.goals ?? []).map((g) => g.id));
   const goals = AREAS.map((area) => {
     const pool = GOALS.filter((g) => g.area === area.id && !last.has(g.id));
     const def = pool.reduce((best, g) =>
       (mg.lastSeen[g.id] ?? "") < (mg.lastSeen[best.id] ?? "") ? g : best,
     );
-    return makeGoal(def, cabin, mg.levels, from, today);
+    return makeGoal(def, cabin, mg.levels, from, today, early);
   });
-  return { month, from, goals, bonusPaid: false };
+  return { month, short: daysLeftInMonth(today) < 7, goals, bonusPaid: false };
 }
 
 const emptyState = { plan: null, levels: {}, lastSeen: {}, history: [] };
@@ -258,32 +267,30 @@ export function rolloverGoals(cabin, today) {
     const { plan } = mg;
     const levels = { ...mg.levels };
     const lastSeen = { ...mg.lastSeen };
-    const fullMonth = dayOf(plan.from) === 1;
     let done = 0;
     for (const g of plan.goals) {
       const def = GOAL_BY_ID[g.id];
       if (!def) continue;
       lastSeen[g.id] = plan.month;
-      const progress = goalProgress(cabin, plan, g.id);
+      const progress = goalProgress(cabin, g);
       const reached = g.paid || progress >= g.target;
       if (reached) done += 1;
       if (reached && !g.paid) coins += goalReward(g.level);
       levels[g.id] = g.level;
-      if (fullMonth && reached) {
+      if (g.adapts && reached) {
         levels[g.id] = Math.min(def.ladder.length - 1, g.level + 1);
-      } else if (fullMonth && progress < g.target / 2) {
+      } else if (g.adapts && progress < g.target / 2) {
         levels[g.id] = Math.max(0, g.level - 1);
       }
     }
-    if (done === plan.goals.length && !plan.bonusPaid) coins += MONTH_BONUS;
+    if (done === plan.goals.length && !plan.bonusPaid && !plan.short) coins += MONTH_BONUS;
     next = {
       ...mg,
       levels,
       lastSeen,
-      history: [
-        ...mg.history,
-        { month: plan.month, done, total: plan.goals.length },
-      ].slice(-24),
+      history: plan.short
+        ? mg.history
+        : [...mg.history, { month: plan.month, done, total: plan.goals.length }].slice(-24),
     };
   }
   return {
@@ -297,11 +304,11 @@ export function rolloverGoals(cabin, today) {
 export function claimGoal(cabin, goalId) {
   const mg = cabin.monthlyGoals;
   const goal = mg?.plan?.goals.find((g) => g.id === goalId);
-  if (!goal || goal.paid || goalProgress(cabin, mg.plan, goalId) < goal.target) {
+  if (!goal || goal.paid || goalProgress(cabin, goal) < goal.target) {
     return cabin;
   }
   const goals = mg.plan.goals.map((g) => (g.id === goalId ? { ...g, paid: true } : g));
-  const bonus = !mg.plan.bonusPaid && goals.every((g) => g.paid);
+  const bonus = !mg.plan.bonusPaid && !mg.plan.short && goals.every((g) => g.paid);
   return {
     ...cabin,
     coins: cabin.coins + goalReward(goal.level) + (bonus ? MONTH_BONUS : 0),
@@ -312,17 +319,17 @@ export function claimGoal(cabin, goalId) {
   };
 }
 
-// Replace an unfinished goal with the next one of the same area.
+// Replace an unfinished goal with the next one of the same area. The new one starts today.
 export function swapGoal(cabin, goalId, today) {
   const mg = cabin.monthlyGoals;
   const goal = mg?.plan?.goals.find((g) => g.id === goalId);
-  if (!goal || goal.paid || goalProgress(cabin, mg.plan, goalId) >= goal.target) {
+  if (!goal || !GOAL_BY_ID[goalId] || goal.paid || goalProgress(cabin, goal) >= goal.target) {
     return cabin;
   }
   const pool = GOALS.filter((g) => g.area === GOAL_BY_ID[goalId].area);
   const at = pool.findIndex((g) => g.id === goalId);
   const def = pool[(at + 1) % pool.length];
-  const fresh = makeGoal(def, cabin, mg.levels ?? {}, mg.plan.from, today);
+  const fresh = makeGoal(def, cabin, mg.levels ?? {}, today, today, false);
   return {
     ...cabin,
     monthlyGoals: {
