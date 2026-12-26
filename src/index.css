@@ -133,6 +133,21 @@ body {
   }
 }
 
+/* Today's picture (LiveScene): one 14 s loop, three parts taking turns */
+@keyframes mochi-blink {
+  0%, 11.9%, 13.3%, 43.9%, 45.3%, 46.9%, 48.3%, 79.9%, 81.3%, 100% { opacity: 0; }
+  12%, 13.2%, 44%, 45.2%, 47%, 48.2%, 80%, 81.2% { opacity: 1; }
+}
+@keyframes charlie-look {
+  0%, 57.9%, 73.1%, 100% { opacity: 0; }
+  58%, 65.9%, 67.1%, 73% { opacity: 1; }
+  66%, 67% { opacity: 0; }
+}
+@keyframes charlie-tail {
+  0%, 22%, 56%, 100% { opacity: 0; }
+  24.5%, 53.5% { opacity: 1; }
+}
+
 .animate-gentle-vibrate {
   animation: gentle-vibrate 0.22s ease-in-out;
 }

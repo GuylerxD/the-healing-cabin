@@ -16,6 +16,7 @@ import {
   isMorningComplete,
   isWorkoutDoneToday,
 } from "../lib/dayStatus";
+import LiveScene from "../components/LiveScene";
 import SmartBubbles from "../components/SmartBubbles";
 
 const JOURNEY_STOPS = [
@@ -161,13 +162,7 @@ export default function Today({ onNavigate, now }) {
     <div className="space-y-4 text-right" dir="rtl">
       {/* Framed 16:9 scene */}
       <div className="pic-frame overflow-hidden">
-        <img
-          src={`${import.meta.env.BASE_URL}art/scene-cuddle.jpg`}
-          alt="מוצ׳י וצ׳ארלי מתכרבלים יחד על כרית"
-          width={1200}
-          height={675}
-          className="block aspect-video w-full rounded-[15px] object-cover"
-        />
+        <LiveScene />
       </div>
 
       {/* The single next step */}
