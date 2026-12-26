@@ -69,3 +69,13 @@ export function buyAccessory(s, id) {
   const bought = { ...s, worn: wornIds(s), coins: s.coins - item.price, owned: [...s.owned, id] };
   return toggleWorn(bought, id);
 }
+
+// Ids of the furniture that is both unlocked and placed in the room
+export function placedDecorIds(cabin) {
+  const { placedDecor = ["rug", "plant", "salt-lamp"], unlockedFurniture = [] } = cabin;
+  return DECOR_ITEMS.filter(
+    (d) =>
+      placedDecor.includes(d.id) &&
+      (d.alwaysAvailable || unlockedFurniture.includes(d.unlockId)),
+  ).map((d) => d.id);
+}

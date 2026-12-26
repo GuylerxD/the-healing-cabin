@@ -6,6 +6,7 @@ import {
   ACCESSORIES,
   accessoryImage,
   buyAccessory,
+  placedDecorIds,
   toggleWorn,
   wornItems,
 } from "../lib/wardrobe";
@@ -13,6 +14,7 @@ import { goalProgress } from "../lib/monthlyGoals";
 import MonthlyGoals from "../components/MonthlyGoals";
 import CollapsibleCard from "../components/CollapsibleCard";
 import CozyPetRoom from "../components/CozyPetRoom";
+import PetScene from "../components/PetScene";
 
 function useNow(active) {
   const [now, setNow] = useState(Date.now);
@@ -111,6 +113,25 @@ export default function Cabin({ onNavigate }) {
           <p className="text-xs text-ink-soft">
             פריט שקנית נשאר שלך. נגיעה בו מלבישה או מורידה אותו בציור שבחדר.
           </p>
+          {/* Both pets as they look now, so a tap shows its result right here */}
+          <div className="grid grid-cols-2 gap-2.5">
+            {[
+              ["mochi", "מוצ׳י עם האביזרים שלה"],
+              ["charlie", "צ׳ארלי עם האביזרים שלו"],
+            ].map(([petId, alt]) => (
+              <div key={petId} className="pic-frame">
+                <div className="overflow-hidden rounded-[15px]">
+                  <PetScene
+                    petId={petId}
+                    worn={wornItems(cabin, petId)}
+                    decor={placedDecorIds(cabin)}
+                    lighting={cabin.roomLighting}
+                    alt={alt}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
           <div className="grid grid-cols-2 gap-2.5">
             {ACCESSORIES.map((item) => {
               const has = owned.includes(item.id);

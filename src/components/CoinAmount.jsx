@@ -6,7 +6,7 @@ export default function CoinAmount({ amount, className = "" }) {
     <span
       className={`inline-flex items-center gap-0.5 whitespace-nowrap align-middle ${className}`}
     >
-      {amount}
+      <span dir="ltr">{amount}</span>
       <Coins className="h-3.5 w-3.5" aria-label="מטבעות" />
     </span>
   );

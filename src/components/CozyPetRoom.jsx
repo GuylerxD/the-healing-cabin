@@ -14,7 +14,7 @@ import {
   moodLabel,
 } from "../lib/pets";
 import { PET_SPRITES } from "../lib/petSprites";
-import { DECOR_ITEMS, LIGHTING_MODES, wornItems } from "../lib/wardrobe";
+import { DECOR_ITEMS, LIGHTING_MODES, placedDecorIds, wornItems } from "../lib/wardrobe";
 import CoinAmount from "./CoinAmount";
 import PetScene from "./PetScene";
 
@@ -132,11 +132,7 @@ export default function CozyPetRoom({
     };
   }, []);
 
-  const decor = DECOR_ITEMS.filter(
-    (item) =>
-      placedDecor.includes(item.id) &&
-      (item.alwaysAvailable || unlockedFurniture.includes(item.unlockId)),
-  ).map((item) => item.id);
+  const decor = placedDecorIds(cabin);
 
   const spawnHearts = (petId) => {
     const newHearts = Array.from({ length: 5 }, () => {
@@ -436,9 +432,7 @@ export default function CozyPetRoom({
               דק׳
             </span>
           </span>
-          <span dir="ltr" className="tabular-nums">
-            +{pending} מטבעות
-          </span>
+          <CoinAmount amount={`+${pending}`} className="tabular-nums" />
         </div>
       )}
 
