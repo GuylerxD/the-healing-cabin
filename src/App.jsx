@@ -10,6 +10,8 @@ import {
   Settings,
   TriangleAlert,
   X,
+  ChevronsDownUp,
+  ChevronsUpDown,
 } from "lucide-react";
 import SettingsModal from "./components/SettingsModal";
 import { BACKUP_CHANGED_EVENT } from "./components/BackupSection";
@@ -18,6 +20,8 @@ import {
   useCabin,
   setCabin,
   toggleSectionCollapsed,
+  areTabSectionsCollapsed,
+  setTabSectionsCollapsed,
   rolloverSnackBank,
   rolloverMonthlyGoals,
   tickPets,
@@ -67,9 +71,10 @@ export default function App() {
     };
   }, []);
 
-  const { coins, longGoal, pets } = useCabin();
+  const { coins, longGoal, pets, collapsedSections } = useCabin();
   const currentTab = TABS.find((t) => t.id === activeTab) ?? TABS[0];
   const { Screen } = currentTab;
+  const allCollapsed = areTabSectionsCollapsed(collapsedSections, activeTab);
 
   // Time-based updates: clock, weekly snack-bank bonus, pet decay, and meals eaten in My Recipes.
   // Run on load, every minute while open, and whenever the app returns to the foreground.
@@ -145,6 +150,26 @@ export default function App() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            {!isToday && (
+              <button
+                type="button"
+                onClick={() =>
+                  setTabSectionsCollapsed(activeTab, !allCollapsed)
+                }
+                aria-label={
+                  allCollapsed ? "פתיחת כל הסעיפים" : "כיווץ כל הסעיפים"
+                }
+                title={allCollapsed ? "פתיחת כל הסעיפים" : "כיווץ כל הסעיפים"}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-ink/5"
+              >
+                {allCollapsed ? (
+                  <ChevronsUpDown className="h-5 w-5 text-moss" aria-hidden />
+                ) : (
+                  <ChevronsDownUp className="h-5 w-5 text-moss" aria-hidden />
+                )}
+              </button>
+            )}
+
             <div
               className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 py-1"
               aria-label={`${coins} מטבעות`}
@@ -210,7 +235,7 @@ export default function App() {
         {isToday ? (
           <Today onNavigate={handleNavigate} now={now} />
         ) : (
-          <Screen />
+          <Screen onNavigate={handleNavigate} />
         )}
       </main>
 

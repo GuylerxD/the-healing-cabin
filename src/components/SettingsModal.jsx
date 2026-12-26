@@ -6,15 +6,8 @@ import {
   Star,
   Check,
   ShieldCheck,
-  ChevronsUp,
-  ChevronsDown,
 } from "lucide-react";
-import {
-  areAllSectionsCollapsed,
-  setAllSectionsCollapsed,
-  setCabin,
-  useCabin,
-} from "../store";
+import { setCabin, useCabin } from "../store";
 import PillReminderToggle from "./PillReminderToggle";
 import BackupSection from "./BackupSection";
 
@@ -34,11 +27,9 @@ function Section({ icon: Icon, title, hint, children }) {
 }
 
 export default function SettingsModal({ isOpen, onClose }) {
-  const { longGoal = "", collapsedSections } = useCabin();
+  const { longGoal = "" } = useCabin();
   const [goalDraft, setGoalDraft] = useState(longGoal);
   const [goalSaved, setGoalSaved] = useState(false);
-
-  const isAllCollapsed = areAllSectionsCollapsed(collapsedSections);
 
   // Refresh the draft each time the window opens
   useEffect(() => {
@@ -90,30 +81,6 @@ export default function SettingsModal({ isOpen, onClose }) {
         </header>
 
         <div className="space-y-5 overflow-y-auto px-5 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-          <Section
-            icon={isAllCollapsed ? ChevronsDown : ChevronsUp}
-            title="תצוגת סעיפים"
-            hint="פתיחה או כיווץ של כל הסעיפים בכל המסכים בבת אחת"
-          >
-            <button
-              type="button"
-              onClick={() => setAllSectionsCollapsed(!isAllCollapsed)}
-              className="btn btn-light w-full"
-            >
-              {isAllCollapsed ? (
-                <>
-                  <ChevronsDown className="h-4 w-4" aria-hidden />
-                  <span>פתיחת כל הסעיפים</span>
-                </>
-              ) : (
-                <>
-                  <ChevronsUp className="h-4 w-4" aria-hidden />
-                  <span>כיווץ כל הסעיפים</span>
-                </>
-              )}
-            </button>
-          </Section>
-
           <Section
             icon={ShieldCheck}
             title="גיבוי ושחזור"

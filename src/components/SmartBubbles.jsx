@@ -10,9 +10,24 @@ import {
   Sparkles,
   Headphones,
   Flame,
-  Volume2,
 } from "lucide-react";
 import { updateToday, useToday } from "../store";
+import { RECHARGE_IDEAS } from "../data/rechargeIdeas";
+import RechargeIdea from "./RechargeIdea";
+
+function DoneButton({ done, onDone, label, doneLabel }) {
+  return (
+    <button
+      type="button"
+      disabled={done}
+      onClick={onDone}
+      className="btn text-xs"
+    >
+      <Check className="h-4 w-4 shrink-0" aria-hidden />
+      <span>{done ? doneLabel : label}</span>
+    </button>
+  );
+}
 
 export default function SmartBubbles({ onNavigateTab, activeTab }) {
   const today = useToday();
@@ -34,7 +49,12 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
   const showGlucose = activeTab === "nutrition" && (today.meals ?? 0) > 0;
 
   // Mood Haven Tab selection
-  const [moodTab, setMoodTab] = useState("diffuser"); // diffuser | audio | mindfulness
+  const [moodTab, setMoodTab] = useState("diffuser"); // diffuser | audio | recharge
+  const [rechargeIdx, setRechargeIdx] = useState(() =>
+    Math.floor(Math.random() * RECHARGE_IDEAS.length),
+  );
+  const rechargeIdea = RECHARGE_IDEAS[rechargeIdx];
+  const rechargeDone = !!today.goalMarks?.recharge;
 
   // State for Breathing 4-7-8 exercise
   const [breathingActive, setBreathingActive] = useState(false);
@@ -97,20 +117,21 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
           </p>
 
           {/* Sub tabs inside Mood Bubble */}
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-3 gap-1.5">
             {[
-              { id: "diffuser", label: "מכשיר אדים 🌿" },
-              { id: "audio", label: "מוזיקה מרגיעה 🎧" },
-              { id: "mindfulness", label: "דמיון ומיינדפולנס 🧘‍♀️" },
+              { id: "diffuser", label: "אדים 🌿", done: !!today.diffuserOn },
+              { id: "audio", label: "מוזיקה 🎧", done: !!today.calmMusic },
+              { id: "recharge", label: "הטענה 🔋", done: rechargeDone },
             ].map((tab) => (
               <button
                 key={tab.id}
                 type="button"
                 aria-pressed={moodTab === tab.id}
                 onClick={() => setMoodTab(tab.id)}
-                className="choice px-2 text-2xs"
+                className="choice px-1.5 text-2xs whitespace-nowrap"
               >
-                {tab.label}
+                {tab.done && <Check className="h-3.5 w-3.5 shrink-0" aria-hidden />}
+                <span>{tab.label}</span>
               </button>
             ))}
           </div>
@@ -119,7 +140,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
           {moodTab === "diffuser" && (
             <div className="space-y-2 border-t border-ink/15 pt-3">
               <div className="flex items-center gap-2 text-xs font-bold text-bluebell">
-                <Flame className="h-4 w-4" />
+                <Flame className="h-4 w-4" aria-hidden />
                 <span>הדלקת מכשיר אדים ושמנים אתריים מומלצים:</span>
               </div>
               <ul className="space-y-1.5 pr-1 text-xs text-ink">
@@ -146,16 +167,12 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                 </li>
               </ul>
               <div className="flex justify-end pt-1">
-                <button
-                  disabled={today.diffuserOn}
-                  onClick={() => updateToday({ diffuserOn: true }, 2)}
-                  className="btn text-xs"
-                >
-                  <Check className="h-4 w-4" />
-                  {today.diffuserOn
-                    ? "הדלקתי אדים (+2 מטבעות)"
-                    : "הדלקתי את המכשיר (+2 מטבעות)"}
-                </button>
+                <DoneButton
+                  done={!!today.diffuserOn}
+                  onDone={() => updateToday({ diffuserOn: true }, 2)}
+                  label="הדלקתי את המכשיר (+2 מטבעות)"
+                  doneLabel="הדלקתי אדים (+2 מטבעות)"
+                />
               </div>
             </div>
           )}
@@ -164,7 +181,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
           {moodTab === "audio" && (
             <div className="space-y-2 border-t border-ink/15 pt-3">
               <div className="flex items-center gap-2 text-xs font-bold text-berry">
-                <Headphones className="h-4 w-4" />
+                <Headphones className="h-4 w-4" aria-hidden />
                 <span>מוזיקה וצלילים להורדת עומס רגשי:</span>
               </div>
               <div className="grid grid-cols-1 gap-2 pt-1">
@@ -175,7 +192,7 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                   className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>☕ מוזיקת Lo-Fi בבקתה חמימה וגשם</span>
-                  <Play className="h-3.5 w-3.5 shrink-0 text-berry" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-berry" aria-hidden />
                 </a>
                 <a
                   href="https://www.youtube.com/results?search_query=528hz+release+anxiety+healing+frequency"
@@ -184,38 +201,61 @@ export default function SmartBubbles({ onNavigateTab, activeTab }) {
                   className="btn btn-light w-full justify-between text-xs"
                 >
                   <span>✨ תדר 528Hz לשחרור מתח והרגעת הגוף</span>
-                  <Play className="h-3.5 w-3.5 shrink-0 text-bluebell" />
+                  <Play className="h-3.5 w-3.5 shrink-0 text-bluebell" aria-hidden />
                 </a>
+              </div>
+              <div className="flex justify-end pt-1">
+                <DoneButton
+                  done={!!today.calmMusic}
+                  onDone={() => updateToday({ calmMusic: true }, 2)}
+                  label="שמעתי מוזיקה מרגיעה (+2 מטבעות)"
+                  doneLabel="שמעתי מוזיקה (+2 מטבעות)"
+                />
               </div>
             </div>
           )}
 
-          {/* View 3: Mindfulness & Guided Imagery */}
-          {moodTab === "mindfulness" && (
-            <div className="space-y-2 border-t border-ink/15 pt-3">
+          {/* View 3: Personal Recharge */}
+          {moodTab === "recharge" && (
+            <div className="space-y-2.5 border-t border-ink/15 pt-3">
               <div className="flex items-center gap-2 text-xs font-bold text-moss">
-                <Volume2 className="h-4 w-4" />
-                <span>דמיון מודרך וקרקוע מהיר:</span>
+                <BatteryCharging className="h-4 w-4" aria-hidden />
+                <span>הטענה אישית קטנה ל-5 עד 20 דקות:</span>
               </div>
-              <div className="grid grid-cols-1 gap-2 pt-1">
-                <a
-                  href="https://www.youtube.com/results?search_query=%D7%93%D7%9E%D7%99%D7%95%D7%9F+%D7%9E%D7%95%D7%93%D7%A8%D7%9A+%D7%9C%D7%94%D7%A8%D7%92%D7%A2%D7%94+%D7%A7%D7%A6%D7%A8"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-light w-full justify-between text-xs"
-                >
-                  <span>🌸 דמיון מודרך קצר להרפיית מתח</span>
-                  <Play className="h-3.5 w-3.5 shrink-0 text-moss" />
-                </a>
-                <a
-                  href="https://www.youtube.com/results?search_query=%D7%9E%D7%99%D7%99%D7%A0%D7%93%D7%A4%D7%55%D7%9C%D7%A0%D7%A1+%D7%9C%D7%A9%D7%97%D7%A8%D7%95%D7%A8+%D7%9E%D7%97%D7%A9%D7%91%D7%95%D7%AA"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-light w-full justify-between text-xs"
-                >
-                  <span>🍃 תרגול מיינדפולנס ושחרור מחשבות מעיקות</span>
-                  <Play className="h-3.5 w-3.5 shrink-0 text-bluebell" />
-                </a>
+              {rechargeDone ? (
+                <div className="rounded-xl border border-line bg-paper/60 p-3 text-xs leading-relaxed text-ink">
+                  {today.rechargeIdea
+                    ? `עשית היום: ${today.rechargeIdea}`
+                    : "סימנת לעצמך רגע של הטענה אישית היום."}
+                </div>
+              ) : (
+                <RechargeIdea
+                  idea={rechargeIdea}
+                  onNext={() =>
+                    setRechargeIdx((i) => (i + 1) % RECHARGE_IDEAS.length)
+                  }
+                />
+              )}
+              <div className="flex justify-end pt-1">
+                <DoneButton
+                  done={rechargeDone}
+                  onDone={() =>
+                    updateToday(
+                      {
+                        rechargePaid: true,
+                        rechargeIdea,
+                        goalMarks: { ...today.goalMarks, recharge: true },
+                      },
+                      today.rechargePaid ? 0 : 2,
+                    )
+                  }
+                  label={
+                    today.rechargePaid
+                      ? "עשיתי"
+                      : "עשיתי (+2 מטבעות)"
+                  }
+                  doneLabel="בוצע היום"
+                />
               </div>
             </div>
           )}

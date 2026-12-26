@@ -71,6 +71,22 @@ const defaultSelfCare = () => ({
 const newId = () =>
   `t-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
+function withDailySelfCareGood(s, nextSelfCare) {
+  const tk = todayKey();
+  const dailyList = nextSelfCare.lists?.daily ?? [];
+  const doneEntry = nextSelfCare.done?.daily;
+  const doneIds = doneEntry?.key === tk ? doneEntry.ids : [];
+  const doneCount = dailyList.filter((t) => doneIds.includes(t.id)).length;
+  const selfCareGood =
+    dailyList.length > 0 && doneCount >= Math.min(3, dailyList.length);
+  const day = s.days[tk] ?? {};
+  return {
+    ...s,
+    selfCare: nextSelfCare,
+    days: { ...s.days, [tk]: { ...day, selfCareGood } },
+  };
+}
+
 function updateSelfCare(fn) {
   setCabin((s) => fn(s, s.selfCare ?? defaultSelfCare()));
 }
@@ -108,15 +124,19 @@ export default function SelfCareRoutine() {
         bonusPaid = { ...bonusPaid, [periodId]: k };
         paidBonus = true;
       }
-      return {
+      const nextSelfCare = {
+        ...sc,
+        done: { ...sc.done, [periodId]: { key: k, ids } },
+        bonusPaid,
+      };
+      const nextState = {
         ...s,
         coins: Math.max(0, coins),
-        selfCare: {
-          ...sc,
-          done: { ...sc.done, [periodId]: { key: k, ids } },
-          bonusPaid,
-        },
+        selfCare: nextSelfCare,
       };
+      return periodId === "daily"
+        ? withDailySelfCareGood(nextState, nextSelfCare)
+        : nextState;
     });
     if (paidBonus) {
       setBonusMsg(`השלמת את כל הטיפוח ה${period.label}! +${period.bonus} מטבעות בונוס`);
@@ -125,13 +145,15 @@ export default function SelfCareRoutine() {
   };
 
   const setList = (fn) =>
-    updateSelfCare((s, sc) => ({
-      ...s,
-      selfCare: {
+    updateSelfCare((s, sc) => {
+      const nextSelfCare = {
         ...sc,
         lists: { ...sc.lists, [periodId]: fn(sc.lists[periodId] ?? []) },
-      },
-    }));
+      };
+      return periodId === "daily"
+        ? withDailySelfCareGood(s, nextSelfCare)
+        : { ...s, selfCare: nextSelfCare };
+    });
 
   const renameTask = (taskId, title) =>
     setList((l) => l.map((t) => (t.id === taskId ? { ...t, title } : t)));

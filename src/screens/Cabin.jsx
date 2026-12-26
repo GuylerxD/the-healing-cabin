@@ -9,7 +9,8 @@ import {
   toggleWorn,
   wornItems,
 } from "../lib/wardrobe";
-import AchievementBadges from "../components/AchievementBadges";
+import { goalProgress } from "../lib/monthlyGoals";
+import MonthlyGoals from "../components/MonthlyGoals";
 import CollapsibleCard from "../components/CollapsibleCard";
 import CozyPetRoom from "../components/CozyPetRoom";
 
@@ -23,9 +24,15 @@ function useNow(active) {
   return now;
 }
 
-export default function Cabin() {
+export default function Cabin({ onNavigate }) {
   const cabin = useCabin();
   const { coins, owned, recoveryStart } = cabin;
+  const plan = cabin.monthlyGoals?.plan;
+  const goalsDone = plan
+    ? plan.goals.filter((g) => g.paid || goalProgress(cabin, g) >= g.target)
+        .length
+    : 0;
+  const goalsTotal = plan?.goals.length ?? 4;
   const wornIds = ["mochi", "charlie"].flatMap((id) =>
     Object.values(wornItems(cabin, id)).map((a) => a.id),
   );
@@ -76,14 +83,21 @@ export default function Cabin() {
         />
       </CollapsibleCard>
 
-      {/* 2. Badges */}
+      {/* 2. Monthly goals */}
       <CollapsibleCard
         id="cabin-badges"
-        title="מדליות והישגי ריפוי"
-        badge="פרסי מטבעות לחדר"
+        title="ההישגים שלי החודש"
+        badge={
+          <>
+            <span dir="ltr" className="tabular-nums">
+              {goalsDone}/{goalsTotal}
+            </span>{" "}
+            הושגו
+          </>
+        }
         icon={Star}
       >
-        <AchievementBadges />
+        <MonthlyGoals onNavigate={onNavigate} />
       </CollapsibleCard>
 
       {/* 3. Accessory shop */}

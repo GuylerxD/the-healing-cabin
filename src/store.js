@@ -282,7 +282,6 @@ export const SECTION_IDS = [
   "nutrition-sweet-bank",
   "nutrition-reflux",
   "nutrition-salt-guide",
-  "lifestyle-mochi-walks",
   "lifestyle-selfcare",
   "lifestyle-home-reset",
   "lifestyle-date-roulette",

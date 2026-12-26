@@ -1,24 +1,14 @@
-import { Dog, Home, Heart, Sparkles } from "lucide-react";
+import { Home, Heart, Sparkles } from "lucide-react";
 import SelfCareRoutine from "../components/SelfCareRoutine";
 import CollapsibleCard from "../components/CollapsibleCard";
-import MochiWalkTracker from "../components/MochiWalkTracker";
 import HomeResetOrganization from "../components/HomeResetOrganization";
 import DateNightRoulette from "../components/DateNightRoulette";
+import { DATE_IDEAS } from "../data/dateIdeas";
 
 export default function Lifestyle() {
   return (
     <div className="space-y-2 text-right" dir="rtl">
-      {/* 1. Mochi's Real-World Walks */}
-      <CollapsibleCard
-        id="lifestyle-mochi-walks"
-        title="טיולי שטח עם מוצ׳י בחיפה"
-        badge="טיילות חיפה • חטיפי כלבים לחדר הריפוי"
-        icon={Dog}
-      >
-        <MochiWalkTracker />
-      </CollapsibleCard>
-
-      {/* 2. Personal care routine: daily / weekly / monthly */}
+      {/* 1. Personal care routine: daily / weekly / monthly */}
       <CollapsibleCard
         id="lifestyle-selfcare"
         title="שגרת טיפוח אישית"
@@ -41,8 +31,15 @@ export default function Lifestyle() {
       {/* 3. Date Night Roulette */}
       <CollapsibleCard
         id="lifestyle-date-roulette"
-        title="רולטת דייטים בחיפה (מוגן גב & אכלנים בררנים)"
-        badge="ארקייד, חדר בריחה, באולינג, וולט ומושבה"
+        title="רולטת הדייטים עם גיא"
+        badge={
+          <>
+            <span dir="ltr" className="tabular-nums">
+              {DATE_IDEAS.length}
+            </span>{" "}
+            רעיונות מוגני גב ומותאמים לבררנים
+          </>
+        }
         icon={Heart}
       >
         <DateNightRoulette />

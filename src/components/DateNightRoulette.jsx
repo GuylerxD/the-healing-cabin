@@ -1,63 +1,56 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   Dices,
   Sparkles,
   Heart,
   UtensilsCrossed,
   ShieldCheck,
+  Check,
 } from "lucide-react";
+import { DATE_IDEAS } from "../data/dateIdeas";
+import { toggleGoalMark, useToday } from "../store";
 
-const DATE_IDEAS = [
-  {
-    id: "arcade",
-    title: "ארקייד - Time Machine בקריון 🕹️👾",
-    category: "כיף ומשחקים נוסטלגיים",
-    foodMatch: "שניצלונים פריכים או המבורגר נקי בקניון",
-    spineSafeNote: "משחקי ארקייד בישיבה או עמידה רגועה — אפס עומס על הגב",
-    desc: "כרטיסים, מכונות ריקוד, כדורסל ופרסים קטנים — דייט קליל ומלא צחוק!",
-  },
-  {
-    id: "escape-room",
-    title: "חדר בריחה בחיפה 🗝️🔍",
-    category: "תעלומה וחידות בזוג",
-    foodMatch: "פיצה מרגריטה קריספית ופשוטה אחרי החדר",
-    spineSafeNote: "חידות מוח בלבד, ללא זחילה וללא טיפוס (חדר נגיש)",
-    desc: "משתפים פעולה, פותרים חידות סודיות ובורחים בזמן!",
-  },
-  {
-    id: "bowling",
-    title: "באולינג קליל 🎳✨",
-    category: "תחרות מתוקה בזוג",
-    foodMatch: "צ׳יפס חם ונשנוש נקי במתחם",
-    spineSafeNote: "גלגול כדור קל ורגוע, ללא תנועות פיתול חדות",
-    desc: "מי מנצח בסטרייק? תחרות ידידותית עם מוזיקה טובה.",
-  },
-  {
-    id: "pc-boardgames",
-    title: "ערב PC ומשחקי קופסה בבית עם וולט 🎮🍕",
-    category: "הדייט הביתי המושלם",
-    foodMatch: "משלוח בוולט: המבורגר עסיסי נקי או פיצה לוהטת (בלי רטבים/ירקות)",
-    spineSafeNote: "נוחות מלאה על הספה עם כריות תמיכה לגב",
-    desc: "משחקים ב-Co-Op, פותחים משחק קופסה כיפי ואוכלים בנחת בבקתה שלכם.",
-  },
-  {
-    id: "walk-colony-stella",
-    title: "הליכה במושבה הגרמנית או סטלה מאריס 🏛️🌊",
-    category: "אווירה חיפאית רומנטית",
-    foodMatch: "שניצל חם בבאגט / טוסט גבינה צהובה פשוט ונקי",
-    spineSafeNote: "הליכה מישורית רגועה בקצב שלכם עם ספסלים בכל פינה",
-    desc: "אורות הגנים הבהאיים, רוח ים מסטלה מאריס ושיחות שקטות בזוג.",
-  },
+const FILTERS = [
+  { id: "all", label: "הכול" },
+  { id: "out", label: "בחוץ" },
+  { id: "home", label: "בבית" },
+  { id: "fun", label: "בילוי" },
 ];
 
 export default function DateNightRoulette() {
+  const today = useToday();
+  const dateDone = !!today.goalMarks?.["date-night"];
+
+  const [filter, setFilter] = useState("all");
   const [selectedDate, setSelectedDate] = useState(DATE_IDEAS[0]);
   const [isSpinning, setIsSpinning] = useState(false);
   const [spinCount, setSpinCount] = useState(0);
   const rouletteTimerRef = useRef(null);
 
-  const handleSpinRoulette = () => {
+  useEffect(() => {
+    return () => clearTimeout(rouletteTimerRef.current);
+  }, []);
+
+  const pool =
+    filter === "all"
+      ? DATE_IDEAS
+      : DATE_IDEAS.filter((idea) => idea.place === filter);
+
+  const handleFilterChange = (nextFilter) => {
     if (isSpinning) return;
+    setFilter(nextFilter);
+    const nextPool =
+      nextFilter === "all"
+        ? DATE_IDEAS
+        : DATE_IDEAS.filter((idea) => idea.place === nextFilter);
+    if (nextPool.length > 0 && !nextPool.some((i) => i.id === selectedDate.id)) {
+      setSelectedDate(nextPool[0]);
+    }
+  };
+
+  const handleSpinRoulette = () => {
+    if (isSpinning || pool.length === 0) return;
+    const startId = selectedDate.id;
     setIsSpinning(true);
     setSpinCount((c) => c + 1);
 
@@ -67,15 +60,18 @@ export default function DateNightRoulette() {
 
     const flip = () => {
       counter += 1;
-      const randomIndex = Math.floor(Math.random() * DATE_IDEAS.length);
-      setSelectedDate(DATE_IDEAS[randomIndex]);
-
       if (counter < totalFlips) {
+        const randomIndex = Math.floor(Math.random() * pool.length);
+        setSelectedDate(pool[randomIndex]);
         rouletteTimerRef.current = setTimeout(
           flip,
           intervalTime + counter * 15,
         );
       } else {
+        const candidates = pool.filter((idea) => idea.id !== startId);
+        const finalPool = candidates.length > 0 ? candidates : pool;
+        const pick = finalPool[Math.floor(Math.random() * finalPool.length)];
+        setSelectedDate(pick);
         setIsSpinning(false);
       }
     };
@@ -86,26 +82,44 @@ export default function DateNightRoulette() {
   return (
     <div className="space-y-4 text-right" dir="rtl">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-berry/20 text-berry">
-            <Heart className="h-5 w-5 fill-berry" />
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-berry/20 text-berry">
+            <Heart className="h-5 w-5 fill-berry" aria-hidden />
           </div>
-          <div>
-            <h4 className="font-bold text-sm text-ink flex items-center gap-1.5">
-              <span>רולטת דייטים בחיפה 🎡</span>
-              <Sparkles className="h-3.5 w-3.5 text-berry" />
+          <div className="min-w-0">
+            <h4 className="flex items-center gap-1.5 text-sm font-bold text-ink">
+              <span>רולטת הדייטים עם גיא 🎡</span>
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-berry" aria-hidden />
             </h4>
             <p className="text-2xs text-ink-muted">
-              מוגן גב 100% • מותאם לאכלנים בררנים (שניצל, פיצה, בורגר בלי
-              ירקות/רטבים)
+              מוגן גב ומותאם לאכלנים בררנים (שניצל, פיצה, בורגר נקי)
             </p>
           </div>
         </div>
 
-        <span className="rounded-full border border-berry/30 bg-surface px-2.5 py-0.5 text-2xs font-bold text-berry">
-          5 רעיונות מושלמים
+        <span className="shrink-0 rounded-full border border-berry/30 bg-surface px-2.5 py-0.5 text-2xs font-bold text-berry">
+          <span dir="ltr" className="tabular-nums">
+            {pool.length}
+          </span>{" "}
+          רעיונות
         </span>
+      </div>
+
+      {/* Filter chips */}
+      <div className="grid grid-cols-4 gap-1.5" role="group" aria-label="סינון סוג דייט">
+        {FILTERS.map((f) => (
+          <button
+            key={f.id}
+            type="button"
+            disabled={isSpinning}
+            aria-pressed={filter === f.id}
+            onClick={() => handleFilterChange(f.id)}
+            className="choice px-2 text-xs"
+          >
+            {f.label}
+          </button>
+        ))}
       </div>
 
       {/* Selected Date Card Display */}
@@ -116,11 +130,13 @@ export default function DateNightRoulette() {
             : "border-ink/15 bg-surface"
         }`}
       >
-        <div className="flex items-start justify-between">
+        <div className="flex items-start justify-between gap-2">
           <span className="rounded-full bg-bluebell/10 px-2.5 py-0.5 text-2xs font-bold text-bluebell">
             {selectedDate.category}
           </span>
-          <span className="text-xl">✨</span>
+          <span className="text-xl" aria-hidden>
+            ✨
+          </span>
         </div>
 
         <div className="space-y-1">
@@ -134,15 +150,15 @@ export default function DateNightRoulette() {
 
         {/* Picky Eater & Spine-Safe Tags */}
         <div className="space-y-1.5 border-t border-ink/15 pt-2 text-xs">
-          <div className="flex items-center gap-1.5 text-honey">
-            <UtensilsCrossed className="h-3.5 w-3.5 shrink-0" />
+          <div className="flex items-start gap-1.5 text-honey">
+            <UtensilsCrossed className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="text-2xs">
               <strong>אוכל מותאם:</strong> {selectedDate.foodMatch}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 text-bluebell">
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
+          <div className="flex items-start gap-1.5 text-bluebell">
+            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span className="text-2xs">
               <strong>בטיחות גב:</strong> {selectedDate.spineSafeNote}
             </span>
@@ -157,14 +173,25 @@ export default function DateNightRoulette() {
         onClick={handleSpinRoulette}
         className="btn w-full"
       >
-        <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} />
+        <Dices className={`h-4 w-4 ${isSpinning ? "animate-spin" : ""}`} aria-hidden />
         <span>
           {isSpinning
-            ? "מגלגל את הרולטה..."
+            ? "מסובבת את הרולטה..."
             : spinCount === 0
-              ? "סובב את הרולטה לדייט הבא! 🎲"
-              : "סובב שוב לבחירה אחרת 🎲"}
+              ? "סובבי את הרולטה לדייט הבא! 🎲"
+              : "סובבי שוב לבחירה אחרת 🎲"}
         </span>
+      </button>
+
+      {/* Date done today toggle */}
+      <button
+        type="button"
+        aria-pressed={dateDone}
+        onClick={() => toggleGoalMark("date-night")}
+        className="choice flex w-full items-center justify-center gap-2"
+      >
+        {dateDone && <Check className="h-4 w-4 shrink-0" aria-hidden />}
+        <span>היה לנו דייט היום</span>
       </button>
     </div>
   );

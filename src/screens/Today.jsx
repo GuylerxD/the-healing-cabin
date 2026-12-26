@@ -1,5 +1,5 @@
 import { ChevronLeft } from "lucide-react";
-import { todayKey, useCabin, useToday } from "../store";
+import { useCabin, useToday } from "../store";
 import {
   BOTTLE_ML,
   WATER_GOAL_ML,
@@ -88,7 +88,6 @@ function BottleIcon({ filled }) {
 export default function Today({ onNavigate, now }) {
   const cabin = useCabin();
   const today = useToday();
-  const tk = todayKey();
   const hour = now.getHours();
 
   const morningDone = isMorningComplete(today);
@@ -104,7 +103,6 @@ export default function Today({ onNavigate, now }) {
   const padMinutes = padMinutesOf(today);
   const workoutDone = isWorkoutDoneToday(today);
 
-  const walkDone = cabin.lastMochiWalk?.date === tk;
   const eveningDone = eveningDoneCount(today);
   const protein = today.protein ?? 0;
   const proteinGoal = cabin.proteinGoal ?? 110;
@@ -285,34 +283,6 @@ export default function Today({ onNavigate, now }) {
               </p>
             </div>
             {workoutDone ? (
-              <DoneSprig />
-            ) : (
-              <ChevronLeft
-                className="h-4 w-4 shrink-0 text-ink-muted"
-                aria-hidden
-              />
-            )}
-          </button>
-        </section>
-
-        {/* Mochi walk */}
-        <section className="py-2">
-          <button
-            type="button"
-            onClick={() => onNavigate("lifestyle", "lifestyle-mochi-walks")}
-            className="flex min-h-11 w-full items-center justify-between gap-3 py-1.5 text-right"
-          >
-            <div className="min-w-0">
-              <h3 className="font-display text-base text-ink">
-                הליכה עם מוצ׳י
-              </h3>
-              <p className="text-xs text-ink-muted">
-                {walkDone
-                  ? `${cabin.lastMochiWalk.minutes} דק׳, ${cabin.lastMochiWalk.location}`
-                  : "עוד לא יצאתן היום"}
-              </p>
-            </div>
-            {walkDone ? (
               <DoneSprig />
             ) : (
               <ChevronLeft

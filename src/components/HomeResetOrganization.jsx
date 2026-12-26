@@ -15,7 +15,7 @@ import {
   Flower2,
   Gift,
 } from "lucide-react";
-import { useCabin, setCabin, boostPet } from "../store";
+import { useCabin, setCabin, boostPet, todayKey } from "../store";
 import CoinAmount from "./CoinAmount";
 
 const BRUSH_TASK_PET = { "brush-mochi": "mochi", "brush-charlie": "charlie" };
@@ -245,12 +245,23 @@ export default function HomeResetOrganization() {
       }
     }
 
-    setCabin((s) => ({
-      ...s,
-      coins: s.coins + (!isDone ? 5 : -5),
-      homeResetTasks: nextTasks,
-      unlockedFurniture: nextFurniture,
-    }));
+    setCabin((s) => {
+      const tk = todayKey();
+      const day = s.days[tk] ?? {};
+      const prevIds = day.homeTaskIds ?? [];
+      const homeTaskIds = isDone
+        ? prevIds.filter((id) => id !== taskId)
+        : prevIds.includes(taskId)
+          ? prevIds
+          : [...prevIds, taskId];
+      return {
+        ...s,
+        coins: Math.max(0, s.coins + (!isDone ? 5 : -5)),
+        homeResetTasks: nextTasks,
+        unlockedFurniture: nextFurniture,
+        days: { ...s.days, [tk]: { ...day, homeTaskIds } },
+      };
+    });
 
     // Brushing the real pets cleans the virtual ones too
     const brushedPet = BRUSH_TASK_PET[taskId];
